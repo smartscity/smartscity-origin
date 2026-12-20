@@ -1,0 +1,34 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import SellerNotes from './SellerNotes.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<section
+  id="start"
+  class="at-section at-dark at-ending"
+  data-chapter="start"
+  aria-labelledby="ending-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">10 / {t.chapters[9]}</p>
+    <h2 id="ending-title">{t.ending.lines[0]}</h2>
+    {t.ending.lines.slice(1).map((line) => (
+      <p class="ending-line">{line}</p>
+    ))}
+    <p class="at-lead">{t.ending.caption}</p>
+    <div class="at-actions">
+      <a class="at-button" href="#employees">
+        {t.explore} <span aria-hidden="true">↑</span>
+      </a>
+      <a class="at-text-link" href={`/${lang}/contact/`}>
+        {t.talk} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <SellerNotes lang={lang} note="start" />
+  </div>
+</section>

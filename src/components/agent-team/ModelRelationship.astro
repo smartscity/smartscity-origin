@@ -1,0 +1,31 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase.relationship;
+---
+
+<section
+  class="model-relationship"
+  id="ai-relationship"
+  aria-labelledby="relationship-title"
+>
+  <p class="at-kicker">{t.kicker}</p>
+  <h3 id="relationship-title">{t.title}</h3>
+  <p class="at-lead">{t.intro}</p>
+  <ol class="relationship-path">
+    {t.layers.map((layer, index) => (
+      <li>
+        <span class="at-kicker" aria-hidden="true">
+          0{index + 1}
+        </span>
+        <h4>{layer.title}</h4>
+        <p>{layer.text}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="relationship-familiar">{t.familiar}</p>
+  <p class="at-caption">{t.boundary}</p>
+</section>

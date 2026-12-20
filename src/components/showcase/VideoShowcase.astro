@@ -1,0 +1,72 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  src: string;
+  captions?: string;
+  open: string;
+  format?: 'square' | 'portrait' | 'landscape';
+}
+const {
+  title,
+  description,
+  src,
+  captions,
+  open,
+  format = 'landscape',
+} = Astro.props;
+---
+
+<article class:list={['video-showcase', format]}>
+  <h2>{title}</h2>
+  <p>{description}</p>
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster={src.replace(/\.mp4$/, '.jpg')}
+    aria-label={title}
+  >
+    <source src={src} type="video/mp4" />
+    {captions && (
+      <track kind="captions" src={captions} srclang="zh-CN" label="中文" />
+    )}
+    <a href={src}>{open}</a>
+  </video>
+  <a class="case-secondary" href={src}>
+    {open} ↗
+  </a>
+  <slot />
+</article>
+<style>
+  .video-showcase {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    min-width: 0;
+  }
+  .video-showcase h2 {
+    font-size: clamp(24px, 3vw, 34px);
+  }
+  .video-showcase video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #132921;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+  .video-showcase.square video {
+    aspect-ratio: 1;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+  .video-showcase.portrait video {
+    aspect-ratio: 9 / 16;
+    max-width: 350px;
+    margin-inline: auto;
+  }
+  .video-showcase a {
+    justify-self: start;
+  }
+</style>

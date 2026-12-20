@@ -1,0 +1,113 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { architectureNodes } from '../../data/agentTeamShowcase';
+import SellerNotes from './SellerNotes.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+const a = t.architecture;
+---
+
+<section
+  id="architecture"
+  class="at-section at-light architecture-section"
+  data-chapter="architecture"
+  aria-labelledby="architecture-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">07 / {t.chapters[6]}</p>
+    <h2 id="architecture-title">{a.title}</h2>
+    <p class="at-lead">{a.intro}</p>
+    <div class="architecture-layout">
+      <ol class="architecture-steps">
+        {a.steps.map((step, i) => (
+          <li>
+            <span>0{i + 1}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
+      <figure class="architecture-figure">
+        <div class="architecture-stack">
+          <div class="arch-clients arch-stage" data-arch-stage="0">
+            {a.clients.map((client) => (
+              <span>{client}</span>
+            ))}
+          </div>
+          <div class="arch-connector" aria-hidden="true">
+            <span>{a.protocol}</span>↓
+          </div>
+          <div class="arch-balancer arch-box arch-stage" data-arch-stage="1">
+            {a.balancer}
+          </div>
+          <svg
+            class="arch-branches"
+            viewBox="0 0 600 36"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M300 0V12M100 36V12H500V36M300 12V36" />
+          </svg>
+          <div class="arch-nodes arch-stage" data-arch-stage="2">
+            {architectureNodes.map((id, i) => (
+              <div class="arch-box" data-node={id}>
+                <strong>
+                  {a.node} <span aria-hidden="true">0{i + 1}</span>
+                </strong>
+                <small>{a.java}</small>
+              </div>
+            ))}
+          </div>
+          <svg
+            class="arch-branches"
+            viewBox="0 0 600 36"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M100 0V20H500V0M300 0V36" />
+          </svg>
+          <div class="arch-metadata arch-box arch-stage" data-arch-stage="3">
+            <strong>{a.metadata}</strong>
+            <small>{a.metadataItems}</small>
+          </div>
+          <svg
+            class="arch-branches storage-branches"
+            viewBox="0 0 600 36"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M300 0V15M150 36V15H450V36" />
+          </svg>
+          <div class="arch-storage arch-stage" data-arch-stage="4">
+            <div class="arch-box">
+              <strong>{a.object}</strong>
+              <small>{a.objectType}</small>
+              <span class="arch-durable">↓ {a.durable}</span>
+            </div>
+            <div class="arch-box">
+              <strong>{a.store}</strong>
+              <small>{a.storeType}</small>
+            </div>
+          </div>
+          <div class="arch-observe arch-stage" data-arch-stage="5">
+            <strong>{a.observe}</strong>
+            <span>{a.observeItems}</span>
+          </div>
+          <div class="arch-verify arch-stage" data-arch-stage="6">
+            <strong>{a.verify}</strong>
+            <span>{a.verifyItems}</span>
+          </div>
+        </div>
+        <figcaption class="at-caption">{a.caption}</figcaption>
+      </figure>
+    </div>
+    <ul class="architecture-principles">
+      {a.principles.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <SellerNotes lang={lang} note="architecture" />
+  </div>
+</section>

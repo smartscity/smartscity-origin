@@ -30,6 +30,28 @@ export interface Project {
   content: Record<Locale, ProjectCopy>;
 }
 export const verifiedOn = '2026-10-30';
+// Owner-supplied showcase facts, not an independently verified public benchmark.
+// Kept separate from `projects`: this product uses a dedicated narrative route.
+export const agentTeamProject = {
+  id: 'agent-team',
+  displayName: 'Smartscity Agent Team',
+  route: 'agent-team',
+  moat: {
+    evidence: 'owner-provided',
+    reviewedOn: '2026-11-17',
+    foundations: ['skills', 'experience', 'verification'],
+    validation: 'pending',
+    proofSteps: ['delivery', 'evaluation', 'reuse'],
+  },
+  caseStudy: {
+    id: 'distributed-sftp',
+    duration: { value: 2, unit: 'days', approximate: true },
+    aiExecutionCost: { value: 100, currency: 'USD', approximate: true },
+    evidence: 'owner-provided',
+    acceptance: 'pending-independent-acceptance',
+    reviewedOn: '2026-11-17',
+  },
+} as const;
 export const projects: Project[] = [
   {
     id: 'hyperraft',

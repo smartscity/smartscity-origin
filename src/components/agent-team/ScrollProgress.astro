@@ -1,0 +1,34 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { sections } from '../../data/agentTeamShowcase';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<div class="showcase-bar">
+  <a href="#hero" class="showcase-brand">
+    {t.productName}
+    <span>{t.productLabel}</span>
+  </a>
+  <nav aria-label={t.chapterNav}>
+    {sections.map((section) => (
+      <a
+        href={`#${section.id}`}
+        aria-label={`${String(section.chapter + 1).padStart(2, '0')} ${t.chapters[section.chapter]}`}
+        title={t.chapters[section.chapter]}
+        data-chapter-link={section.id}
+      >
+        <span aria-hidden="true">
+          {String(section.chapter + 1).padStart(2, '0')}
+        </span>
+      </a>
+    ))}
+  </nav>
+  <button data-seller-toggle aria-pressed="false" hidden>
+    {t.seller}
+    <span aria-hidden="true">◉</span>
+  </button>
+</div>

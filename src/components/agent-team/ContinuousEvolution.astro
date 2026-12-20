@@ -1,0 +1,47 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { employeeVersions } from '../../data/agentTeamShowcase';
+import SellerNotes from './SellerNotes.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<section
+  id="evolution"
+  class="at-section at-pale"
+  aria-labelledby="evolution-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">{t.efficiency.sources[3].title}</p>
+    <h2 id="evolution-title">{t.evolution.title}</h2>
+    <ol class="evolution-loop">
+      {t.evolution.loop.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ol>
+    <div class="evolution-layout">
+      <div class="version-history">
+        <p class="at-kicker">{t.employees.roles.architect.title}</p>
+        <div>
+          {employeeVersions.map((version) => (
+            <span>v{version}</span>
+          ))}
+        </div>
+        <p>
+          {t.evolution.review} <span aria-hidden="true">↗</span>
+        </p>
+        <small>↶ {t.evolution.rollback}</small>
+      </div>
+      <ul>
+        {t.evolution.principles.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+    <p class="at-caption">{t.evolution.note}</p>
+    <SellerNotes lang={lang} note="evolution" />
+  </div>
+</section>

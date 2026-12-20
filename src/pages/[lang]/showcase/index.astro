@@ -1,0 +1,69 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { dictionaries, locales, type Locale } from '../../../i18n';
+import '../../../styles/cases.css';
+export const getStaticPaths = () =>
+  locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const t = dictionaries[lang].cases;
+const entries = [
+  { id: 4, title: t.case4, description: t.case4desc, art: 'PRODUCT → CONTENT' },
+  { id: 5, title: t.case5, description: t.case5desc, art: 'SMARTSCITY' },
+  { id: 1, title: t.case1, description: t.case1desc, art: 'REPORT → ACTION' },
+  { id: 2, title: t.case2, description: t.case2desc, art: '01 → 03' },
+  { id: 3, title: t.case3, description: t.case3desc, art: 'AGENT TEAM' },
+];
+---
+
+<SiteLayout lang={lang} title={`Showcase · Smartscity`} description={t.intro}>
+  <div class="cases">
+    <div class="case-wrap case-directory">
+      <p class="case-kicker">{t.eyebrow}</p>
+      <h1>{t.title}</h1>
+      <p class="case-lead">{t.intro}</p>
+      <div class="case-catalog">
+        {entries.map((entry) => (
+          <a href={`/${lang}/showcase/case${entry.id}/`} class="case-tile">
+            <div
+              class:list={['case-tile-art', `art-${entry.id}`]}
+              aria-hidden="true"
+            >
+              <span>{entry.id === 1 ? '↗' : '▶'}</span>
+              <b>{entry.art}</b>
+              <i></i>
+              <i></i>
+            </div>
+            <p class="case-kicker">CASE 0{entry.id}</p>
+            <h2>{entry.title}</h2>
+            <p>{entry.description}</p>
+            <strong>{t.open}</strong>
+          </a>
+        ))}
+      </div>
+      <p class="case-note">{t.catalogNote}</p>
+    </div>
+  </div>
+</SiteLayout>
+<style>
+  .art-3 {
+    background:
+      linear-gradient(90deg, #102b24df, #102b2420),
+      url('/images/showcase/case3/portrait-light.jpg') center 32% / cover;
+    color: white;
+  }
+  .art-4 {
+    background: #f7f7f7 url('/videos/new-showcases/hp50-product.jpg') center /
+      contain no-repeat;
+  }
+  .art-5 {
+    background: #061c25 url('/videos/new-showcases/smartscity.jpg') center /
+      contain no-repeat;
+  }
+  .art-4 > *,
+  .art-5 > * {
+    display: none;
+  }
+  .art-3 i {
+    display: none;
+  }
+</style>

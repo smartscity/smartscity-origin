@@ -11,13 +11,21 @@ for (const lang of ['en', 'zh-CN']) {
     const nav = page.locator(isMobile ? '#mobile-nav' : '.desktop-nav');
     if (isMobile) await menu.locator(':scope > summary').click();
     const summaries = nav.locator('.nav-group > summary');
-    await expect(summaries).toHaveCount(3);
-    await summaries.nth(0).focus();
+    const products = nav
+      .locator('.nav-group')
+      .filter({ has: page.locator(`a[href="/${lang}/projects/hyperraft/"]`) })
+      .locator(':scope > summary');
+    const resources = nav
+      .locator('.nav-group')
+      .filter({ has: page.locator(`a[href="/${lang}/docs/"]`) })
+      .locator(':scope > summary');
+    await expect(summaries).toHaveCount(4);
+    await products.focus();
     await page.keyboard.press('Enter');
     await expect(
       nav.getByRole('link', { name: 'HyperRaft', exact: true }),
     ).toBeVisible();
-    await summaries.nth(1).focus();
+    await resources.focus();
     await page.keyboard.press('Enter');
     await expect(
       nav.getByRole('link', { name: 'HyperRaft', exact: true }),
@@ -28,7 +36,7 @@ for (const lang of ['en', 'zh-CN']) {
     });
     await expect(docs).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(summaries.nth(1)).toBeFocused();
+    await expect(resources).toBeFocused();
     await expect(docs).not.toBeVisible();
     await page.keyboard.press('Enter');
     const results = await new AxeBuilder({ page })
@@ -62,7 +70,7 @@ for (const lang of ['en', 'zh-CN']) {
           () => document.documentElement.scrollWidth <= innerWidth + 1,
         ),
       ).toBe(true);
-      await summaries.first().hover();
+      await products.hover();
       await expect(
         nav.getByRole('link', { name: 'HyperRaft', exact: true }),
       ).toBeVisible();
@@ -82,7 +90,11 @@ test('mobile navigation remains usable without JavaScript', async ({
   const page = await context.newPage();
   await page.goto('/en/about/');
   await page.locator('.mobile-menu > summary').click();
-  await page.locator('#mobile-nav .nav-group > summary').nth(1).click();
+  await page
+    .locator('#mobile-nav .nav-group')
+    .filter({ has: page.locator('a[href="/en/blog/"]') })
+    .locator(':scope > summary')
+    .click();
   await page
     .locator('#mobile-nav')
     .getByRole('link', { name: 'Blog', exact: true })

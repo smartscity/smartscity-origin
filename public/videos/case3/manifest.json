@@ -1,0 +1,114 @@
+{
+  "zh-CN": {
+    "duration": 83.60000000000001,
+    "voice": "zh-TW-HsiaoChenNeural",
+    "synthetic": true,
+    "cues": [
+      {
+        "start": 0,
+        "end": 11.4,
+        "text": "做短视频，最累的往往不是没有想法，而是每一步，都要自己来。试试让智能体，成为你的运营搭档。",
+        "title": "一个人，也能带团队",
+        "visual": "portrait-light"
+      },
+      {
+        "start": 11.4,
+        "end": 22.560000000000002,
+        "text": "新建一个短视频运营项目。把热点、照片和要求放进来，说明给谁看、做多长、用什么语言。",
+        "title": "先把目标，说清楚",
+        "visual": "brief"
+      },
+      {
+        "start": 22.560000000000002,
+        "end": 33.88,
+        "text": "产品梳理内容方向，运营推进脚本和成片，质量检查来源与交付。谁负责什么，在项目里看得见。",
+        "title": "安排一支数字团队",
+        "visual": "team"
+      },
+      {
+        "start": 33.88,
+        "end": 47.400000000000006,
+        "text": "把来源、脚本和字幕集中起来。哪些已经核实，哪些还有疑问，都讲清楚。少一点反复转述，多一点内容判断。",
+        "title": "把线索，变成内容",
+        "visual": "research"
+      },
+      {
+        "start": 47.400000000000006,
+        "end": 58.60000000000001,
+        "text": "打开成果，就能在对话旁看视频、读审核意见。中文和英文分别检查，让不同平台的表达更合适。",
+        "title": "成片就在对话旁",
+        "visual": "review"
+      },
+      {
+        "start": 58.60000000000001,
+        "end": 72.2,
+        "text": "开头再直接一点，语速再自然一点。把意见说具体，再核对新版本。发布前，还要确认内容、账号授权和平台要求。",
+        "title": "你来把关，再往前走",
+        "visual": "feedback"
+      },
+      {
+        "start": 72.2,
+        "end": 83.60000000000001,
+        "text": "从一个想法，到一份能审阅的成片。你把精力留给创意和判断，让智能体团队，帮你把工作一步步推进。",
+        "title": "你定方向，团队推进",
+        "visual": "portrait-warm"
+      }
+    ]
+  },
+  "en": {
+    "duration": 82.75999999999999,
+    "voice": "en-US-JennyNeural",
+    "synthetic": true,
+    "cues": [
+      {
+        "start": 0,
+        "end": 10.84,
+        "text": "Making videos is rarely just about ideas. It is all the work in between. Give that work a team, with Smartscity agents beside you.",
+        "title": "One creator. A team beside you.",
+        "visual": "portrait-light"
+      },
+      {
+        "start": 10.84,
+        "end": 22.32,
+        "text": "Create a video operations project. Add a story lead, your images and requirements. Explain your audience, the length, and the language.",
+        "title": "Start with a clear brief",
+        "visual": "brief"
+      },
+      {
+        "start": 22.32,
+        "end": 35.16,
+        "text": "Product shapes the direction. Operations develops scripts and video. Quality checks sources and deliverables. The project makes responsibilities visible.",
+        "title": "Give each role a purpose",
+        "visual": "team"
+      },
+      {
+        "start": 35.16,
+        "end": 48.4,
+        "text": "Keep sources, scripts and captions together. Make verified facts and open questions clear. Spend less effort repeating context, and more attention on the story.",
+        "title": "Turn a lead into a story",
+        "visual": "research"
+      },
+      {
+        "start": 48.4,
+        "end": 59.36,
+        "text": "Open the deliverable to watch the video and read review notes beside the conversation. Check Chinese and English versions separately for their intended audiences.",
+        "title": "Review beside the conversation",
+        "visual": "review"
+      },
+      {
+        "start": 59.36,
+        "end": 73.32,
+        "text": "Ask for a sharper opening or a more relaxed pace. Give specific feedback, then check the revision. Before publishing, confirm content, account access and platform requirements.",
+        "title": "Keep the final decision",
+        "visual": "feedback"
+      },
+      {
+        "start": 73.32,
+        "end": 82.75999999999999,
+        "text": "From an idea to a film you can review. Keep your focus on creativity and judgment, while your agent team helps move the work forward.",
+        "title": "Your direction. Shared progress.",
+        "visual": "portrait-warm"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { digitalEmployees } from '../../data/agentTeamShowcase';
+import SellerNotes from './SellerNotes.astro';
+import ModelRelationship from './ModelRelationship.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+const employees = digitalEmployees(lang);
+---
+
+<section
+  id="employees"
+  class="at-section at-light"
+  data-chapter="employees"
+  aria-labelledby="employee-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">02 / {t.chapters[1]}</p>
+    <div class="employee-layout">
+      <div class="employee-statement">
+        <h2 id="employee-title">{t.employees.title}</h2>
+        <p class="at-lead">{t.employees.intro}</p>
+        <p>{t.employees.text}</p>
+        <div class="employee-emblem" aria-hidden="true">
+          ✳
+        </div>
+      </div>
+      <ol class="employee-roster">
+        {employees.map((employee, i) => {
+          const copy = employee;
+          return (
+            <li data-employee>
+              <span class="role-index">0{i + 1}</span>
+              <div>
+                <p class="at-kicker">{copy.name}</p>
+                <h3>{copy.title}</h3>
+                <p>{copy.description}</p>
+                <small>{t.employees.roles[employee.id].output}</small>
+              </div>
+              <span aria-hidden="true" class="role-star">
+                ✳
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+    <ModelRelationship lang={lang} />
+    <p class="at-caption">{t.employees.note}</p>
+    <SellerNotes lang={lang} note="employees" />
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { dictionaries, locales, type Locale } from '../../i18n';
+import { agentTeamProject } from '../../data/projects';
+import ScrollProgress from '../../components/agent-team/ScrollProgress.astro';
+import HeroWorkforceScene from '../../components/agent-team/HeroWorkforceScene.astro';
+import DigitalEmployeeScene from '../../components/agent-team/DigitalEmployeeScene.astro';
+import SkillCardScene from '../../components/agent-team/SkillCardScene.astro';
+import CollaborationScene from '../../components/agent-team/CollaborationScene.astro';
+import EfficiencyScene from '../../components/agent-team/EfficiencyScene.astro';
+import SftpCaseStudy from '../../components/agent-team/SftpCaseStudy.astro';
+import SftpArchitecture from '../../components/agent-team/SftpArchitecture.astro';
+import CaseResult from '../../components/agent-team/CaseResult.astro';
+import ContinuousEvolution from '../../components/agent-team/ContinuousEvolution.astro';
+import MoatScene from '../../components/agent-team/MoatScene.astro';
+import FinalCTA from '../../components/agent-team/FinalCTA.astro';
+import '../../styles/agent-team.css';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale;
+const t = dictionaries[lang].showcase;
+const metadata = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: t.metaTitle,
+  description: t.metaDescription,
+  inLanguage: lang,
+  url: new URL(`/${lang}/${agentTeamProject.route}/`, Astro.site).href,
+  about: {
+    '@type': 'SoftwareApplication',
+    name: agentTeamProject.displayName,
+    applicationCategory: 'BusinessApplication',
+    description: t.metaDescription,
+  },
+};
+---
+
+<SiteLayout lang={lang} title={t.metaTitle} description={t.metaDescription}>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(metadata).replace(/</g, '\\u003c')}
+  />
+  <div class="agent-showcase" data-showcase>
+    <ScrollProgress lang={lang} />
+    <HeroWorkforceScene lang={lang} />
+    <DigitalEmployeeScene lang={lang} />
+    <SkillCardScene lang={lang} />
+    <CollaborationScene lang={lang} />
+    <EfficiencyScene lang={lang} />
+    <SftpCaseStudy lang={lang} />
+    <SftpArchitecture lang={lang} />
+    <CaseResult lang={lang} />
+    <ContinuousEvolution lang={lang} />
+    <MoatScene lang={lang} />
+    <FinalCTA lang={lang} />
+  </div>
+</SiteLayout>
+<script>
+  import { enhanceShowcase } from '../../lib/agent-team-showcase';
+  enhanceShowcase();
+</script>

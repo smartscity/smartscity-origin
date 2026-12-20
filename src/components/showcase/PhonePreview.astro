@@ -1,0 +1,178 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import PhoneIcon from './PhoneIcon.astro';
+import '../../styles/phone-preview.css';
+const { lang, platform } = Astro.props as { lang: Locale; platform: number };
+const t = dictionaries[lang].cases.phone;
+const p = dictionaries[lang].cases.platforms[platform];
+---
+
+<figure
+  class="phone-preview"
+  data-phone
+  data-play={t.play}
+  data-pause={t.pause}
+  aria-label={`${p.name} · ${t.label}`}
+>
+  <div class="phone-hardware">
+    <div class="phone-screen">
+      <div class="phone-status" aria-hidden="true">
+        <b>9:41</b>
+        <span class="phone-island"></span>
+        <span>▥ ▰</span>
+      </div>
+      <div class="phone-app-top">
+        <span>‹</span>
+        <span>{t.following}</span>
+        <b>{t.recommended}</b>
+        <span class="phone-search">
+          <PhoneIcon name="search" />
+        </span>
+      </div>
+      <video
+        class="phone-picture"
+        data-phone-video
+        playsinline
+        preload="metadata"
+        poster="/videos/showcase/zh-poster.jpg"
+        src="/videos/showcase/zh.mp4"
+        aria-label={t.play}
+      >
+        <track
+          kind="captions"
+          srclang="zh-CN"
+          label="中文"
+          src="/videos/showcase/zh.vtt"
+        />
+      </video>
+      <div class="phone-shade"></div>
+      <span class="phone-demo-badge">{t.silent}</span>
+      <button
+        class="phone-sound"
+        data-phone-sound
+        data-mute={t.mute}
+        data-unmute={t.unmute}
+        aria-label={t.mute}
+        aria-pressed="true"
+        disabled
+      >
+        ♫
+      </button>
+      <button class="phone-play" data-phone-play aria-label={t.play} disabled>
+        <span data-play-icon>
+          <PhoneIcon name="play" />
+        </span>
+        <span data-pause-icon hidden>
+          <PhoneIcon name="pause" />
+        </span>
+      </button>
+      <div class="phone-social">
+        <button
+          class="phone-avatar"
+          data-phone-toggle
+          aria-pressed="false"
+          aria-label={`${t.follow} S +`}
+          disabled
+        >
+          <span>S</span>
+          <i>+</i>
+        </button>
+        <button
+          data-phone-toggle
+          class="phone-like"
+          aria-pressed="false"
+          aria-label={`${t.like} 1.2万`}
+          disabled
+        >
+          <PhoneIcon name="heart" />
+          <span>1.2万</span>
+        </button>
+        <button
+          data-phone-panel="comments"
+          aria-label={`${t.comment} 286`}
+          disabled
+        >
+          <PhoneIcon name="comment" />
+          <span>286</span>
+        </button>
+        <button
+          data-phone-toggle
+          class="phone-save"
+          aria-pressed="false"
+          aria-label={`${t.save} 903`}
+          disabled
+        >
+          <PhoneIcon name="star" />
+          <span>903</span>
+        </button>
+        <button data-phone-panel="share" aria-label={`${t.share} 128`} disabled>
+          <PhoneIcon name="share" />
+          <span>128</span>
+        </button>
+        <div class="phone-record" aria-hidden="true">
+          ♫
+        </div>
+      </div>
+      <div class="phone-caption">
+        <strong data-phone-user>{t.user}</strong>
+        <p data-phone-caption>{t.description}</p>
+        <p class="phone-hashtags" data-phone-tags>
+          {t.tags}
+        </p>
+        <small data-phone-audio>♫ {t.audio}</small>
+      </div>
+      <div class="phone-timeline">
+        <span data-phone-time>00:00 / --:--</span>
+        <div
+          role="progressbar"
+          aria-label={t.play}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          data-phone-progress
+        >
+          <i></i>
+        </div>
+      </div>
+      <div class="phone-bottom" aria-hidden="true">
+        <b>{t.home}</b>
+        <span>{t.friends}</span>
+        <span class="phone-add">+</span>
+        <span>{t.inbox}</span>
+        <span>{t.profile}</span>
+      </div>
+      <div class="phone-home-indicator"></div>
+      <section
+        class="phone-sheet"
+        data-phone-sheet
+        hidden
+        aria-label={t.commentTitle}
+      >
+        <button data-phone-close aria-label={t.close}>
+          <PhoneIcon name="close" />
+        </button>
+        <div data-sheet-comments>
+          <h4>{t.commentTitle}</h4>
+          <p>{t.commentBody}</p>
+        </div>
+        <div data-sheet-share hidden>
+          <h4>{t.shareTitle}</h4>
+          <div class="phone-share-options" aria-hidden="true">
+            ◉&emsp;↗&emsp;▣
+          </div>
+          <p>{t.shareBody}</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="phone-error" data-phone-error hidden role="status">
+    {t.error}
+  </p>
+  <figcaption>
+    {p.name} · {t.note}
+  </figcaption>
+</figure>
+<script>
+  import { mountPhonePreviews } from '../../lib/phone-preview';
+  mountPhonePreviews();
+</script>

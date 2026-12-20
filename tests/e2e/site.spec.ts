@@ -3,13 +3,14 @@ import AxeBuilder from '@axe-core/playwright';
 const slugs = ['hyperraft', 'polarbear', 'qualitysphere', 'polarbear-vocab'];
 test('English is the default and core content works without JavaScript', async ({
   browser,
+  baseURL,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4321/');
+  await page.goto(`${baseURL}/`);
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'AI agents',
+    'AI team',
   );
   await expect(
     page

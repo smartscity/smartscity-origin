@@ -6,6 +6,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = dictionaries[lang].enterprise;
+const showcase = dictionaries[lang].showcase;
 ---
 
 <section
@@ -28,9 +29,13 @@ const t = dictionaries[lang].enterprise;
       <a class="button" href={`/${lang}/contact/`}>
         {t.primary} <span aria-hidden="true">↗</span>
       </a>
-      <a class="text-button" href="#agent-approach">
-        {t.secondary} <span aria-hidden="true">↓</span>
+      <a class="text-button" href={`/${lang}/agent-team/`}>
+        {showcase.explore} <span aria-hidden="true">↗</span>
       </a>
+    </div>
+    <div class="workforce-entry">
+      <p>{showcase.homeTitle}</p>
+      <span>{showcase.homeDescription}</span>
     </div>
   </div>
   <figure class="agent-workflow">

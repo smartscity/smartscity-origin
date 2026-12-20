@@ -1,0 +1,115 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import '../../styles/scroll-story.css';
+const { lang } = Astro.props as { lang: Locale };
+const t = dictionaries[lang].cases;
+const s = t.scroll;
+---
+
+<section class="scroll-story" id="story" data-scroll-story aria-label={s.label}>
+  <div class="story-sticky" aria-hidden="true">
+    <div class="story-grid"></div>
+    <div class="story-halo"></div>
+    <div class="story-ring"></div>
+    <div class="story-visual">
+      <div class="story-source">
+        <span>{s.lead} / 001</span>
+        <div class="story-source-art">
+          <span>APEC</span>
+          <b>?</b>
+          <small>INDONESIA / MINING</small>
+        </div>
+        <strong>{s.comment1}</strong>
+        <div class="story-line"></div>
+        <div class="story-line short"></div>
+      </div>
+      <div class="story-comment comment-a">
+        <span>01 / QUESTION</span>
+        <b>{s.comment1}</b>
+      </div>
+      <div class="story-comment comment-b">
+        <span>02 / QUESTION</span>
+        <b>{s.comment2}</b>
+      </div>
+      <div class="story-evidence">
+        <span>RESEARCH / 002</span>
+        <h3>{s.evidence}</h3>
+        {s.checks.map((x, i) => (
+          <div>
+            <b>0{i + 1}</b>
+            <span>{x}</span>
+            <i>↗</i>
+          </div>
+        ))}
+        <footer>{s.unknown}</footer>
+      </div>
+      <div class="story-videos">
+        {t.platforms.map((p, i) => (
+          <div class:list={['story-video', `video-${i}`]}>
+            <header>
+              {p.name}
+              <small>{i === 2 ? 'EN' : '中文'}</small>
+            </header>
+            <div class="story-video-scene">
+              <span>{i === 1 ? '03' : '?'}</span>
+            </div>
+            <strong>{p.title}</strong>
+            <footer>
+              ▶ <span>9:16</span>
+            </footer>
+          </div>
+        ))}
+      </div>
+      <div class="story-seal">◎ {s.pack}</div>
+    </div>
+    <div class="story-counter">
+      <span data-story-count>01</span>
+      <i></i>
+      <span>03</span>
+    </div>
+    <div class="story-scroll-hint">↓ {s.hint}</div>
+  </div>
+  <div class="story-steps">
+    {s.steps.map((step, i) => (
+      <article
+        class="story-step"
+        data-story-step={i}
+        id={i === 1 ? 'story-research' : undefined}
+      >
+        <div>
+          <p class="case-kicker">
+            0{i + 1} / {t.chapters[i]}
+          </p>
+          <h2>{step.title}</h2>
+          <p>{step.body}</p>
+          {i === 0 && <blockquote>{t.prompt}</blockquote>}
+          {i === 1 && (
+            <details>
+              <summary>{s.detail}</summary>
+              {t.claims.map((c) => (
+                <div class="story-source-detail">
+                  <b>{c.title}</b>
+                  <p>{c.body}</p>
+                  <small>{c.source}</small>
+                </div>
+              ))}
+              <p>{t.researchNote}</p>
+            </details>
+          )}
+          {i === 2 && (
+            <a class="case-button" href="#review">
+              {t.reviewLink}
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+  <a class="story-skip" href="#review">
+    {s.skip}
+  </a>
+</section>
+<script>
+  import { mountScrollStory } from '../../lib/scroll-story';
+  mountScrollStory();
+</script>

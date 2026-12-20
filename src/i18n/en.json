@@ -508,67 +508,67 @@
     "metaTitle": "Smartscity — AI Agents for Enterprise Work",
     "metaDescription": "Explore enterprise agent workflows with Smartscity: scoped tasks, role collaboration, enterprise knowledge, controlled tool use and evidence-based acceptance. Discuss a bounded pilot.",
     "eyebrow": "SMARTSCITY / ENTERPRISE AGENTS",
-    "headline": "AI agents.",
-    "headlineAccent": "For enterprise work.",
-    "intro": "Turn expertise into enterprise agent capabilities that collaborate, execute and deliver verifiable results. Start with a defined task, agreed boundaries and a pilot you can review.",
-    "primary": "Discuss a pilot",
+    "headline": "Short on hands?",
+    "headlineAccent": "Bring in an AI team.",
+    "intro": "Have an idea but no one free to move it forward? AI can help clarify requirements, plan, code and test. You set the direction and make the decisions. Start with one concrete task.",
+    "primary": "Tell us what you want to do",
     "secondary": "See the approach",
-    "visualLabel": "A task, with a path to acceptance.",
+    "visualLabel": "One clear task. A team to help.",
     "visualNote": "Illustrative workflow · scope, access and acceptance are agreed before a pilot.",
     "flow": [
       {
-        "title": "Define the goal",
-        "text": "Task · inputs · acceptance"
+        "title": "Say what you want to do",
+        "text": "Goal · Context · Completion criteria"
       },
       {
-        "title": "Organize the work",
-        "text": "Roles · knowledge · tools"
+        "title": "AI shares the work",
+        "text": "Clarify · Plan · Build"
       },
       {
-        "title": "Review the result",
-        "text": "Deliverable · evidence · limits"
+        "title": "Review it together",
+        "text": "Results · Gaps · Next steps"
       }
     ],
-    "capabilityEyebrow": "ONE APPROACH / SPECIALIST APPLICATIONS",
-    "capabilityTitle": "Build the team around the task.",
-    "capabilityIntro": "A useful agent workflow brings five disciplines together: clear responsibilities, relevant knowledge, purposeful execution, independent checks and continuous improvement.",
+    "capabilityEyebrow": "Give each helper a clear job",
+    "capabilityTitle": "Break an idea down.\nMove it forward step by step.",
+    "capabilityIntro": "Start with what you want to do. Then decide which helpers you need, how they will work together and what a finished result should look like.",
     "capabilities": [
       {
-        "title": "Roles & responsibilities",
-        "text": "Define the team, its handoffs and an accountable human owner."
+        "title": "Think it through",
+        "text": "Agree on the problem, the first step and who makes the decisions."
       },
       {
-        "title": "Knowledge & methods",
-        "text": "Organize approved sources, examples and expert procedures."
+        "title": "Explain what you need",
+        "text": "Prepare context, examples and methods so helpers know how to approach the work."
       },
       {
-        "title": "Tasks & tools",
-        "text": "Plan dependencies and controlled execution with explicit access boundaries."
+        "title": "Share out the tasks",
+        "text": "Assign roles and agree which tools and information they can use."
       },
       {
-        "title": "Quality & evidence",
-        "text": "Review outcomes independently and preserve evidence and limitations."
+        "title": "Check what was done",
+        "text": "Review the results and open issues against the agreed requirements."
       },
       {
-        "title": "Evaluation & evolution",
-        "text": "Compare capability versions against representative tasks before wider adoption."
+        "title": "Keep something useful",
+        "text": "Save feedback and methods. Try and compare changes before using them again."
       }
     ],
     "pilotEyebrow": "START WITH ONE REAL TASK",
     "pilotTitle": "Small enough to verify.\nUseful enough to matter.",
-    "pilotIntro": "Start with a focused challenge: an engineering assessment with traceable evidence, a reviewable implementation package, or an expert procedure made repeatable. Together, we define the task and decide whether an agent workflow is a good fit.",
+    "pilotIntro": "Product requirements, a small feature or a code review. Pick something you already want to move forward but lack hands for, and explore where AI could help.",
     "pilotCards": [
       {
-        "title": "Bring the context",
-        "text": "One task, an accountable owner, representative inputs, an expected output and examples of unacceptable results. Start with non-sensitive samples."
+        "title": "Tell us what you want to do",
+        "text": "Bring a goal, existing context and an example of a good result. Start with a non-sensitive sample."
       },
       {
-        "title": "Agree the boundaries",
-        "text": "Define the permitted data and tools, a controlled environment, human approval points, the effort budget and stop conditions before execution."
+        "title": "Agree on the scope",
+        "text": "Decide which information can be used, which actions need your approval and how much to invest before work starts."
       },
       {
-        "title": "Review the outcome",
-        "text": "Agree a deliverable and acceptance checks up front. Review the artifact, evidence, unresolved issues and next-step recommendation together."
+        "title": "Review the work together",
+        "text": "Check the result against the agreed requirements, identify gaps and decide whether to continue, adjust or stop."
       }
     ],
     "pilotCta": "Tell us about your task",
@@ -620,6 +620,889 @@
       {
         "title": "Reusable capabilities & products",
         "text": "Carry validated methods and engineering assets into future work."
+      }
+    ]
+  },
+  "showcase": {
+    "metaTitle": "Smartscity Agent Team — AI Digital Workforce",
+    "metaDescription": "Lead an AI team, even when you work solo. Set the goal and make the decisions while AI helps plan, build and test. Start with one concrete task.",
+    "productLabel": "AI DIGITAL WORKFORCE",
+    "productName": "Agent Team",
+    "homeTitle": "One person. An AI team behind you.",
+    "homeDescription": "Have an idea but need more hands? See AI divide the work of planning, coding and testing.",
+    "explore": "See the AI team at work",
+    "talk": "Tell us what you want to do",
+    "seller": "Seller View",
+    "sellerNote": "KEY MESSAGE",
+    "chapterNav": "Presentation chapters",
+    "scroll": "See how the team can help",
+    "concept": "Illustrative product model",
+    "chapters": [
+      "Your AI team",
+      "Meet your helpers",
+      "What they can do",
+      "Working together",
+      "Share the workload",
+      "A real project",
+      "The design",
+      "The results",
+      "Keep the experience",
+      "Start something"
+    ],
+    "hero": {
+      "title": "One person.\nAn AI team behind you.",
+      "subtitle": "You set the goal and make the calls. AI helps plan, code and test, moving your idea forward.",
+      "one": "ONE AI",
+      "team": "AI TEAM",
+      "caption": "From one AI helper to a team with different jobs.",
+      "human": "You make the calls. AI shares the work."
+    },
+    "employees": {
+      "title": "Plenty of ideas.\nNot enough hands?",
+      "intro": "Start by deciding who can help with what.",
+      "text": "One helps you think it through. Others plan the product, write code and check the work. You can share the tasks across the team.",
+      "traditional": "Ask AI a question",
+      "workforce": "Give an AI team a task",
+      "before": [
+        "You ask",
+        "Explain the task",
+        "AI considers it",
+        "Get an answer"
+      ],
+      "after": [
+        "Set a goal",
+        "Choose helpers",
+        "Add skills",
+        "Work together",
+        "Do the work",
+        "Check it",
+        "Review the result"
+      ],
+      "note": "Roles illustrate the organization model; this is not a live employee directory.",
+      "roles": {
+        "cso": {
+          "name": "CSO",
+          "title": "Strategy advisor",
+          "description": "Helps you decide what is worth doing first.",
+          "output": "Options, priorities and direction"
+        },
+        "cpo": {
+          "name": "CPO",
+          "title": "Product planner",
+          "description": "Turns your idea into a clear list of things to build.",
+          "output": "Requirements and completion criteria"
+        },
+        "architect": {
+          "name": "Architect",
+          "title": "Architect",
+          "description": "Works out how to build it before coding starts.",
+          "output": "A design and the risks to check"
+        },
+        "cqo": {
+          "name": "CQO",
+          "title": "Quality reviewer",
+          "description": "Checks the work and shows what still needs attention.",
+          "output": "Check results and open issues"
+        },
+        "engineer": {
+          "name": "Engineer",
+          "title": "Software engineer",
+          "description": "Writes code and tests to put the plan into practice.",
+          "output": "Code, tests and instructions"
+        }
+      }
+    },
+    "skills": {
+      "title": "A job to do.\nThe skills to match.",
+      "intro": "Writing requirements, building software, investigating problems. Give each AI helper a method suited to its task.",
+      "eyebrow": "The right skills for the job.",
+      "notPrompt": "A skill is a way to get a job done.",
+      "formula": [
+        "Know the work",
+        "Follow steps",
+        "Respect rules",
+        "Use tools",
+        "Check results"
+      ],
+      "names": {
+        "architecture-review": "Architecture Review",
+        "prd-writing": "PRD Writing",
+        "java-engineering": "Java Engineering",
+        "maven-verification": "Maven Verification",
+        "financial-correctness": "Financial Correctness",
+        "incident-investigation": "Incident Investigation",
+        "token-efficiency": "Token Efficiency",
+        "system-design": "System Design",
+        "sre": "SRE",
+        "distributed-systems": "Distributed Systems",
+        "strategic-planning": "Strategic Planning",
+        "explicit-handoff": "Explicit Handoffs",
+        "evidence-led-delivery": "Evidence-led Delivery"
+      },
+      "description": "Work through the questions a system needs to answer:",
+      "requirements": [
+        "Is the data correct?",
+        "Is the service available?",
+        "Is it fast enough?",
+        "What could go wrong?",
+        "How will it recover?"
+      ],
+      "capability": "Capability",
+      "architecture": "Architecture",
+      "version": "Version",
+      "tokenImpact": "Token impact",
+      "growth": "Practice and checks show how well a method works.",
+      "sample": "Illustrative skill version and token impact; not a measured efficiency result.",
+      "install": "Skill installation",
+      "labels": ["System thinking", "Failure analysis", "Verification"],
+      "tree": {
+        "choose": "Choose a helper to explore its skills",
+        "relationship": "One helper. A set of working methods.",
+        "categories": {
+          "general": {
+            "title": "General skills",
+            "description": "Basics every helper can use."
+          },
+          "organization": {
+            "title": "Organizational knowledge",
+            "description": "The rules for working together."
+          },
+          "specialist": {
+            "title": "Specialist skills",
+            "description": "Methods for this particular job."
+          }
+        },
+        "note": "Employee artwork comes from Agent Team. Skill assignments below are illustrative, not a live installation record.",
+        "method": "Method example",
+        "open": "Open a skill to see how it works.",
+        "review": "Added skills still need to prove useful in practice."
+      },
+      "descriptions": {
+        "architecture-review": "Review state ownership, boundaries and failure paths. Record decisions and unresolved risks.",
+        "prd-writing": "Turn a user goal into scenarios, constraints and observable acceptance criteria.",
+        "java-engineering": "Implement the agreed design with explicit lifecycle, error handling and meaningful tests.",
+        "maven-verification": "Use native build and test commands. Preserve reports and distinguish passed, failed and unrun checks.",
+        "financial-correctness": "Define precision, rounding, balance invariants and reconciliation checks before implementation.",
+        "incident-investigation": "Form hypotheses from logs, metrics and traces. Test them against evidence before assigning a cause.",
+        "token-efficiency": "Select relevant context, reuse verified evidence and avoid unnecessary repeated model calls.",
+        "system-design": "Plan how the system fits together, how much work it can handle, what might fail and how it can recover.",
+        "sre": "Define observable service behavior, bounded recovery and verifiable operating procedures.",
+        "distributed-systems": "Specify coordination, concurrency, durability and behavior during partial failure.",
+        "strategic-planning": "Turn goals into options, assumptions, priorities and a bounded validation plan.",
+        "explicit-handoff": "Name the next owner, the expected artifact, its scope and the criteria for accepting it.",
+        "evidence-led-delivery": "Bind a conclusion to its source revision, actual checks and remaining limitations."
+      }
+    },
+    "collaboration": {
+      "title": "An idea needs\nsomeone to take it forward.",
+      "intro": "Agree on the goal, share out the work, and send problems back to the right helper for revision.",
+      "goal": "What you want to do",
+      "delivered": "Ready for your review",
+      "stages": ["Direction", "Requirements", "Design", "Build", "Check"],
+      "handoffs": ["Handoff", "Review", "Revision", "Verification"],
+      "feedback": "Find a problem → Revise → Check again",
+      "principles": [
+        "Who owns it",
+        "Who takes over",
+        "Who checks",
+        "What was done",
+        "What needs fixing"
+      ],
+      "human": "You set the goal and approve the important decisions.",
+      "packet": "Task"
+    },
+    "efficiency": {
+      "title": "Save your attention\nfor what needs you.",
+      "before": [
+        "Requirement",
+        "Meeting",
+        "Design",
+        "Meeting",
+        "Development",
+        "Review",
+        "Testing",
+        "Rework"
+      ],
+      "after": ["You set the goal", "The team shares the work", "You review"],
+      "sources": [
+        {
+          "title": "Share independent tasks",
+          "text": "Different helpers can work on tasks that do not depend on each other."
+        },
+        {
+          "title": "Keep useful methods",
+          "text": "Save a way of working so a suitable future task can draw on it."
+        },
+        {
+          "title": "Check the work as it goes",
+          "text": "Make tests and checks part of the task, with results you can review."
+        },
+        {
+          "title": "Improve the approach",
+          "text": "Turn feedback into a proposed method, then evaluate it before adoption."
+        }
+      ],
+      "humans": "The important decisions stay with you.",
+      "from": [
+        "Drafting documents",
+        "Writing code",
+        "Running tests",
+        "Handing work over"
+      ],
+      "to": [
+        "Choosing direction",
+        "Knowing customers",
+        "Making trade-offs",
+        "Reviewing results"
+      ],
+      "caption": "Start small and see which tasks AI can help you take on."
+    },
+    "case": {
+      "question": "Has it done real work?",
+      "answer": "Take this file-transfer project.",
+      "eyebrow": "CASE STUDY / CORE ENGINEERING",
+      "name": "Distributed SFTP Server",
+      "intro": "A service for business systems to upload and download files securely. The AI team contributed to the design, code and tests.",
+      "days": "DAYS",
+      "cost": "AI/API EXECUTION COST",
+      "software": "Working software",
+      "owner": "Project-owner account · approximate time and cost",
+      "boundary": "AI/API execution cost. Not equivalent to total commercial project cost.",
+      "status": "Core engineering demonstrated. Final independent acceptance and delivery package remain pending.",
+      "timelineTitle": "An idea, followed through step by step.",
+      "timelineNote": "The sequence below illustrates the owner-described development window, not an audited task-by-task time log.",
+      "day": "Day {day}",
+      "phases": [
+        {
+          "title": "Requirement",
+          "steps": "Java SFTP service + object storage",
+          "role": "CPO",
+          "detail": "SFTP compatibility, storage semantics, concurrency and recovery requirements."
+        },
+        {
+          "title": "Architecture → integration",
+          "steps": "Design · implementation · integration",
+          "role": "Architect + Engineer",
+          "detail": "Gateway boundaries, shared metadata, storage adapters and recovery logic."
+        },
+        {
+          "title": "Tests → quality review",
+          "steps": "Testing · failure injection · review",
+          "role": "Engineer + CQO",
+          "detail": "Maven tests, recovery and GC checks. Final independent acceptance is still pending."
+        }
+      ],
+      "delivery": "Next gate: independent acceptance → delivery package"
+    },
+    "architecture": {
+      "title": "How do files move?\nWhat happens when things fail?",
+      "intro": "The design addresses three practical needs: share incoming work across services, store files durably and plan for recovery.",
+      "caption": "Conceptual distributed target architecture. It does not assert that a multi-node or cloud deployment has passed acceptance.",
+      "steps": [
+        "SFTP clients",
+        "Load balancing",
+        "Java SFTP nodes",
+        "Shared metadata",
+        "Durable storage",
+        "Observability",
+        "Verification"
+      ],
+      "clients": ["SFTP client", "CLI", "CI/CD", "Business systems"],
+      "protocol": "SFTP",
+      "balancer": "Load balancer",
+      "node": "SFTP node",
+      "java": "Java · stateless gateway",
+      "metadata": "Metadata / coordination",
+      "metadataItems": "File metadata · sessions · locks · routing · consistency",
+      "object": "Object storage",
+      "objectType": "OSS / S3",
+      "store": "Metadata store",
+      "storeType": "DB / KV",
+      "durable": "Durable file storage",
+      "observe": "Observability",
+      "observeItems": "Logs · metrics · tracing · audit",
+      "verify": "Verification layer",
+      "verifyItems": "Recovery · GC · failure testing",
+      "principles": [
+        "Add service nodes as work grows.",
+        "Separate receiving files from storing them.",
+        "Plan how to recover.",
+        "Keep checking the work."
+      ]
+    },
+    "result": {
+      "title": "The plan, the code, the tests.\nSee what has been done.",
+      "scope": "Work completed and checks still pending, shown separately.",
+      "deliverables": [
+        "Architecture",
+        "Implementation",
+        "Automated tests",
+        "Quality verification",
+        "Documentation"
+      ],
+      "reported": "Owner-described",
+      "tested": "Maintenance tests run",
+      "pending": "Independent acceptance pending",
+      "important": "You can share the work.",
+      "model": "Set the direction. Let the team take its part.",
+      "operating": [
+        {
+          "title": "You",
+          "text": "decide what to do."
+        },
+        {
+          "title": "The AI team",
+          "text": "works on its tasks."
+        },
+        {
+          "title": "Check results",
+          "text": "help you judge the work."
+        }
+      ],
+      "equation": [
+        "Digital employees",
+        "Skills",
+        "Workflow",
+        "Tools",
+        "Verification"
+      ],
+      "native": "Work together on one concrete task"
+    },
+    "evolution": {
+      "title": "Keep a reminder\nof what you fixed this time.",
+      "loop": [
+        "Do a task",
+        "Get feedback",
+        "Improve the method",
+        "Review before use",
+        "Check next time"
+      ],
+      "principles": [
+        "Keep the previous approach.",
+        "Evaluate a proposed change.",
+        "See what was changed.",
+        "Go back when it does not help."
+      ],
+      "note": "Version progression illustrates the reviewed improvement loop, not automatic learning or measured intelligence gain.",
+      "review": "Review and try it before adopting it",
+      "rollback": "Return to the previous approach if needed"
+    },
+    "ending": {
+      "lines": [
+        "That thing you want to do next.",
+        "Bring an AI team to it.",
+        "Try one small task.",
+        "See the result. Then decide."
+      ],
+      "caption": "Bring a concrete idea. Together, we can see where AI could help.",
+      "explore": "Meet the AI helpers"
+    },
+    "notes": {
+      "hero": "Start with too much to do and too few people, then explain how AI can help plan, code and test. Leading a team solo is a way of working, not a promise to replace a whole company. People retain decisions and acceptance.",
+      "employees": "Introduce the jobs in familiar terms: choose a direction, clarify requirements, design, build and check. Explain the help before the role titles. Use utilities to explain underlying models and a working team to explain Agent Team. Familiar AI products also do real work; our offering can complement or overlap with them. Do not claim all five providers are integrated.",
+      "skills": "Explain a skill as a working method: the questions to ask, what to produce and how to check it. Adding a skill does not establish proficiency.",
+      "teamwork": "Follow one concrete task from the owner through planning, design, development and review. Problems go back to the appropriate role for revision.",
+      "efficiency": "Explain which tasks can be shared. Do not promise a headcount reduction or a multiplier. Time and cost benefits need evidence from a specific pilot.",
+      "case": "AI can execute engineering work. Time and cost are owner-provided estimates; final independent acceptance is pending.",
+      "architecture": "Begin with the business questions: file uploads and downloads, busy periods and failure recovery. Discuss Java, storage and coordination only when useful. This is a target design, not an accepted deployment.",
+      "result": "Show completed work and remaining checks so the customer can picture leading the team. About USD 100 is AI/API execution cost only; independent acceptance remains pending.",
+      "evolution": "Use a simple question: can a mistake corrected this time be avoided next time? Proposed methods need evaluation; automatic improvement is not proven.",
+      "start": "Invite a concrete task the customer wants to move forward but lacks hands for. Agree a small scope and completion criteria, review the outcome, then discuss expansion.",
+      "moat": "Begin with repeated explanations and rework. Saving methods and experience is intended to help the next task. Records and versioning exist; benefits in time, cost and rework across projects still need validation."
+    },
+    "moat": {
+      "kicker": "Keep what you learn",
+      "title": "Good methods.\nWorth keeping.",
+      "lead": "Clear instructions, useful methods and lessons from mistakes are worth saving. The goal is less repeated explanation and rework next time.",
+      "source": {
+        "owner-provided": "Based on project-owner records · Reviewed "
+      },
+      "foundationLabel": "Foundation in place",
+      "assets": {
+        "skills": {
+          "title": "Keep the method",
+          "text": "Versioned methods let you see what changed and how the work was done before."
+        },
+        "experience": {
+          "title": "Keep track of mistakes",
+          "text": "Decisions, corrections and failures are recorded for future work to draw on."
+        },
+        "verification": {
+          "title": "Look at the results",
+          "text": "Keep a record of what was done, what was checked and what still needs fixing."
+        }
+      },
+      "proofTitle": "Will the next task be easier?",
+      "status": {
+        "pending": "Validation pending"
+      },
+      "steps": {
+        "delivery": "Finish a real task",
+        "evaluation": "Evaluate a new approach",
+        "reuse": "Check it on another project"
+      },
+      "boundary": "Benefits across projects have not been established in controlled comparisons. Improvement is not automatic. Final independent SFTP acceptance is still pending.",
+      "measure": "Judge it by less rework, less of your time and whether the full cost is worthwhile."
+    },
+    "relationship": {
+      "kicker": "How we fit with familiar AI tools",
+      "title": "AI supplies the power.\nA team puts it to work.",
+      "intro": "Think of underlying AI capabilities as utilities. Agent Team brings helpers, working methods and checks together around a task you want to complete.",
+      "layers": [
+        {
+          "title": "Underlying AI capabilities",
+          "text": "Like utilities, they power understanding, writing and reasoning."
+        },
+        {
+          "title": "Agent Team",
+          "text": "Organize who does what, how work is handed over and how it is checked."
+        },
+        {
+          "title": "Your task",
+          "text": "Start with a clear goal and judge the work by its actual results."
+        }
+      ],
+      "familiar": "ChatGPT, Claude, Kimi, Qwen and Doubao are familiar AI products you can use directly to get work done. Agent Team focuses on projects that need roles, handoffs and repeated checks.",
+      "boundary": "The utilities analogy describes underlying capabilities. These products also provide their own tools and workflows. This is not a claim of integration with every provider or an official partnership; available services must be confirmed for the current version."
+    }
+  },
+  "cases": {
+    "nav": "Showcase",
+    "title": "Films and case studies",
+    "intro": "Explore our Li-Ning pickleball videos and meet the AI team behind a website project in our company film.",
+    "eyebrow": "SMARTSCITY / WORK IN PRACTICE",
+    "browse": "Explore scenarios",
+    "case4": "Li-Ning pickleball",
+    "case4desc": "Two short films introduce the HYPERPOWER 50 paddle and teach a soft shot at the net.",
+    "case5": "Introducing Smartscity",
+    "case5desc": "How our work on distributed systems shaped Life, a workspace for AI teams.",
+    "catalogNote": "Cases 1–3 include interactive demonstrations. Watch the films in Cases 4 and 5 inline or open each video separately.",
+    "commerceTitle": "Li-Ning pickleball",
+    "commerceIntro": "For a cross-border commerce pilot in Southeast Asia, we made two films about one paddle. The first introduces the product. The second teaches a shot.",
+    "commerceBoundary": "These videos are content samples, not evidence of sales, conversions, platform publication, or a commercial partnership with Li-Ning.",
+    "productVideo": "HYPERPOWER 50 product introduction",
+    "productDesc": "25 sec · English · ACPV017-13, 13.3 mm thick",
+    "dinkVideo": "Pickleball basics: the dink",
+    "dinkDesc": "45 sec · English teaching draft · Learn the soft shot at the net.",
+    "brandTitle": "Meet Smartscity",
+    "brandIntro": "83 sec · Mandarin with Chinese captions. Follow a website project in Life as AI teammates divide the work, build the site and check the results.",
+    "brandBoundary": "The film communicates the company vision; it does not verify individual product capabilities or business outcomes.",
+    "videoOpen": "Open video file",
+    "case1": "Your everyday work partner",
+    "case1desc": "Weekly reports, sales follow-ups and support reviews. Turn scattered information into next steps.",
+    "case2": "One topic. Three short videos.",
+    "case2desc": "Research the lead, shape the content, review the result. Help useful stories reach potential customers.",
+    "open": "Explore the case ↗",
+    "back": "All showcases",
+    "demo": "Interactive concept · No live research or publishing",
+    "hero1": "You spot the story.",
+    "hero2": "Your team shapes the content.",
+    "herodesc": "Spend less time chasing sources, drafting and planning edits. Give your team a lead, then decide what deserves to reach an audience.",
+    "start": "See how it works ↓",
+    "reviewLink": "Try the review ↗",
+    "inputLabel": "YOUR BRIEF",
+    "prompt": "I saw a discussion about APEC and Indonesian mining. Some mention jobs; others say companies are leaving. Investigate, prepare three short videos, and show me before publishing.",
+    "output": "WHAT COMES BACK",
+    "deliverables": [
+      "Research notes",
+      "Three scripts and editing plans",
+      "A publishing pack for your approval"
+    ],
+    "chapters": ["Brief", "Research", "Create", "Review", "Business"],
+    "workspace": "Content studio",
+    "project": "Indonesian mining · Story brief",
+    "newTask": "New task",
+    "employees": "My employees",
+    "files": "Deliverables",
+    "activity": "Work log",
+    "chat": "Conversation",
+    "result": "Deliverables",
+    "assistant": "Content partner",
+    "reply": "I will check the jobs and withdrawal claims separately, starting with speakers, original statements and dates. Unsupported points will remain questions, not conclusions.",
+    "artifact": "Story verification checklist",
+    "artifactDetail": "3 questions · Original links needed",
+    "awaiting": "Waiting for your original video or link",
+    "step1": "01 / START WITH A BRIEF",
+    "step1title": "You do not have to chase every thread.",
+    "step1body": "Share a topic, an audience and a business goal. Your team breaks down the work. You can see what has been checked and what is still missing.",
+    "step2": "02 / RESEARCH BEFORE WRITING",
+    "step2title": "Comments are leads. Evidence earns a place.",
+    "step2body": "Three claims in one discussion may describe different situations. Align dates, locations and definitions before deciding how to tell the story.",
+    "claims": [
+      {
+        "title": "“How many jobs were created?”",
+        "status": "Original statement needed",
+        "body": "Find the full statement, speaker, year and mineral. Separate direct jobs from indirect employment.",
+        "source": "Needed: original recording and transcript"
+      },
+      {
+        "title": "“Companies are taking equipment home?”",
+        "status": "A comment to investigate",
+        "body": "Check individual companies, projects and announcement dates. One project change does not establish an industry-wide exit.",
+        "source": "Needed: company notices, project records, independent coverage"
+      },
+      {
+        "title": "“Mining promises were broken?”",
+        "status": "No conclusion yet",
+        "body": "Identify the promise, who made it and which project it concerns. Keep it an open question until evidence is available.",
+        "source": "Needed: original commitment, implementation records, response"
+      }
+    ],
+    "researchNote": "This illustrates a verification method, not completed news research. The claims are leads supplied in the user’s brief.",
+    "step3": "03 / ONE RESEARCH BASE, THREE STORIES",
+    "step3title": "Same groundwork. Different ways in.",
+    "step3body": "Lead with a question on Douyin, explain the checklist on Xiaohongshu, and add context in English for TikTok. Hand off storyboards, captions, narration and source notes for editing in Jianying.",
+    "platforms": [
+      {
+        "name": "Douyin",
+        "lang": "Chinese · Question first",
+        "title": "就业机会，还是企业撤离？",
+        "hook": "同一条印尼矿业热点，为什么出现两种声音？先别急着选边，核对三个问题。",
+        "tags": "#印尼矿业 #就业观察 #信息核查",
+        "scenes": [
+          "00–05s / Introduce the question",
+          "05–25s / Separate dates and projects",
+          "25–40s / Explain sources and gaps"
+        ],
+        "cta": "想自己核对？领取选题核查清单。"
+      },
+      {
+        "name": "Xiaohongshu",
+        "lang": "Chinese · Practical checklist",
+        "title": "看懂印尼矿业新闻，先问这 3 件事",
+        "hook": "是同一年、同一个项目、同一种就业口径吗？把这张核查清单留好，再判断新闻怎么说。",
+        "tags": "#出海观察 #印尼矿业 #调研清单",
+        "scenes": [
+          "Opening / One debate, three questions",
+          "Body / Dates, projects and definitions",
+          "Closing / Save the checklist"
+        ],
+        "cta": "收藏这份方法，需要项目调研可进一步咨询。"
+      },
+      {
+        "name": "TikTok",
+        "lang": "English · Background and context",
+        "title": "Jobs or an exodus? Start with the evidence.",
+        "hook": "Two claims about Indonesian mining are circulating. Before drawing conclusions, check the date, the project and how jobs are counted.",
+        "tags": "#IndonesiaMining #FactCheck #BusinessResearch",
+        "scenes": [
+          "00–05s / Frame the question",
+          "05–25s / Check dates and context",
+          "25–40s / Explain what is still unknown"
+        ],
+        "cta": "Get the research checklist before your next business decision."
+      }
+    ],
+    "tagsLabel": "Candidate tags · Popularity unverified",
+    "scriptLabel": "Narration / storyboard sample",
+    "voice": "Listen to English narration",
+    "voiceUnavailable": "No English voice is available in this browser. Please read the narration script.",
+    "voiceNote": "Browser voice preview varies by device; this is not an exported video audio track.",
+    "voicePlaying": "Stop narration",
+    "handoff": "Download this editing checklist",
+    "step4": "04 / YOU HAVE THE FINAL SAY",
+    "step4title": "Ready for your audience? You decide.",
+    "step4body": "Choose a platform. Review the title, script, tags and call to action. Leave feedback when needed. Approval applies only to this platform and version.",
+    "confirm": "I checked this version’s content, asset rights and publishing copy (demo)",
+    "feedback": "Revision feedback",
+    "placeholder": "For example: explain project differences before using “exodus”.",
+    "reject": "Request changes",
+    "approve": "Approve version",
+    "publish": "Simulate publishing",
+    "pending": "Awaiting review · Publishing locked",
+    "approved": "Version approved · Simulation unlocked",
+    "rejected": "Feedback recorded · Revise and review again",
+    "revised": "Create revised demo draft",
+    "revisionNote": "Revision note",
+    "published": "Simulation complete · Nothing was sent to any platform",
+    "feedbackRequired": "Please enter your revision feedback first.",
+    "revisedStatus": "Revised demo draft ready · Review again",
+    "revisionPrefix": "Adjust the framing using this feedback: ",
+    "disclaimer": "This demonstrates handoff and review. No connection to Jianying, Douyin, Xiaohongshu or TikTok is made. Real publishing needs assets, account authorization and platform support.",
+    "step5": "05 / FROM CONTENT TO A CONVERSATION",
+    "step5title": "There is a next step after the view.",
+    "step5body": "For an overseas research service, evidence-led content can build trust. Give interested viewers a checklist and a route to discuss a specific project.",
+    "funnel": [
+      {
+        "title": "Watch",
+        "body": "After publication, record views and completion by platform."
+      },
+      {
+        "title": "Get the checklist",
+        "body": "Offer an entry point where the platform permits it, and record the source."
+      },
+      {
+        "title": "Discuss a need",
+        "body": "Separate casual comments from enquiries with a project, budget and timeline."
+      },
+      {
+        "title": "Measure the result",
+        "body": "Subtract content, distribution and service costs from revenue to assess contribution."
+      }
+    ],
+    "businessNote": "An illustrative acquisition path, not an earnings promise. Results need a measured pilot.",
+    "ctaTitle": "Make the next story yours.",
+    "ctaBody": "Bring a topic, a target audience and an action you want viewers to take.",
+    "contact": "Discuss your scenario ↗",
+    "weeklyTitle": "Less assembling. More understanding.",
+    "weeklyIntro": "A weekly report starts with scattered sheets and ends with assignable actions. All examples below are fictional.",
+    "weekly": [
+      {
+        "title": "Your brief",
+        "body": "“Turn this week’s store sheets into a report. Explain exceptions, gaps and next steps, then send it to me for review.”"
+      },
+      {
+        "title": "The team assembles",
+        "body": "Sample draft: Store A sold CNY 120,000, up from CNY 100,000 last week (+20%). Stores B and C have missing data and are excluded from overall conclusions."
+      },
+      {
+        "title": "Trace the numbers",
+        "body": "Sample source: the Store A row in the weekly sheet, using matching periods. Next step: ask the B and C store owners for missing figures."
+      },
+      {
+        "title": "Review before use",
+        "body": "Check definitions and missing information. Assign owners for next week. Regenerate when data arrives, then decide whether to send."
+      }
+    ],
+    "scroll": {
+      "hint": "Scroll to move the story forward",
+      "skip": "Skip to the hands-on review ↗",
+      "label": "From a lead to a publishing pack",
+      "steps": [
+        {
+          "title": "You stop scrolling.\nA story catches your eye.",
+          "body": "One speech. Two competing claims. You do not need an instant verdict. Start by giving your team the question."
+        },
+        {
+          "title": "Leave the noise behind.\nBring the evidence forward.",
+          "body": "Align the original words, dates and projects. Keep gaps visible. See the reasoning behind a conclusion, not just the conclusion."
+        },
+        {
+          "title": "Research once.\nSpeak to three audiences.",
+          "body": "A question for Douyin, a checklist for Xiaohongshu, and English context for TikTok. Storyboards, captions and narration come together for your review."
+        }
+      ],
+      "lead": "ORIGINAL LEAD",
+      "comment1": "“How many jobs?”",
+      "comment2": "“Are companies leaving?”",
+      "unknown": "VERIFY BEFORE CONCLUDING",
+      "evidence": "RESEARCH NOTES",
+      "checks": [
+        "Find the full statement",
+        "Align projects and dates",
+        "Mark evidence gaps"
+      ],
+      "pack": "THREE CONTENT PACKS · AWAITING REVIEW",
+      "detail": "Open verification questions and source requirements"
+    },
+    "phone": {
+      "label": "Short-video phone preview",
+      "note": "Phone playback mockup · Fictional account and counts; no platform connection",
+      "play": "Play narrated video",
+      "pause": "Pause playback",
+      "following": "Following",
+      "recommended": "For you",
+      "search": "Search",
+      "user": "@Smartscity Research",
+      "description": "Two claims about Indonesian mining. Check three questions first.",
+      "tags": "#Indonesia #APEC #IndonesiaMining #BusinessResearch",
+      "like": "Like",
+      "comment": "Comments",
+      "save": "Save",
+      "share": "Share",
+      "follow": "Follow creator",
+      "audio": "Original audio · Smartscity Research",
+      "silent": "Narrated sample video",
+      "home": "Home",
+      "friends": "Friends",
+      "inbox": "Inbox",
+      "profile": "Profile",
+      "close": "Close",
+      "commentTitle": "Comments · Demo",
+      "commentBody": "Research notes: Start with original sources, then read the comments.",
+      "shareTitle": "Share · Demo",
+      "shareBody": "This previews the share panel. Nothing is sent or shared to a platform.",
+      "scenes": [
+        "Jobs or an exodus?",
+        "Same year? Same project?",
+        "Evidence before conclusions."
+      ],
+      "sceneLabels": [
+        "01 / THE QUESTION",
+        "02 / CHECK THE CONTEXT",
+        "03 / KEEP GAPS VISIBLE"
+      ],
+      "mute": "Mute audio",
+      "unmute": "Enable audio",
+      "language": "Video language",
+      "error": "Video unavailable. Retry or download the MP4.",
+      "download": "Download MP4"
+    },
+    "media": {
+      "zh": {
+        "title": "中文配音 · 中文字幕",
+        "hook": "关于印尼矿业，有人谈就业，也有人说企业在撤离。面对两种声音，先别急着下结论。第一，找完整发言。第二，核对企业、项目和时间。第三，分清直接岗位与间接就业。评论只是线索，不能代表整个行业。证据不够，就保留疑问。这是一段核查方法演示，不是已完成的新闻调查。",
+        "tags": "#印尼 #APEC #印尼矿业 #信息核查",
+        "caption": "印尼矿业的两种声音，先核对三个问题。",
+        "user": "@Smartscity 出海观察",
+        "audio": "中文原创旁白 · Smartscity",
+        "cta": "领取核查清单，让判断有据可依。",
+        "scenes": [
+          "第一幕 / 展示争议问题",
+          "第二幕 / 核对原话、项目、时间",
+          "第三幕 / 提醒证据与缺口"
+        ]
+      },
+      "en": {
+        "title": "English narration · English captions",
+        "hook": "Two claims about Indonesian mining are circulating. Some discuss jobs. Others say companies are leaving. Do not rush to a conclusion. Find the full statement. Check the company, project and date. Separate direct jobs from indirect employment. A comment is a lead, not proof of an industry trend. Keep evidence gaps visible. This demonstrates a research method, not completed news reporting.",
+        "tags": "#Indonesia #APEC #IndonesiaMining #FactCheck",
+        "caption": "Two claims about Indonesian mining. Check three questions first.",
+        "user": "@Smartscity Research",
+        "audio": "English narration · Smartscity",
+        "cta": "Get the checklist. Put evidence before conclusions.",
+        "scenes": [
+          "Scene 1 / Frame the question",
+          "Scene 2 / Verify statements, projects and dates",
+          "Scene 3 / Explain sources and evidence gaps"
+        ]
+      }
+    },
+    "audition": {
+      "title": "Listen to the new voice previews",
+      "intro": "Warm synthetic female voices, with a gentle pace and room for pauses. Listen before choosing the voice for the full videos.",
+      "zhLabel": "中文试听",
+      "enLabel": "English preview",
+      "zhText": "看到一条热议的消息，我们不必急着下结论。先听听原话，再看看证据。把复杂的信息，慢慢说清楚，让每一次判断，都更踏实一点。",
+      "enText": "When a story catches our attention, we don't have to rush to a conclusion. Let's listen to the original words, look at the evidence, and make the picture a little clearer, one step at a time.",
+      "download": "Download preview",
+      "note": "Standard synthetic voices, with no imitation of a real person. These are auditions; the full videos have not been replaced yet."
+    },
+    "case3": "One creator. A video operations team.",
+    "case3desc": "Connect ideas, production and review. Set the direction, give your agents clear roles, and inspect the work as it moves forward.",
+    "filmTitle": "How an AI team builds a website",
+    "musicCredit": "Music in the tutorial",
+    "musicEdit": "Excerpted with volume adjustments."
+  },
+  "case3": {
+    "title": "One creator. A video operations team.",
+    "intro": "Connect ideas, production and review. Set the direction, give your agents clear roles, and inspect the work as it moves forward.",
+    "eyebrow": "CASE 03 / AGENT TEAM IN ACTION",
+    "watch": "Watch the product film",
+    "download": "Download English video",
+    "alternate": "观看中文版",
+    "videoLabel": "English female narration",
+    "voice": "Warm, clear neural female narration. The supplied portraits are visual material; the voice is not that of the person pictured and implies no endorsement.",
+    "note": "Based on owner-provided product screens, with labeled workflow illustrations. Screens record the November 19, 2026 version. Publishing requires account authorization and review; available integrations depend on the current product version.",
+    "workflow": "From an idea to a film you can review",
+    "workflowIntro": "Start with a shared project containing your goal, assets and acceptance requirements.",
+    "steps": [
+      {
+        "title": "Create a project and set the goal",
+        "body": "Create a video operations project. Add your lead, images, audience, duration, language and key message."
+      },
+      {
+        "title": "Assign your digital employees",
+        "body": "Add product, operations and quality roles, with clear responsibility for direction, production and checks."
+      },
+      {
+        "title": "Open the work and refine it",
+        "body": "Review scripts, captions and video beside the conversation. Give specific feedback and check the revised result."
+      },
+      {
+        "title": "Review before arranging publication",
+        "body": "Check sources, visuals, pronunciation and titles. Authorize the account and follow the platform’s review requirements."
+      }
+    ],
+    "valueTitle": "Save your attention for creative decisions",
+    "values": [
+      {
+        "title": "Visible responsibilities",
+        "body": "Give direction, production and review distinct owners, reducing repeated explanations."
+      },
+      {
+        "title": "Work in one place",
+        "body": "Keep conversations, scripts, videos and review records together in the project."
+      },
+      {
+        "title": "Your decision",
+        "body": "Watch the film, listen to the narration and request changes before deciding to publish."
+      }
+    ],
+    "screensTitle": "Show the product through its working screens",
+    "teamCaption": "Product screen record: project members and their responsibilities.",
+    "reviewCaption": "Product screen record: video handoff, quality feedback and phone preview.",
+    "transcript": "Full narration and storyboard",
+    "cta": "Explore Smartscity Agent Team",
+    "back": "All cases",
+    "sceneDemo": "WORKFLOW ILLUSTRATION",
+    "sceneReal": "PRODUCT SCREEN · 2026.11.19",
+    "scenePhoto": "SUPPLIED PORTRAIT · SYNTHETIC VOICE",
+    "scenes": [
+      {
+        "title": "One creator. A team beside you.",
+        "label": "YOUR VIDEO OPERATIONS PARTNER",
+        "narration": "Making videos is rarely just about ideas. It is all the work in between. Give that work a team, with Smartscity agents beside you.",
+        "kind": "portrait-light",
+        "items": ["You set the direction", "The team moves work forward"]
+      },
+      {
+        "title": "Start with a clear brief",
+        "label": "GET STARTED / CREATE A PROJECT",
+        "narration": "Create a video operations project. Add a story lead, your images and requirements. Explain your audience, the length, and the language.",
+        "kind": "brief",
+        "items": [
+          "Project: Video operations",
+          "Assets: A story lead and two portraits",
+          "Brief: Vertical video, warm voice, review first"
+        ]
+      },
+      {
+        "title": "Give each role a purpose",
+        "label": "PRODUCT / OPERATIONS / QUALITY",
+        "narration": "Product shapes the direction. Operations develops scripts and video. Quality checks sources and deliverables. The project makes responsibilities visible.",
+        "kind": "team",
+        "items": [
+          "Product sets direction",
+          "Operations makes content",
+          "Quality checks the result"
+        ]
+      },
+      {
+        "title": "Turn a lead into a story",
+        "label": "SOURCES / SCRIPT / CAPTIONS",
+        "narration": "Keep sources, scripts and captions together. Make verified facts and open questions clear. Spend less effort repeating context, and more attention on the story.",
+        "kind": "research",
+        "items": [
+          "Keep sources and opinions distinct",
+          "Shape the script around your audience",
+          "Check titles, captions and visuals together"
+        ]
+      },
+      {
+        "title": "Review beside the conversation",
+        "label": "VIDEO HANDOFF / PHONE PREVIEW",
+        "narration": "Open the deliverable to watch the video and read review notes beside the conversation. Check Chinese and English versions separately for their intended audiences.",
+        "kind": "review",
+        "items": ["Watch the visuals", "Listen to the voice", "Read the review"]
+      },
+      {
+        "title": "Keep the final decision",
+        "label": "FEEDBACK / REVIEW / PUBLISHING PREP",
+        "narration": "Ask for a sharper opening or a more relaxed pace. Give specific feedback, then check the revision. Before publishing, confirm content, account access and platform requirements.",
+        "kind": "feedback",
+        "items": [
+          "“Start with the value for the viewer.”",
+          "“Relax the pace. Let key lines breathe.”",
+          "Check the revision before publication"
+        ]
+      },
+      {
+        "title": "Your direction. Shared progress.",
+        "label": "SMARTSCITY AGENT TEAM",
+        "narration": "From an idea to a film you can review. Keep your focus on creativity and judgment, while your agent team helps move the work forward.",
+        "kind": "portrait-warm",
+        "items": ["Start with your next story", "SMARTSCITY.COM"]
       }
     ]
   }

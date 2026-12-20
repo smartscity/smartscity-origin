@@ -1,0 +1,36 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import EmployeeSkillTree from './EmployeeSkillTree.astro';
+import SellerNotes from './SellerNotes.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<section
+  id="skills"
+  class="at-section at-pale"
+  data-chapter="skills"
+  aria-labelledby="skill-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">03 / {t.chapters[2]}</p>
+    <h2 id="skill-title">{t.skills.title}</h2>
+    <p class="at-lead">{t.skills.intro}</p>
+    <EmployeeSkillTree lang={lang} />
+    <div class="skill-equation">
+      <h3>{t.skills.notPrompt}</h3>
+      <p>
+        {t.skills.formula.map((word, i) => (
+          <Fragment>
+            {i > 0 && <span aria-hidden="true"> + </span>}
+            <strong>{word}</strong>
+          </Fragment>
+        ))}
+      </p>
+    </div>
+    <SellerNotes lang={lang} note="skills" />
+  </div>
+</section>

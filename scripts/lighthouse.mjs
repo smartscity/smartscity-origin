@@ -1,32 +1,46 @@
-import lighthouse from 'lighthouse';
+import lighthouse, { desktopConfig } from 'lighthouse';
 import { launch } from 'chrome-launcher';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const chrome = await launch({
   chromePath: process.env.CHROME_PATH,
   chromeFlags: ['--headless', '--no-sandbox'],
 });
-mkdirSync('.lighthouse', { recursive: true });
+const auditPath = process.env.LIGHTHOUSE_PATH || '/en/';
+const reportDirectory =
+  auditPath === '/en/'
+    ? '.lighthouse'
+    : `.lighthouse/${auditPath.replace(/[^a-zA-Z0-9-]/g, '_')}`;
+mkdirSync(reportDirectory, { recursive: true });
 try {
   for (const formFactor of ['desktop', 'mobile']) {
-    const result = await lighthouse('http://127.0.0.1:4321/en/', {
-      port: chrome.port,
-      output: ['html', 'json'],
-      logLevel: 'error',
-      onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-      formFactor,
-      screenEmulation:
-        formFactor === 'desktop'
-          ? {
-              mobile: false,
-              width: 1440,
-              height: 1000,
-              deviceScaleFactor: 1,
-              disabled: false,
-            }
-          : undefined,
-    });
-    writeFileSync(`.lighthouse/${formFactor}.html`, result.report[0]);
-    writeFileSync(`.lighthouse/${formFactor}.json`, result.report[1]);
+    const result = await lighthouse(
+      new URL(auditPath, 'http://127.0.0.1:4321').href,
+      {
+        port: chrome.port,
+        output: ['html', 'json'],
+        logLevel: 'error',
+        onlyCategories: [
+          'performance',
+          'accessibility',
+          'best-practices',
+          'seo',
+        ],
+        formFactor,
+        screenEmulation:
+          formFactor === 'desktop'
+            ? {
+                mobile: false,
+                width: 1440,
+                height: 1000,
+                deviceScaleFactor: 1,
+                disabled: false,
+              }
+            : undefined,
+      },
+      formFactor === 'desktop' ? desktopConfig : undefined,
+    );
+    writeFileSync(`${reportDirectory}/${formFactor}.html`, result.report[0]);
+    writeFileSync(`${reportDirectory}/${formFactor}.json`, result.report[1]);
     const lhr = result.lhr;
     console.log(
       JSON.stringify({

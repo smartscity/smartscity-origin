@@ -198,6 +198,8 @@
     transform: translateY(-3.5px) rotate(-45deg);
   }
   .site-header .mobile-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     position: absolute;
     inset: 100% 0 auto;
     padding: 18px 28px 32px;
@@ -207,6 +209,24 @@
     border-bottom: 1px solid var(--line);
     box-shadow: 0 28px 35px #0002;
   }
+  /* Keep the native disclosure and the catalog link separate touch targets. */
+  .mobile-showcase,
+  .mobile-showcase + .nav-group {
+    grid-area: 1 / 1;
+  }
+  .mobile-showcase {
+    display: flex;
+    align-items: center;
+    align-self: start;
+    margin-right: 52px;
+    z-index: 1;
+  }
+  .mobile-nav .mobile-showcase + .nav-group > summary {
+    width: 52px;
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+  .mobile-showcase,
   .mobile-nav .nav-group > summary {
     font-size: 28px;
     font-weight: 600;

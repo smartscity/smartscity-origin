@@ -1,0 +1,114 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import {
+  digitalEmployees,
+  employeeSkillBranches,
+  featuredSkill,
+} from '../../data/agentTeamShowcase';
+import EmployeePortrait from './EmployeePortrait.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+const employees = digitalEmployees(lang);
+---
+
+<fieldset class="employee-skill-tree">
+  <legend>{t.skills.tree.choose}</legend>
+  {employees.map((employee) => (
+    <div class="tree-person">
+      <input
+        class="employee-tree-radio"
+        type="radio"
+        name="skill-employee"
+        id={`skill-employee-${employee.id}`}
+        value={employee.id}
+        checked={employee.id === 'architect'}
+        data-employee-choice
+      />
+      <label class="employee-tree-label" for={`skill-employee-${employee.id}`}>
+        {employee.name}
+      </label>
+      <div
+        class="employee-tree-panel"
+        data-employee-tree={employee.id}
+        role="group"
+        aria-label={employee.title}
+      >
+        <div class="skill-tree-root">
+          <EmployeePortrait employee={employee.id} />
+          <p class="at-kicker">{t.skills.tree.relationship}</p>
+          <h3>{employee.title}</h3>
+          <p>{employee.description}</p>
+        </div>
+        <div class="skill-tree-connector" aria-hidden="true"></div>
+        <div class="skill-tree-branches">
+          {employeeSkillBranches(employee).map((branch) => (
+            <section
+              class="skill-tree-branch"
+              aria-label={t.skills.tree.categories[branch.category].title}
+            >
+              <h4>{t.skills.tree.categories[branch.category].title}</h4>
+              <p>{t.skills.tree.categories[branch.category].description}</p>
+              <ul>
+                {branch.skillIds.map((id) => (
+                  <li>
+                    <details class="tree-skill" open={id === featuredSkill.id}>
+                      <summary>
+                        <span>{t.skills.names[id]}</span>
+                        <span class="tree-expand" aria-hidden="true">
+                          +
+                        </span>
+                      </summary>
+                      <div class="tree-skill-detail">
+                        <p>{t.skills.descriptions[id]}</p>
+                        {id === featuredSkill.id ? (
+                          <Fragment>
+                            <ul>
+                              {t.skills.requirements.map((item) => (
+                                <li>{item}</li>
+                              ))}
+                            </ul>
+                            <dl>
+                              <div>
+                                <dt>{t.skills.capability}</dt>
+                                <dd>{t.skills.architecture}</dd>
+                              </div>
+                              <div>
+                                <dt>{t.skills.version}</dt>
+                                <dd>v{featuredSkill.version}</dd>
+                              </div>
+                              <div>
+                                <dt>{t.skills.tokenImpact}</dt>
+                                <dd>
+                                  +
+                                  {new Intl.NumberFormat(lang).format(
+                                    featuredSkill.tokenImpact,
+                                  )}
+                                  %
+                                </dd>
+                              </div>
+                            </dl>
+                            <small>{t.skills.sample}</small>
+                          </Fragment>
+                        ) : (
+                          <small>{t.skills.tree.method}</small>
+                        )}
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  ))}
+</fieldset>
+<div class="skill-tree-footnote">
+  <p>{t.skills.tree.open}</p>
+  <p>{t.skills.tree.review}</p>
+</div>
+<p class="at-caption">{t.skills.tree.note}</p>

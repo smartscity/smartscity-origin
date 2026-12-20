@@ -1,0 +1,115 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+const { lang } = Astro.props as { lang: Locale };
+const t = dictionaries[lang].cases.audition;
+---
+
+<section
+  class="voice-auditions"
+  id="voice-auditions"
+  aria-labelledby="voice-audition-title"
+>
+  <h3 id="voice-audition-title">{t.title}</h3>
+  <p>{t.intro}</p>
+  <div class="voice-audition-grid">
+    {['zh', 'en'].map((code) => (
+      <article>
+        <h4>{code === 'zh' ? t.zhLabel : t.enLabel}</h4>
+        <audio
+          controls
+          preload="none"
+          aria-label={code === 'zh' ? t.zhLabel : t.enLabel}
+          src={`/audio/showcase/${code}-warm-preview.mp3`}
+        ></audio>
+        <p lang={code === 'zh' ? 'zh-CN' : 'en'}>
+          {code === 'zh' ? t.zhText : t.enText}
+        </p>
+        <a href={`/audio/showcase/${code}-warm-preview.mp3`} download>
+          {t.download}
+        </a>
+      </article>
+    ))}
+  </div>
+  <p class="voice-audition-note">{t.note}</p>
+</section>
+<style>
+  .voice-auditions {
+    margin-top: 36px;
+    padding: 28px;
+    border: 1px solid #cbd8c5;
+    background: #f1f5ed;
+    border-radius: 16px;
+    scroll-margin-top: 140px;
+  }
+  .voice-auditions h3 {
+    font-size: 26px;
+  }
+  .voice-auditions > p {
+    margin-top: 12px;
+    font-size: 16px;
+    color: #58685e;
+  }
+  .voice-audition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .voice-audition-grid article {
+    padding: 22px;
+    background: white;
+    border: 1px solid #dce3da;
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .voice-audition-grid h4 {
+    margin: 0 0 16px;
+    font-size: 18px;
+  }
+  .voice-audition-grid audio {
+    width: 100%;
+    display: block;
+  }
+  .voice-audition-grid p {
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .voice-audition-grid a {
+    display: inline-block;
+    margin-top: 18px;
+    color: #207951;
+    text-decoration: underline;
+    font-size: 14px;
+  }
+  .voice-auditions .voice-audition-note {
+    font-size: 14px;
+  }
+  @media (max-width: 700px) {
+    .voice-auditions {
+      padding: 20px;
+    }
+    .voice-audition-grid {
+      grid-template-columns: 1fr;
+    }
+    .voice-audition-grid article {
+      padding: 16px;
+    }
+  }
+</style>
+<script>
+  const scope = document.querySelector('[data-case-demo]');
+  scope?.addEventListener(
+    'play',
+    (event) => {
+      const current = event.target;
+      if (!(current instanceof HTMLMediaElement)) return;
+      scope
+        .querySelectorAll<HTMLMediaElement>('audio,video')
+        .forEach((media) => {
+          if (media !== current) media.pause();
+        });
+    },
+    true,
+  );
+</script>

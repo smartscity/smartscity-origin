@@ -1,0 +1,18 @@
+{
+  "engine": "Microsoft Edge neural speech via edge-tts",
+  "style": "Standard synthetic female voices; gentle pace; no imitation of any real person",
+  "samples": [
+    {
+      "language": "zh",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-8%",
+      "text": "看到一条热议的消息，我们不必急着下结论。先听听原话，再看看证据。把复杂的信息，慢慢说清楚，让每一次判断，都更踏实一点。"
+    },
+    {
+      "language": "en",
+      "voice": "en-US-JennyNeural",
+      "rate": "-7%",
+      "text": "When a story catches our attention, we don't have to rush to a conclusion. Let's listen to the original words, look at the evidence, and make the picture a little clearer, one step at a time."
+    }
+  ]
+}

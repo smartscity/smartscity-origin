@@ -1,0 +1,142 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { digitalEmployees } from '../../data/agentTeamShowcase';
+import SellerNotes from './SellerNotes.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+const employees = digitalEmployees(lang);
+const positions = [
+  [170, 180],
+  [310, 70],
+  [620, 70],
+  [760, 180],
+  [465, 285],
+];
+---
+
+<section
+  id="hero"
+  class="at-hero at-dark"
+  data-chapter="hero"
+  aria-labelledby="hero-title"
+>
+  <div class="at-hero-sticky">
+    <div class="at-hero-copy">
+      <p class="at-kicker">{t.productLabel}</p>
+      <h1 id="hero-title">
+        {t.hero.title.split('\n').map((line) => (
+          <span>{line}</span>
+        ))}
+      </h1>
+      <p class="at-lead">{t.hero.subtitle}</p>
+    </div>
+    <figure class="workforce-network" aria-label={t.hero.caption}>
+      <svg viewBox="0 0 930 350" aria-hidden="true">
+        <defs>
+          <radialGradient id="core-glow">
+            <stop stop-color="#c3f7cc" />
+            <stop offset=".24" stop-color="#8ee0ac" stop-opacity=".8" />
+            <stop offset="1" stop-color="#66c79d" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="core-metal" x2="1" y2="1">
+            <stop stop-color="#e8f9d8" />
+            <stop offset=".42" stop-color="#7cc29b" />
+            <stop offset=".7" stop-color="#234e3d" />
+            <stop offset="1" stop-color="#b7e5a0" />
+          </linearGradient>
+        </defs>
+        <g
+          class="network-orbits"
+          fill="none"
+          stroke="#7bc39c"
+          stroke-opacity=".16"
+        >
+          <ellipse cx="465" cy="175" rx="350" ry="130" />
+          <ellipse cx="465" cy="175" rx="245" ry="95" />
+          <ellipse cx="465" cy="175" rx="140" ry="62" />
+        </g>
+        <g
+          class="network-edges"
+          stroke="#81c89e"
+          stroke-opacity=".55"
+          stroke-dasharray="3 7"
+        >
+          {positions.map(([x, y]) => (
+            <path d={`M465 175 L${x} ${y}`} />
+          ))}
+        </g>
+        <g class="employee-core">
+          <circle
+            cx="465"
+            cy="175"
+            r="120"
+            fill="url(#core-glow)"
+            opacity=".55"
+          />
+          <rect
+            x="422"
+            y="132"
+            width="86"
+            height="86"
+            rx="24"
+            fill="url(#core-metal)"
+            transform="rotate(45 465 175)"
+          />
+          <rect
+            x="440"
+            y="150"
+            width="50"
+            height="50"
+            rx="14"
+            fill="#123629"
+            transform="rotate(45 465 175)"
+          />
+          <circle cx="465" cy="175" r="12" fill="#e2ffcf" />
+        </g>
+        {employees.map((employee, i) => (
+          <g
+            class="employee-satellite"
+            style={`--node-x:${465 - positions[i][0]}px;--node-y:${175 - positions[i][1]}px`}
+          >
+            <circle
+              cx={positions[i][0]}
+              cy={positions[i][1]}
+              r="30"
+              fill="#173d2c"
+              stroke="#94d4a6"
+              stroke-width="1.5"
+            />
+            <path
+              d={`M${positions[i][0] - 8} ${positions[i][1]}h16 M${positions[i][0]} ${positions[i][1] - 8}v16`}
+              stroke="#c7edc8"
+              stroke-width="2"
+            />
+            <text
+              x={positions[i][0]}
+              y={positions[i][1] + 52}
+              text-anchor="middle"
+              fill="#d7e9d9"
+              font-size="14"
+            >
+              {employee.name}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <figcaption>
+        <span class="core-one">{t.hero.one}</span>
+        <span class="core-team">{t.hero.team}</span>
+      </figcaption>
+    </figure>
+    <div class="hero-baseline">
+      <span>{t.hero.human}</span>
+      <a href="#employees">
+        {t.scroll} <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <SellerNotes lang={lang} note="hero" />
+  </div>
+</section>

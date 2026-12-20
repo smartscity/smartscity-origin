@@ -508,67 +508,67 @@
     "metaTitle": "Smartscity 必赢科技 — 企业智能体赋能",
     "metaDescription": "Smartscity 面向企业智能体赋能，将明确任务、角色协作、企业知识、受控工具执行与证据验收结合，从有边界的试点开始。",
     "eyebrow": "SMARTSCITY / 企业智能体",
-    "headline": "以智能体，",
-    "headlineAccent": "拓展企业工作能力。",
-    "intro": "让专业能力成为可协作、可执行、可验证的企业智能体能力。从一项明确任务、约定的边界和可复核的试点开始。",
-    "primary": "讨论试点",
+    "headline": "人手不够，",
+    "headlineAccent": "让 AI 团队来帮忙。",
+    "intro": "有想法，却总抽不出人推进？从整理需求、写方案，到开发和测试，让 AI 分工参与。你来定方向、做决定，先从一件具体的事试起。",
+    "primary": "聊聊你想做的事",
     "secondary": "了解方法",
-    "visualLabel": "从明确任务，到共同验收。",
+    "visualLabel": "说清一件事，一起往前做。",
     "visualNote": "工作流示意 · 试点范围、访问权限与验收条件需要事先约定。",
     "flow": [
       {
-        "title": "定义目标",
-        "text": "任务 · 输入 · 验收"
+        "title": "你说想做什么",
+        "text": "目标 · 已有资料 · 完成标准"
       },
       {
-        "title": "组织工作",
-        "text": "角色 · 知识 · 工具"
+        "title": "AI 分工参与",
+        "text": "理需求 · 出方案 · 动手做"
       },
       {
-        "title": "复核结果",
-        "text": "交付物 · 证据 · 边界"
+        "title": "一起检查结果",
+        "text": "做了什么 · 还缺什么 · 下一步"
       }
     ],
-    "capabilityEyebrow": "共性能力 / 专业场景",
-    "capabilityTitle": "围绕任务，组织智能体团队。",
-    "capabilityIntro": "一项有用的智能体工作流，需要把五件事连接起来：责任清楚、知识适用、执行有序、独立复核，以及持续改进。",
+    "capabilityEyebrow": "让帮手各尽其责",
+    "capabilityTitle": "把想法拆开，\n一步一步做出来。",
+    "capabilityIntro": "先看你要做什么，再决定需要哪些帮手、怎样配合，以及做成什么样才算完成。",
     "capabilities": [
       {
-        "title": "角色与职责",
-        "text": "明确团队、交接关系，以及对结果负责的人类负责人。"
+        "title": "先想清楚",
+        "text": "确定要解决的问题、先做哪一步，以及谁来拍板。"
       },
       {
-        "title": "知识与方法",
-        "text": "组织经授权的来源、案例和专家工作方法。"
+        "title": "把要求说明白",
+        "text": "准备好资料、例子和工作方法，让帮手知道怎么做。"
       },
       {
-        "title": "任务与工具",
-        "text": "规划依赖与受控执行，明确工具和数据访问边界。"
+        "title": "把任务分出去",
+        "text": "安排不同角色分工，约定可以使用的工具和资料。"
       },
       {
-        "title": "质量与证据",
-        "text": "独立复核结果，保留证据与限制。"
+        "title": "做完有检查",
+        "text": "把结果和问题摆出来，一起判断是否达到要求。"
       },
       {
-        "title": "评估与演进",
-        "text": "用代表性任务对比能力版本，再决定是否扩大采用。"
+        "title": "下次有参考",
+        "text": "留下反馈和做法，试过、比较过，再决定是否沿用。"
       }
     ],
     "pilotEyebrow": "从一项真实任务开始",
     "pilotTitle": "范围足够小，能验收。\n结果有价值，值得做。",
-    "pilotIntro": "从一个聚焦的问题开始：带有可追溯证据的工程评估、可复核的实现交付包，或需要重复执行的专家流程。我们一起定义任务，判断智能体工作流是否适合。",
+    "pilotIntro": "一份产品需求、一段功能开发、一次代码检查。选一件你本来就想做、但缺人手推进的事，一起看看 AI 能帮上哪一段。",
     "pilotCards": [
       {
-        "title": "提供任务上下文",
-        "text": "准备一项任务、一位负责人、代表性输入、期望产出，以及不可接受结果的例子。先从不敏感的样本开始。"
+        "title": "说说你想做什么",
+        "text": "带上目标、已有资料和一个你认可的结果例子。先用不敏感的样本说明问题。"
       },
       {
-        "title": "约定执行边界",
-        "text": "执行前确认允许使用的数据与工具、受控环境、人工批准点、投入预算与停止条件。"
+        "title": "先把范围说清楚",
+        "text": "哪些资料可以用，哪些操作要你确认，准备投入多少，都在开始前商量好。"
       },
       {
-        "title": "共同复核产出",
-        "text": "预先约定交付物与验收检查，一起复核成果、证据、未解决问题和下一步建议。"
+        "title": "一起看做得怎样",
+        "text": "按约定检查成果，说明还缺什么，再决定继续、调整还是停止。"
       }
     ],
     "pilotCta": "聊聊你的任务",
@@ -620,6 +620,842 @@
       {
         "title": "能力与产品沉淀",
         "text": "将经过验证的方法与工程积累，复用到后续工作。"
+      }
+    ]
+  },
+  "showcase": {
+    "metaTitle": "Smartscity Agent Team — AI 数字员工团队",
+    "metaDescription": "一个人，也能带起 AI 团队。你定目标、做决定，AI 分工写方案、做开发、跑测试，从一件具体的事开始。",
+    "productLabel": "AI 数字员工团队",
+    "productName": "Agent Team",
+    "homeTitle": "一个人，也能带起 AI 团队。",
+    "homeDescription": "有想法，缺人手？看看 AI 如何分工写方案、做开发、跑测试。",
+    "explore": "看看 AI 团队怎么做",
+    "talk": "聊聊你想做的事",
+    "seller": "演讲者视图",
+    "sellerNote": "讲解要点",
+    "chapterNav": "演示章节",
+    "scroll": "看看它们怎么帮忙",
+    "concept": "产品概念演示",
+    "chapters": [
+      "你的 AI 团队",
+      "谁来帮你",
+      "会做什么",
+      "怎么配合",
+      "帮你分担",
+      "做过什么",
+      "怎么设计",
+      "做到哪了",
+      "留下经验",
+      "开始一件事"
+    ],
+    "hero": {
+      "title": "一个人，\n也能带起 AI 团队。",
+      "subtitle": "你定目标、做决定。AI 分工写方案、做开发、跑测试，帮你把想法往前推。",
+      "one": "一个 AI",
+      "team": "AI 团队",
+      "caption": "从一个 AI 帮手，到一支分工做事的团队。",
+      "human": "你来拍板，AI 分工做事。"
+    },
+    "employees": {
+      "title": "想法不少，\n人手不够？",
+      "intro": "找帮手，从分清谁做什么开始。",
+      "text": "有人帮你理清思路，有人写需求、做开发，有人检查结果。你不用一个人包揽每个环节。",
+      "traditional": "问 AI 一个问题",
+      "workforce": "带 AI 做一件事",
+      "before": ["你提问", "说明要求", "AI 思考", "给出回答"],
+      "after": [
+        "说清目标",
+        "安排帮手",
+        "配好技能",
+        "分工配合",
+        "动手做",
+        "检查结果",
+        "交给你看"
+      ],
+      "note": "角色用于说明组织模型，并非实时员工名录。",
+      "roles": {
+        "cso": {
+          "name": "CSO",
+          "title": "战略顾问",
+          "description": "帮你想清楚，哪件事值得先做。",
+          "output": "方向、选择与先后顺序"
+        },
+        "cpo": {
+          "name": "CPO",
+          "title": "产品经理",
+          "description": "把你的想法，整理成具体要做的事。",
+          "output": "需求清单与完成标准"
+        },
+        "architect": {
+          "name": "架构师",
+          "title": "架构师",
+          "description": "先把方案想清楚，再开始动手。",
+          "output": "实现方案与风险检查"
+        },
+        "cqo": {
+          "name": "CQO",
+          "title": "质量负责人",
+          "description": "检查做得怎么样，指出还缺什么。",
+          "output": "检查结果与待解决问题"
+        },
+        "engineer": {
+          "name": "工程师",
+          "title": "开发工程师",
+          "description": "写代码、做测试，把方案做出来。",
+          "output": "代码、测试与使用说明"
+        }
+      }
+    },
+    "skills": {
+      "title": "要做什么，\n就配什么技能。",
+      "intro": "写需求、做开发、查问题。把适合这件事的工作方法，交给负责的 AI。",
+      "eyebrow": "给帮手配上合适的本领。",
+      "notPrompt": "一项技能，就是一套做事的方法。",
+      "formula": ["懂业务", "按步骤做", "守规则", "用工具", "查结果"],
+      "names": {
+        "architecture-review": "架构评审",
+        "prd-writing": "PRD 编写",
+        "java-engineering": "Java 工程",
+        "maven-verification": "Maven 验证",
+        "financial-correctness": "财务正确性",
+        "incident-investigation": "故障调查",
+        "token-efficiency": "Token 效率",
+        "system-design": "系统设计",
+        "sre": "站点可靠性工程",
+        "distributed-systems": "分布式系统",
+        "strategic-planning": "战略规划",
+        "explicit-handoff": "明确交接",
+        "evidence-led-delivery": "证据化交付"
+      },
+      "description": "把系统要解决的问题先想清楚：",
+      "requirements": [
+        "数据对不对",
+        "服务能不能用",
+        "响应够不够快",
+        "出错怎么办",
+        "如何恢复"
+      ],
+      "capability": "能力领域",
+      "architecture": "架构",
+      "version": "版本",
+      "tokenImpact": "Token 影响",
+      "growth": "练过、检查过，才知道做得好不好。",
+      "sample": "技能版本与 Token 影响为示例，不代表实测效率结果。",
+      "install": "安装技能",
+      "labels": ["系统思维", "故障分析", "工程验证"],
+      "tree": {
+        "choose": "选一位帮手，看看它会什么",
+        "relationship": "一位帮手，一套做事的本领。",
+        "categories": {
+          "general": {
+            "title": "通识技能",
+            "description": "每位帮手都用得上的基本功。"
+          },
+          "organization": {
+            "title": "组织专识",
+            "description": "大家一起做事的规则。"
+          },
+          "specialist": {
+            "title": "专项技能",
+            "description": "做好这份工作的专业方法。"
+          }
+        },
+        "note": "人物形象来自 Agent Team。以下技能归属用于演示，并非实时安装记录。",
+        "method": "方法示例",
+        "open": "展开一项技能，看看它怎么做。",
+        "review": "配好了技能，还要看实际表现。"
+      },
+      "descriptions": {
+        "architecture-review": "审阅状态归属、模块边界与失败路径，记录决策和未解决的风险。",
+        "prd-writing": "将用户目标转为场景、约束与可观察的验收标准。",
+        "java-engineering": "按已审阅设计实现，明确生命周期、错误处理与有意义的测试。",
+        "maven-verification": "运行原生构建与测试命令，保留报告，区分通过、失败和未执行。",
+        "financial-correctness": "在实现前明确精度、舍入、余额不变量与对账检查。",
+        "incident-investigation": "从日志、指标和链路提出假设，用证据核对后再判断原因。",
+        "token-efficiency": "选择相关上下文，复用已核验证据，避免无必要的重复模型调用。",
+        "system-design": "先想清楚怎么搭、能承受多大压力、哪里可能出问题，以及出错后怎样恢复。",
+        "sre": "定义可观察的服务行为、有边界的恢复和可验证的运维流程。",
+        "distributed-systems": "定义协调、并发、持久性，以及局部故障时的行为。",
+        "strategic-planning": "把目标转为选项、假设、优先级与有边界的验证计划。",
+        "explicit-handoff": "明确下一位负责人、预期产物、范围和接收标准。",
+        "evidence-led-delivery": "将结论绑定到源码版本、实际检查与尚未解决的限制。"
+      }
+    },
+    "collaboration": {
+      "title": "从想法到动手，\n有人接着往下做。",
+      "intro": "先说清想做什么，再分工推进；发现问题，交回对应的帮手修改。",
+      "goal": "你想做的事",
+      "delivered": "交给你验收",
+      "stages": ["定方向", "理需求", "出方案", "做开发", "查结果"],
+      "handoffs": ["交接", "评审", "修订", "验证"],
+      "feedback": "发现问题 → 修改 → 再检查",
+      "principles": ["谁负责", "交给谁", "谁检查", "做到了什么", "哪里要改"],
+      "human": "目标由你来定，重要取舍由你拍板。",
+      "packet": "任务"
+    },
+    "efficiency": {
+      "title": "把精力留给\n最需要你的事。",
+      "before": [
+        "需求",
+        "会议",
+        "设计",
+        "会议",
+        "开发",
+        "评审",
+        "测试",
+        "返工"
+      ],
+      "after": ["你定目标", "团队分工", "你看结果"],
+      "sources": [
+        {
+          "title": "能分开的，一起做",
+          "text": "互不依赖的任务，可以交给不同帮手同时推进。"
+        },
+        {
+          "title": "好方法，留着用",
+          "text": "把工作方法保存下来，合适的任务可以继续参考。"
+        },
+        {
+          "title": "做完，还要检查",
+          "text": "让测试和检查跟着任务走，留下结果供你复核。"
+        },
+        {
+          "title": "有问题，改进做法",
+          "text": "把反馈整理成新的方法，评估后再决定是否采用。"
+        }
+      ],
+      "humans": "关键的决定，还是由你来做。",
+      "from": ["赶文档", "写代码", "跑测试", "来回交接"],
+      "to": ["选方向", "懂客户", "做取舍", "看结果"],
+      "caption": "从一个小任务开始，看看哪些工作能交给 AI。"
+    },
+    "case": {
+      "question": "真的动手做过吗？",
+      "answer": "看这个文件传输项目。",
+      "eyebrow": "真实案例 / 核心工程",
+      "name": "分布式 SFTP Server",
+      "intro": "这是一个让业务系统安全上传、下载文件的项目。AI 团队参与了方案设计、代码开发和测试。",
+      "days": "天",
+      "cost": "AI/API 执行成本",
+      "software": "可运行的软件",
+      "owner": "项目方提供 · 时间与成本为约数",
+      "boundary": "AI/API 执行成本，不等同于完整商业项目的总成本。",
+      "status": "已展示核心工程执行；最终独立验收与正式交付包仍待完成。",
+      "timelineTitle": "从想做什么，到一步步做出来。",
+      "timelineNote": "以下顺序用于讲解项目方描述的开发周期，并非逐任务审计后的工时记录。",
+      "day": "第 {day} 天",
+      "phases": [
+        {
+          "title": "需求",
+          "steps": "Java SFTP 服务 + 对象存储",
+          "role": "CPO",
+          "detail": "SFTP 兼容性、存储语义、并发与恢复要求。"
+        },
+        {
+          "title": "架构 → 集成",
+          "steps": "设计 · 实现 · 集成",
+          "role": "架构师 + 工程师",
+          "detail": "网关边界、共享元数据、存储适配器与恢复逻辑。"
+        },
+        {
+          "title": "测试 → 质量评审",
+          "steps": "测试 · 故障注入 · 评审",
+          "role": "工程师 + CQO",
+          "detail": "Maven 测试、恢复与 GC 检查。最终独立验收仍待完成。"
+        }
+      ],
+      "delivery": "下一道门禁：独立验收 → 正式交付包"
+    },
+    "architecture": {
+      "title": "文件怎么传，\n出问题怎么办？",
+      "intro": "这是团队要解决的问题：让多个服务一起接收文件，把数据存好，并设计出错后的恢复办法。",
+      "caption": "分布式目标架构示意，不表示多节点或云端部署已通过验收。",
+      "steps": [
+        "SFTP 客户端",
+        "负载均衡",
+        "Java SFTP 节点",
+        "共享元数据",
+        "持久存储",
+        "可观测性",
+        "工程验证"
+      ],
+      "clients": ["SFTP 客户端", "命令行", "CI/CD", "业务系统"],
+      "protocol": "SFTP",
+      "balancer": "负载均衡器",
+      "node": "SFTP 节点",
+      "java": "Java · 无状态网关",
+      "metadata": "元数据 / 协调",
+      "metadataItems": "文件元数据 · 会话 · 锁 · 路由 · 一致性",
+      "object": "对象存储",
+      "objectType": "OSS / S3",
+      "store": "元数据存储",
+      "storeType": "DB / KV",
+      "durable": "持久化文件存储",
+      "observe": "可观测性",
+      "observeItems": "日志 · 指标 · 链路追踪 · 审计",
+      "verify": "验证层",
+      "verifyItems": "恢复 · GC · 故障测试",
+      "principles": [
+        "忙起来，可以增加服务节点。",
+        "接收文件与存储文件分开。",
+        "出错后，有恢复办法。",
+        "做完以后，继续检查。"
+      ]
+    },
+    "result": {
+      "title": "方案、代码、测试，\n做到哪了，摆出来看。",
+      "scope": "哪些已经做过，哪些还要验收，分别说明。",
+      "deliverables": [
+        "架构设计",
+        "功能实现",
+        "自动化测试",
+        "质量验证",
+        "工程文档"
+      ],
+      "reported": "项目方描述",
+      "tested": "维护测试已执行",
+      "pending": "独立验收待完成",
+      "important": "你不必包揽每个环节。",
+      "model": "你定方向，团队分工推进。",
+      "operating": [
+        {
+          "title": "你",
+          "text": "决定做什么。"
+        },
+        {
+          "title": "AI 团队",
+          "text": "分工往前做。"
+        },
+        {
+          "title": "检查结果",
+          "text": "帮你判断做得怎样。"
+        }
+      ],
+      "equation": ["数字员工", "技能", "工作流", "工具", "验证"],
+      "native": "围绕一件事，一起做下去"
+    },
+    "evolution": {
+      "title": "这次改过的问题，\n为下次留下提醒。",
+      "loop": ["做一件事", "收到反馈", "改进方法", "审阅后采用", "下次再检查"],
+      "principles": [
+        "留住原来的做法。",
+        "新的做法先评估。",
+        "改了什么看得见。",
+        "不合适可以换回。"
+      ],
+      "note": "版本变化用于说明经过审阅的改进闭环，并不表示自动学习或实测智能提升。",
+      "review": "看过、试过，再决定采用",
+      "rollback": "不合适，就换回原来的做法"
+    },
+    "ending": {
+      "lines": [
+        "你想做的下一件事，",
+        "让 AI 团队一起做。",
+        "先试一个小任务。",
+        "看结果，再决定。"
+      ],
+      "caption": "带上一个具体想法，我们一起看看 AI 能帮上哪一段。",
+      "explore": "看看有哪些 AI 帮手"
+    },
+    "notes": {
+      "hero": "先讲人手不够、想法推不动的痛点，再讲 AI 可以分工参与方案、开发与测试。一个人带队是工作方式，不是保证一个人能替代整家公司。重要决定和验收仍由人负责。",
+      "employees": "用客户熟悉的事情介绍角色：想清楚做什么、写清楚需求、出方案、开发、查结果。先讲帮什么忙，再解释岗位名称。 用水电煤解释底层模型能力，用班组解释 Agent Team。常用 AI 产品也是独立做事的工具，与我们既可互补也有重叠；不宣称五家全部接入。",
+      "skills": "把技能讲成做事的方法。比如写需求要问哪些问题、交什么内容、怎样检查。配了技能不等于已经熟练。",
+      "teamwork": "用一个具体任务串起来：你提想法，产品经理整理，架构师出方案，工程师开发，质量负责人检查。发现问题后回到对应环节修改。",
+      "efficiency": "讲哪些事情可以分担，不承诺省几个人或提高几倍。客户是否省时省钱，需要用具体试点结果判断。",
+      "case": "AI 可以执行工程工作。时间和成本来自项目方估算，最终独立验收待完成。",
+      "architecture": "先讲业务问题：文件如何上传下载、忙时怎么办、出错如何恢复。客户有兴趣时，再展开 Java、存储和协调层。这是目标架构，不是已验收的部署。",
+      "result": "展示做过的工作和剩余问题，让客户理解自己可以怎样带队。约 100 美元仅指 AI/API 执行，不是总项目成本；独立验收待完成。",
+      "evolution": "用“上次改过的问题，下次能不能少犯”解释改进。新的方法要评估，效果没有验证前不承诺自动变强。",
+      "start": "邀请客户带来一件一直想做、但缺人手推进的事。先一起划定小任务和完成标准，看过结果再讨论扩大范围。",
+      "moat": "从重复交代和反复返工的痛点讲起：把方法和经验留下，期待下次少走弯路。已有记录和版本基础；跨项目省时、省钱、少返工的效果仍待验证。"
+    },
+    "moat": {
+      "kicker": "把经验留下来",
+      "title": "好方法，\n留给下一次。",
+      "lead": "说清的要求、做对的方法、踩过的坑，都值得留下。我们的目标，是让下一次少一点重复交代和返工。",
+      "source": {
+        "owner-provided": "依据项目方记录 · 核对于 "
+      },
+      "foundationLabel": "已有基础",
+      "assets": {
+        "skills": {
+          "title": "做法留得住",
+          "text": "工作方法有版本，改了什么、以前怎么做，都可以追溯。"
+        },
+        "experience": {
+          "title": "踩过的坑，有记录",
+          "text": "保留决定、纠正和失败的记录，为后续工作提供参考。"
+        },
+        "verification": {
+          "title": "好不好，看结果",
+          "text": "留下实际做了什么、检查了什么，以及哪些问题还没解决。"
+        }
+      },
+      "proofTitle": "下一次，能不能真的省事？",
+      "status": {
+        "pending": "待验证"
+      },
+      "steps": {
+        "delivery": "先做完一件事",
+        "evaluation": "试一试新的做法",
+        "reuse": "换个项目再检查"
+      },
+      "boundary": "跨项目的效果还没有对照验证，不能承诺每做一次就自动变强。SFTP 案例仍待最终独立验收。",
+      "measure": "最终要看：返工是否减少、你花的时间是否更少、总投入是否值得。"
+    },
+    "relationship": {
+      "kicker": "我们与常用 AI 的关系",
+      "title": "AI 像水电煤。\n团队把事做起来。",
+      "intro": "有了动力，还需要分工和方法。Agent Team 围绕你想做的事，把 AI 帮手、工作步骤和结果检查组织在一起。",
+      "layers": [
+        {
+          "title": "底层 AI 能力",
+          "text": "像水电煤，为理解、写作和推理提供动力。"
+        },
+        {
+          "title": "Agent Team",
+          "text": "安排谁来做、怎么配合、做完怎么查。"
+        },
+        {
+          "title": "你想做的事",
+          "text": "从一个明确任务开始，拿实际成果来判断。"
+        }
+      ],
+      "familiar": "ChatGPT、Claude、Kimi、千问、豆包，是你熟悉的 AI 产品。你可以直接用它们完成工作；Agent Team 聚焦有分工、要交接、需反复检查的项目。",
+      "boundary": "“水电煤”比喻底层能力，不表示这些产品只能提供基础服务，也不代表我们已全部接入或存在官方合作。具体可用服务需按当前版本确认。"
+    }
+  },
+  "cases": {
+    "nav": "Showcase",
+    "title": "视频与案例",
+    "intro": "看李宁匹克球拍的产品片和轻吊球教学，或从公司介绍片了解 Smartscity 如何组建 AI 团队。",
+    "eyebrow": "SMARTSCITY / 工作场景",
+    "browse": "探索场景",
+    "case4": "李宁匹克球",
+    "case4desc": "两支英文短片，分别介绍 HYPERPOWER 50 球拍和网前轻吊球技巧。",
+    "case5": "认识 Smartscity",
+    "case5desc": "从分布式系统到 AI 团队，听我们讲讲为什么要做 Life。",
+    "catalogNote": "案例 1 至 3 含交互演示。案例 4 和 5 可在线播放，也可单独打开视频。",
+    "commerceTitle": "李宁匹克球",
+    "commerceIntro": "在面向东南亚的跨境电商试点中，我们为同一款球拍做了两支英文短片。一支讲产品，一支教打法。",
+    "commerceBoundary": "视频为内容样例，不代表已获得销量、转化、平台发布结果或与李宁建立商业合作。",
+    "productVideo": "HYPERPOWER 50 产品介绍",
+    "productDesc": "25 秒 · 英文 · ACPV017-13，拍厚 13.3 mm",
+    "dinkVideo": "匹克球基础：轻吊球",
+    "dinkDesc": "45 秒 · 英文教学稿 · 学习网前轻吊球",
+    "brandTitle": "认识 Smartscity",
+    "brandIntro": "83 秒 · 中文旁白与字幕。以搭建官网为例，看 Life 里的 AI 伙伴如何分工、交付和检查结果。",
+    "brandBoundary": "影片用于表达公司愿景，不构成具体产品能力或商业成果的验证。",
+    "videoOpen": "打开视频文件",
+    "case1": "业务工作搭档",
+    "case1desc": "周报、销售跟进、客服复盘。把散落的信息整理成下一步行动。",
+    "case2": "一个热点，三条短视频",
+    "case2desc": "查清线索、制作内容、由你审核。让有价值的内容遇到潜在客户。",
+    "open": "进入场景 ↗",
+    "back": "全部 Showcase",
+    "demo": "交互概念演示 · 非真实调研或平台发布",
+    "hero1": "你发现热点。",
+    "hero2": "团队把它做成内容。",
+    "herodesc": "少一点来回找资料、写稿、剪片的忙乱。把一条线索交给数字员工，最后由你决定，什么值得发出去。",
+    "start": "看看怎么做 ↓",
+    "reviewLink": "直接体验审核 ↗",
+    "inputLabel": "你只需要交代",
+    "prompt": "看到一段关于 APEC 和印尼矿业的讨论。有人谈就业，也有人说企业正在撤离。帮我查清，做成三条短视频，发之前给我看。",
+    "output": "你会拿到",
+    "deliverables": [
+      "一份核查笔记",
+      "三平台脚本与剪辑清单",
+      "等待你确认的发布包"
+    ],
+    "chapters": ["交代任务", "查清线索", "制作内容", "你来审核", "连接生意"],
+    "workspace": "内容工作室",
+    "project": "印尼矿业 · 热点选题",
+    "newTask": "新任务",
+    "employees": "我的员工",
+    "files": "交付文件",
+    "activity": "工作过程",
+    "chat": "对话",
+    "result": "交付物",
+    "assistant": "内容搭档",
+    "reply": "我会先把“就业”和“撤离”拆开查，确认人物、原话和时间。证据不足的部分保留疑问，不写成定论。",
+    "artifact": "选题核查清单",
+    "artifactDetail": "3 个问题 · 等待补充原始链接",
+    "awaiting": "等待你的原始视频或链接",
+    "step1": "01 / 一句话，交代清楚",
+    "step1title": "热点不用你追到底。",
+    "step1body": "交代选题、受众和想带来的生意。团队把任务拆开，你随时能看到目前查到哪里、还缺什么。",
+    "step2": "02 / 先查，再讲",
+    "step2title": "评论是线索，证据才进稿。",
+    "step2body": "同一个热点里的三句话，可能说的不是同一件事。先对齐时间、地点和统计口径，再决定怎样表达。",
+    "claims": [
+      {
+        "title": "“带动了多少就业？”",
+        "status": "待核对原话",
+        "body": "找完整发言，确认人物、年份、矿种，以及直接岗位与间接就业是否混算。",
+        "source": "需要：会议原始录像、发言全文"
+      },
+      {
+        "title": "“企业大批拆设备回国？”",
+        "status": "评论区线索",
+        "body": "逐个确认企业、项目、公告时间。不能把单个项目调整写成整个行业撤离。",
+        "source": "需要：企业公告、项目记录、独立报道"
+      },
+      {
+        "title": "“印尼矿业不遵守承诺？”",
+        "status": "暂不下结论",
+        "body": "先问哪项承诺、谁作出、针对哪个项目。缺少材料，就保留为待核查问题。",
+        "source": "需要：承诺原文、执行记录、回应"
+      }
+    ],
+    "researchNote": "此处演示核查方法，尚未开展真实新闻调查；以上说法均来自用户提供的选题线索。",
+    "step3": "03 / 一次研究，分别表达",
+    "step3title": "同一份底稿，三种讲法。",
+    "step3body": "短视频先抓问题，小红书讲清步骤，英文版补足背景。剪辑交接包包含分镜、字幕、旁白和素材来源，供剪映制作。",
+    "platforms": [
+      {
+        "name": "抖音",
+        "lang": "中文 · 问题切入",
+        "title": "就业机会，还是企业撤离？",
+        "hook": "同一条印尼矿业热点，为什么出现两种声音？先别急着选边，核对三个问题。",
+        "tags": "#印尼矿业 #就业观察 #信息核查",
+        "scenes": [
+          "00–05 秒 / 展示争议问题",
+          "05–25 秒 / 拆开时间与项目",
+          "25–40 秒 / 提醒来源与缺口"
+        ],
+        "cta": "想自己核对？领取选题核查清单。"
+      },
+      {
+        "name": "小红书",
+        "lang": "中文 · 清单讲解",
+        "title": "看懂印尼矿业新闻，先问这 3 件事",
+        "hook": "是同一年、同一个项目、同一种就业口径吗？把这张核查清单留好，再判断新闻怎么说。",
+        "tags": "#出海观察 #印尼矿业 #调研清单",
+        "scenes": [
+          "开头 / 一个争议，三个问题",
+          "正文 / 时间、项目、统计口径",
+          "结尾 / 收藏核查清单"
+        ],
+        "cta": "收藏这份方法，需要项目调研可进一步咨询。"
+      },
+      {
+        "name": "TikTok",
+        "lang": "English · 背景解释",
+        "title": "Jobs or an exodus? Start with the evidence.",
+        "hook": "Two claims about Indonesian mining are circulating. Before drawing conclusions, check the date, the project and how jobs are counted.",
+        "tags": "#IndonesiaMining #FactCheck #BusinessResearch",
+        "scenes": [
+          "00–05s / Frame the question",
+          "05–25s / Check dates and context",
+          "25–40s / Explain what is still unknown"
+        ],
+        "cta": "Get the research checklist before your next business decision."
+      }
+    ],
+    "tagsLabel": "候选标签 · 未验证热度",
+    "scriptLabel": "旁白脚本 / 分镜样稿",
+    "voice": "试听英文旁白",
+    "voiceUnavailable": "当前浏览器没有可用的英文语音，请阅读旁白脚本。",
+    "voiceNote": "使用浏览器语音试听，声音因设备而异；不是导出的视频音轨。",
+    "voicePlaying": "停止试听",
+    "handoff": "下载当前平台剪辑清单",
+    "step4": "04 / 最后一步，你说了算",
+    "step4title": "满意了，再走向观众。",
+    "step4body": "选好平台，看标题、脚本、标签和引导语。需要改就写下来；审核只对当前平台、当前版本生效。",
+    "confirm": "我已检查当前版本的内容、素材权利与发布文案（演示）",
+    "feedback": "修改意见",
+    "placeholder": "例如：别用“撤离潮”，先解释项目差异。",
+    "reject": "退回修改",
+    "approve": "审核通过",
+    "publish": "模拟发布",
+    "pending": "等待审核 · 发布未解锁",
+    "approved": "当前版本审核通过 · 可模拟发布",
+    "rejected": "已记录修改意见 · 需修订后重新审核",
+    "revised": "生成修订演示稿",
+    "revisionNote": "修订说明",
+    "published": "模拟发布完成 · 没有向任何平台发送内容",
+    "feedbackRequired": "请先填写修改意见。",
+    "revisedStatus": "已生成修订演示稿 · 请重新审核",
+    "revisionPrefix": "根据审核意见调整表达：",
+    "disclaimer": "这里只演示交接与审核。未连接剪映、抖音、小红书或 TikTok；真实发布还需要素材、账号授权和平台能力。",
+    "step5": "05 / 看见内容之后，怎样看见生意",
+    "step5title": "播放量之后，还有下一步。",
+    "step5body": "以出海调研服务为例：用有依据的内容建立信任，再让有需求的人拿到清单、提出具体问题。",
+    "funnel": [
+      {
+        "title": "看内容",
+        "body": "发布后记录各平台播放和观看完成情况。"
+      },
+      {
+        "title": "领清单",
+        "body": "在平台允许的位置提供领取入口，记录来源。"
+      },
+      {
+        "title": "聊需求",
+        "body": "区分泛泛评论与明确项目、预算、时间的有效询盘。"
+      },
+      {
+        "title": "算结果",
+        "body": "用成交收入减去制作、分发和服务成本，观察实际贡献。"
+      }
+    ],
+    "businessNote": "这是获客路径示意，不是收益承诺。真实效果需试点后记录。",
+    "ctaTitle": "下一条，换成你的业务。",
+    "ctaBody": "带上一条选题、一个目标客户群和一个希望对方采取的行动。",
+    "contact": "聊聊你的场景 ↗",
+    "weeklyTitle": "少整理一遍，多看清一步。",
+    "weeklyIntro": "经营周报从散落的表格开始，结束在可以分配的行动清单。以下均为虚构示例。",
+    "weekly": [
+      {
+        "title": "你交代",
+        "body": "“把本周门店表整理成周报，说明异常、缺项和下周行动，发给我确认。”"
+      },
+      {
+        "title": "团队整理",
+        "body": "示例草稿：A 店本周销售 12 万元，上周 10 万元，增长 20%。B、C 店尚缺数据，不纳入总体结论。"
+      },
+      {
+        "title": "数字可追溯",
+        "body": "示例来源：门店周表 A 店行；比较同一统计周期。待办：向 B、C 店负责人补齐数据。"
+      },
+      {
+        "title": "你确认后使用",
+        "body": "检查口径与缺项，指定下周行动负责人。资料补齐后重新生成，最终由你决定是否发送。"
+      }
+    ],
+    "scroll": {
+      "hint": "向下滚动，让工作继续",
+      "skip": "跳过演示，体验审核 ↗",
+      "label": "从一个热点，到一份发布包",
+      "steps": [
+        {
+          "title": "你停下刷视频的手。\n发现了一条线索。",
+          "body": "一段发言，两种声音。你不用马上判断谁对谁错，只需要把问题交给团队。"
+        },
+        {
+          "title": "热闹留在评论区。\n依据放到你面前。",
+          "body": "原话、时间、项目，一个个对齐。没有查清的地方，明确留下问号。你看到的不只是一段结论，还有它为什么成立。"
+        },
+        {
+          "title": "查一遍。\n讲给三种观众听。",
+          "body": "中文短视频抓住问题，小红书整理成清单，英文版补上背景。分镜、字幕、旁白分别准备好，最后一起交到你手里。"
+        }
+      ],
+      "lead": "原始线索",
+      "comment1": "“带来了多少就业？”",
+      "comment2": "“企业在撤离吗？”",
+      "unknown": "先核查，再下结论",
+      "evidence": "核查笔记",
+      "checks": ["找完整发言", "对齐项目与时间", "标记证据缺口"],
+      "pack": "三平台制作包 · 等待审核",
+      "detail": "展开核查问题与资料要求"
+    },
+    "phone": {
+      "label": "抖音风格手机预览",
+      "note": "手机播放示意 · 账号、互动数字均为虚构；不连接平台",
+      "play": "播放有声视频",
+      "pause": "暂停播放",
+      "following": "关注",
+      "recommended": "推荐",
+      "search": "搜索",
+      "user": "@Smartscity 出海观察",
+      "description": "印尼矿业的两种声音，先核对三个问题。",
+      "tags": "#印尼 #APEC #印尼矿业 #出海观察",
+      "like": "点赞",
+      "comment": "评论",
+      "save": "收藏",
+      "share": "分享",
+      "follow": "关注作者",
+      "audio": "原创音频 · Smartscity 出海观察",
+      "silent": "有声视频样片",
+      "home": "首页",
+      "friends": "朋友",
+      "inbox": "消息",
+      "profile": "我",
+      "close": "关闭",
+      "commentTitle": "评论 · 演示",
+      "commentBody": "出海笔记：先看原始出处，再看评论，思路清楚。",
+      "shareTitle": "分享 · 演示",
+      "shareBody": "这里展示分享面板的位置。没有发送内容或调用平台。",
+      "scenes": [
+        "就业机会，还是企业撤离？",
+        "同一年？同一个项目？",
+        "先看证据，再下结论。"
+      ],
+      "sceneLabels": [
+        "01 / 热点里的疑问",
+        "02 / 把信息拆开核对",
+        "03 / 留下待查的问题"
+      ],
+      "mute": "关闭声音",
+      "unmute": "开启声音",
+      "language": "视频语言",
+      "error": "视频暂时无法播放，请重试或下载 MP4。",
+      "download": "下载视频 MP4"
+    },
+    "media": {
+      "zh": {
+        "title": "中文配音 · 中文字幕",
+        "hook": "关于印尼矿业，有人谈就业，也有人说企业在撤离。面对两种声音，先别急着下结论。第一，找完整发言。第二，核对企业、项目和时间。第三，分清直接岗位与间接就业。评论只是线索，不能代表整个行业。证据不够，就保留疑问。这是一段核查方法演示，不是已完成的新闻调查。",
+        "tags": "#印尼 #APEC #印尼矿业 #信息核查",
+        "caption": "印尼矿业的两种声音，先核对三个问题。",
+        "user": "@Smartscity 出海观察",
+        "audio": "中文原创旁白 · Smartscity",
+        "cta": "领取核查清单，让判断有据可依。",
+        "scenes": [
+          "第一幕 / 展示争议问题",
+          "第二幕 / 核对原话、项目、时间",
+          "第三幕 / 提醒证据与缺口"
+        ]
+      },
+      "en": {
+        "title": "English narration · English captions",
+        "hook": "Two claims about Indonesian mining are circulating. Some discuss jobs. Others say companies are leaving. Do not rush to a conclusion. Find the full statement. Check the company, project and date. Separate direct jobs from indirect employment. A comment is a lead, not proof of an industry trend. Keep evidence gaps visible. This demonstrates a research method, not completed news reporting.",
+        "tags": "#Indonesia #APEC #IndonesiaMining #FactCheck",
+        "caption": "Two claims about Indonesian mining. Check three questions first.",
+        "user": "@Smartscity Research",
+        "audio": "English narration · Smartscity",
+        "cta": "Get the checklist. Put evidence before conclusions.",
+        "scenes": [
+          "Scene 1 / Frame the question",
+          "Scene 2 / Verify statements, projects and dates",
+          "Scene 3 / Explain sources and evidence gaps"
+        ]
+      }
+    },
+    "audition": {
+      "title": "先听听新的配音",
+      "intro": "温柔自然的合成女声，留一点呼吸和停顿。先听这两段，再决定完整视频的声音。",
+      "zhLabel": "中文试听",
+      "enLabel": "English preview",
+      "zhText": "看到一条热议的消息，我们不必急着下结论。先听听原话，再看看证据。把复杂的信息，慢慢说清楚，让每一次判断，都更踏实一点。",
+      "enText": "When a story catches our attention, we don't have to rush to a conclusion. Let's listen to the original words, look at the evidence, and make the picture a little clearer, one step at a time.",
+      "download": "下载试听",
+      "note": "标准合成声线，不模仿真人。当前为声线试听，完整视频尚未更换。"
+    },
+    "case3": "一个人，带一支短视频运营团队",
+    "case3desc": "把选题、制作与审核连起来。你定方向，智能体分工推进，每一步都有成果可以查看。",
+    "filmTitle": "一支 AI 团队怎样交付一个官网",
+    "musicCredit": "教学片配乐",
+    "musicEdit": "选用片段并调整了音量。"
+  },
+  "case3": {
+    "title": "一个人，带一支短视频运营团队",
+    "intro": "把选题、制作与审核连起来。你定方向，智能体分工推进，每一步都有成果可以查看。",
+    "eyebrow": "CASE 03 / 智能体产品介绍",
+    "watch": "观看产品短片",
+    "download": "下载中文视频",
+    "alternate": "Watch in English",
+    "videoLabel": "中文女声版",
+    "voice": "温柔、清晰的神经网络合成女声；照片用于画面展示，不代表照片人物的原声或代言。",
+    "note": "取材于项目方的实际工作页面，另含明确标注的流程示意。页面记录为 2026 年 11 月 19 日版本。平台发布需完成账号授权与审核，当前接入情况以实际版本为准。",
+    "workflow": "从一个想法，到一份可审阅的成片",
+    "workflowIntro": "第一次使用，把目标、素材和验收要求放在同一个项目里。",
+    "steps": [
+      {
+        "title": "创建项目，写清目标",
+        "body": "建立“短视频运营”项目，给出热点线索、图片、受众、时长、语言和想表达的重点。"
+      },
+      {
+        "title": "安排数字员工",
+        "body": "将产品、运营、质量角色加入项目，明确内容方向、视频制作和结果检查的分工。"
+      },
+      {
+        "title": "打开成果，边看边改",
+        "body": "在对话旁查看脚本、字幕与视频；把修改意见说具体，核对新版结果。"
+      },
+      {
+        "title": "确认内容，再安排发布",
+        "body": "检查来源、画面、发音和标题。完成账号授权后，按平台要求审阅并发布。"
+      }
+    ],
+    "valueTitle": "把你的精力，留给内容判断",
+    "values": [
+      {
+        "title": "分工看得见",
+        "body": "选题、制作、检查有明确角色，减少来回转述工作要求。"
+      },
+      {
+        "title": "成果放在一起",
+        "body": "对话、脚本、成片和审核记录可以在同一个项目内查看。"
+      },
+      {
+        "title": "决定权在你",
+        "body": "先看成片、听配音、提修改，再决定是否进入发布环节。"
+      }
+    ],
+    "screensTitle": "让工作页面，成为产品介绍的一部分",
+    "teamCaption": "实际界面记录：项目成员与角色分工。",
+    "reviewCaption": "实际界面记录：视频交接、质量意见与手机预览。",
+    "transcript": "完整旁白与分镜",
+    "cta": "了解 Smartscity Agent Team",
+    "back": "全部案例",
+    "sceneDemo": "流程示意",
+    "sceneReal": "实际界面记录 · 2026.11.19",
+    "scenePhoto": "用户提供照片 · 合成旁白",
+    "scenes": [
+      {
+        "title": "一个人，也能带团队",
+        "label": "你的短视频运营搭档",
+        "narration": "做短视频，最累的往往不是没有想法，而是每一步，都要自己来。试试让智能体，成为你的运营搭档。",
+        "kind": "portrait-light",
+        "items": ["你定方向", "团队推进"]
+      },
+      {
+        "title": "先把目标，说清楚",
+        "label": "开始使用 / 创建项目",
+        "narration": "新建一个短视频运营项目。把热点、照片和要求放进来，说明给谁看、做多长、用什么语言。",
+        "kind": "brief",
+        "items": [
+          "项目：短视频运营",
+          "素材：热点线索 + 两张照片",
+          "要求：竖屏 · 自然女声 · 发布前审阅"
+        ]
+      },
+      {
+        "title": "安排一支数字团队",
+        "label": "产品 / 运营 / 质量",
+        "narration": "产品梳理内容方向，运营推进脚本和成片，质量检查来源与交付。谁负责什么，在项目里看得见。",
+        "kind": "team",
+        "items": ["产品定方向", "运营做内容", "质量查结果"]
+      },
+      {
+        "title": "把线索，变成内容",
+        "label": "来源 / 脚本 / 字幕",
+        "narration": "把来源、脚本和字幕集中起来。哪些已经核实，哪些还有疑问，都讲清楚。少一点反复转述，多一点内容判断。",
+        "kind": "research",
+        "items": [
+          "保留来源，区分事实与观点",
+          "梳理脚本，明确受众和重点",
+          "检查标题、字幕与画面是否一致"
+        ]
+      },
+      {
+        "title": "成片就在对话旁",
+        "label": "视频交付 / 手机预览",
+        "narration": "打开成果，就能在对话旁看视频、读审核意见。中文和英文分别检查，让不同平台的表达更合适。",
+        "kind": "review",
+        "items": ["看画面", "听配音", "读审核意见"]
+      },
+      {
+        "title": "你来把关，再往前走",
+        "label": "修改 / 审阅 / 发布准备",
+        "narration": "开头再直接一点，语速再自然一点。把意见说具体，再核对新版本。发布前，还要确认内容、账号授权和平台要求。",
+        "kind": "feedback",
+        "items": [
+          "“开头先说用户能得到什么。”",
+          "“语速放松，重点句留一点停顿。”",
+          "确认新版本，再安排发布"
+        ]
+      },
+      {
+        "title": "你定方向，团队推进",
+        "label": "SMARTSCITY AGENT TEAM",
+        "narration": "从一个想法，到一份能审阅的成片。你把精力留给创意和判断，让智能体团队，帮你把工作一步步推进。",
+        "kind": "portrait-warm",
+        "items": ["从今天的一个选题开始", "SMARTSCITY.COM"]
       }
     ]
   }

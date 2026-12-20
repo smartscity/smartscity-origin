@@ -1,0 +1,15 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import type { SellerNote } from '../../data/agentTeamShowcase';
+interface Props {
+  lang: Locale;
+  note: SellerNote;
+}
+const { lang, note } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<aside class="seller-note" data-seller-note hidden>
+  <span>{t.sellerNote}</span>
+  <p>{t.notes[note]}</p>
+</aside>

@@ -1,0 +1,221 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { dictionaries, locales, type Locale } from '../../../i18n';
+import '../../../styles/cases.css';
+import VoiceAuditions from '../../../components/showcase/VoiceAuditions.astro';
+import PhonePreview from '../../../components/showcase/PhonePreview.astro';
+import ScrollStory from '../../../components/showcase/ScrollStory.astro';
+export const getStaticPaths = () =>
+  locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const t = dictionaries[lang].cases;
+---
+
+<SiteLayout
+  lang={lang}
+  title={`${t.case2} · Showcase`}
+  description={t.herodesc}
+>
+  <div class="cases" data-case-demo>
+    <section class="case-wrap case-hero">
+      <div>
+        <a class="case-back" href={`/${lang}/showcase/`}>
+          ← {t.back}
+        </a>
+        <p class="case-kicker">CASE 02 / {t.case2}</p>
+        <h1>
+          {t.hero1}
+          <br />
+          <em>{t.hero2}</em>
+        </h1>
+        <p class="case-lead">{t.herodesc}</p>
+        <div class="case-actions">
+          <a class="case-button" href="#story">
+            {t.start}
+          </a>
+          <a href="#review">{t.reviewLink}</a>
+        </div>
+        <p class="case-note">{t.demo}</p>
+      </div>
+      <div class="case-story-art" aria-hidden="true">
+        <div class="case-orbit"></div>
+        <div class="case-float-label">RESEARCH → STORY → REVIEW</div>
+        <div class="case-art-paper">
+          <span>STORY / 001</span>
+          <b>
+            一个热点
+            <br />
+            三种表达
+          </b>
+          <div class="case-paper-lines"></div>
+          <small>中文 / ENGLISH</small>
+        </div>
+        <div class="case-art-phone">
+          <span>CONTENT STUDIO</span>
+          <div class="case-phone-landscape">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <b>?</b>
+          <small>
+            INDONESIA
+            <br />
+            BEHIND THE HEADLINES
+          </small>
+          <span class="case-play">▶</span>
+        </div>
+        <div class="case-float-bottom">◎ HUMAN REVIEW</div>
+      </div>
+    </section>
+    <nav class="case-chapters" aria-label={t.browse}>
+      {t.chapters.map((x, i) => (
+        <a
+          href={`#${['story', 'story-research', 'create', 'review', 'business'][i]}`}
+        >
+          <span>0{i + 1}</span> {x}
+        </a>
+      ))}
+    </nav>
+    <ScrollStory lang={lang} />
+    <section id="create" class="case-wrap case-section">
+      <p class="case-kicker">{t.step3}</p>
+      <h2>{t.step3title}</h2>
+      <p class="case-lead">{t.step3body}</p>
+      <VoiceAuditions lang={lang} />
+      <div class="case-platforms" data-platform-buttons hidden>
+        {t.platforms.map((p, i) => (
+          <button type="button" data-platform={i} aria-pressed={i === 0}>
+            {p.name}
+            <small>{p.lang}</small>
+          </button>
+        ))}
+      </div>
+      <div
+        class="video-language"
+        role="group"
+        aria-label={t.phone.language}
+        data-video-language
+        data-copy={JSON.stringify(t.media)}
+        hidden
+      >
+        <span>{t.phone.language}</span>
+        <button data-video-lang="zh" aria-pressed="true">
+          中文
+        </button>
+        <button data-video-lang="en" aria-pressed="false">
+          English
+        </button>
+        <a href="/videos/showcase/zh.mp4" data-video-download download>
+          {t.phone.download} ↓
+        </a>
+      </div>
+      {t.platforms.map((p, i) => (
+        <article class="case-preview" data-preview={i}>
+          <PhonePreview lang={lang} platform={i} />
+          <div class="case-script">
+            <p class="case-kicker">{t.scriptLabel}</p>
+            <h3 data-media-title>{t.media.zh.title}</h3>
+            <p class="case-hook" data-hook lang={i === 2 ? 'en' : 'zh-CN'}>
+              {p.hook}
+            </p>
+            <ol data-media-scenes>
+              {p.scenes.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ol>
+            <small>{t.tagsLabel}</small>
+            <p class="case-tags" data-media-tags>
+              {p.tags}
+            </p>
+            <p data-media-cta lang={i === 2 ? 'en' : 'zh-CN'}>
+              {p.cta}
+            </p>
+            <p data-revision-note hidden></p>
+          </div>
+        </article>
+      ))}
+      <button class="case-secondary" data-download hidden>
+        {t.handoff} ↓
+      </button>
+    </section>
+    <section id="review" class="case-wrap case-section case-split case-review">
+      <div>
+        <p class="case-kicker">{t.step4}</p>
+        <h2>{t.step4title}</h2>
+        <p>{t.step4body}</p>
+        <p class="case-note">{t.disclaimer}</p>
+      </div>
+      <div
+        class="case-review-box"
+        data-review
+        data-pending={t.pending}
+        data-approved={t.approved}
+        data-rejected={t.rejected}
+        data-published={t.published}
+        data-required={t.feedbackRequired}
+        data-revised={t.revisedStatus}
+        data-prefix={t.revisionPrefix}
+      >
+        <strong data-review-platform>{t.platforms[0].name} / V1</strong>
+        <p class="case-review-status" data-status role="status">
+          {t.pending}
+        </p>
+        <label class="case-checkbox">
+          <input type="checkbox" data-confirm disabled />
+          {t.confirm}
+        </label>
+        <label for="case-feedback">{t.feedback}</label>
+        <textarea
+          id="case-feedback"
+          placeholder={t.placeholder}
+          rows="3"
+          disabled
+        ></textarea>
+        <div class="case-actions">
+          <button class="case-secondary" data-reject disabled>
+            {t.reject}
+          </button>
+          <button class="case-secondary" data-revise hidden>
+            {t.revised}
+          </button>
+          <button class="case-button" data-approve disabled>
+            {t.approve}
+          </button>
+        </div>
+        <button class="case-publish" data-publish disabled>
+          {t.publish} ↗
+        </button>
+      </div>
+    </section>
+    <section id="business" class="case-business">
+      <div class="case-wrap case-section">
+        <p class="case-kicker">{t.step5}</p>
+        <h2>{t.step5title}</h2>
+        <p class="case-lead">{t.step5body}</p>
+        <div class="case-funnel">
+          {t.funnel.map((x, i) => (
+            <article>
+              <span>0{i + 1} ↗</span>
+              <h3>{x.title}</h3>
+              <p>{x.body}</p>
+            </article>
+          ))}
+        </div>
+        <p class="case-note">{t.businessNote}</p>
+      </div>
+    </section>
+    <section class="case-wrap case-ending">
+      <p class="case-kicker">YOUR NEXT CASE</p>
+      <h2>{t.ctaTitle}</h2>
+      <p>{t.ctaBody}</p>
+      <a class="case-button" href={`/${lang}/contact/`}>
+        {t.contact}
+      </a>
+    </section>
+  </div>
+</SiteLayout>
+<script>
+  import { enhanceCase } from '../../../lib/content-case';
+  enhanceCase();
+</script>

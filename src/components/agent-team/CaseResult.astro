@@ -1,0 +1,65 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import SellerNotes from './SellerNotes.astro';
+import CaseMetrics from './CaseMetrics.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<section
+  id="result"
+  class="at-section at-dark case-result"
+  data-chapter="result"
+  aria-labelledby="result-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">08 / {t.chapters[7]}</p>
+    <h2 id="result-title">{t.result.title}</h2>
+    <CaseMetrics lang={lang} large />
+    <p class="case-acceptance">{t.case.status}</p>
+    <ul class="result-deliverables">
+      {t.result.deliverables.map((item, i) => (
+        <li>
+          <span class="result-symbol" aria-hidden="true">
+            {i === 3 ? '◷' : '↗'}
+          </span>
+          <strong>{item}</strong>
+          <small>
+            {i === 3
+              ? t.result.pending
+              : i === 2
+                ? t.result.tested
+                : t.result.reported}
+          </small>
+        </li>
+      ))}
+    </ul>
+    <div class="operating-model">
+      <p>{t.result.important}</p>
+      <h3>{t.result.model}</h3>
+      <div>
+        {t.result.operating.map((item) => (
+          <p>
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+    <div class="product-equation">
+      <p>
+        {t.result.equation.map((item, i) => (
+          <Fragment>
+            {i > 0 && <span aria-hidden="true">×</span>}
+            <strong>{item}</strong>
+          </Fragment>
+        ))}
+      </p>
+      <h3>= {t.result.native}</h3>
+    </div>
+    <SellerNotes lang={lang} note="result" />
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import architect from '../../assets/agent-team/architect-intj.png';
+import cso from '../../assets/agent-team/cso-entj.png';
+import cpo from '../../assets/agent-team/cpo-entp.png';
+import cqo from '../../assets/agent-team/cqo-istj.png';
+import type { EmployeeId } from '../../data/agentTeamShowcase';
+interface Props {
+  employee: EmployeeId;
+}
+const { employee } = Astro.props;
+const portraits = { architect, cso, cpo, cqo };
+const portrait = employee === 'engineer' ? undefined : portraits[employee];
+---
+
+<div class="tree-portrait" aria-hidden="true">
+  {portrait ? (
+    <Image
+      src={portrait}
+      alt=""
+      width={180}
+      height={180}
+      format="webp"
+      quality={85}
+      loading="lazy"
+    />
+  ) : (
+    <span>✳</span>
+  )}
+</div>

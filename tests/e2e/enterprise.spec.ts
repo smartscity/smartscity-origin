@@ -9,7 +9,7 @@ for (const lang of ['en', 'zh-CN']) {
     await page.goto(`/${lang}/`);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toContainText(
-      lang === 'en' ? 'AI agents' : '以智能体',
+      lang === 'en' ? 'AI team' : '让 AI 团队',
     );
     await expect(page.locator('.enterprise-capabilities li')).toHaveCount(5);
     await expect(page.locator('.pilot-cards article')).toHaveCount(3);

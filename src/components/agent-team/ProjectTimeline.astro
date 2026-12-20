@@ -1,0 +1,29 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { timelineDays } from '../../data/agentTeamShowcase';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase.case;
+---
+
+<div class="project-timeline">
+  <h3>{t.timelineTitle}</h3>
+  <ol>
+    {t.phases.map((phase, i) => (
+      <li>
+        <div class="timeline-time">
+          {t.day.replace('{day}', String(timelineDays[i]))}
+        </div>
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <p class="at-kicker">{phase.role}</p>
+        <h4>{phase.title}</h4>
+        <p class="timeline-steps">{phase.steps}</p>
+        <p>{phase.detail}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="timeline-delivery">{t.delivery} →</p>
+  <p class="at-caption">{t.timelineNote}</p>
+</div>

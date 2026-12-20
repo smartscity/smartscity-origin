@@ -67,3 +67,45 @@ Only `status: published` enters routes, lists, search and sitemap. `draft` and `
 Docs use `/{lang}/docs/{product}/{contentId}/`; Blog uses `/{lang}/blog/{contentId}/`. Preserve IDs when revising content. There is one documented version per entry today, so versions are labels rather than an empty version switch. The public source pin belongs in the article metadata and sources. Search is local full-text filtering with type/product/topic controls; no service, CMS or account is required. Adding a topic with no content does not create a dead-end filter.
 
 Run the normal checks above, including `tests/e2e/library.spec.ts`. Review both languages, public sources, no-JavaScript reading, copy success/failure, mailto context, narrow layouts and accessibility before publication. Product samples and production telemetry need their own validation; website tests do not validate them.
+
+## Agent Team product presentation
+
+Open `/en/agent-team/` (English default alias: `/agent-team/`) or `/zh-CN/agent-team/`.
+Append `?seller=true` or use Seller View for configuration-backed speaker notes.
+The skill scene uses a native employee selector and expandable general / organization / specialist skill tree; it also works without JavaScript.
+The existing homepage enterprise entry and Products navigation link to the page.
+
+Maintain project identity and case figures in `src/data/projects.ts`, presentation models in
+`src/data/agentTeamShowcase.ts`, and both locale dictionaries in `src/i18n`.
+The case's independent acceptance is pending; do not turn this into a verified-delivery claim
+without updated owner-approved evidence. Skill impact/version values are illustrative.
+
+Run `npx playwright test tests/e2e/agent-team.spec.ts` for the showcase smoke tests and screenshots.
+With the production preview running, use
+`LIGHTHOUSE_PATH=/en/agent-team/ npm run audit:lighthouse` to measure the product page;
+the default command still audits the homepage. Reports and screenshots stay in ignored
+`.lighthouse/` and `test-results/` directories.
+
+## Business Showcase
+
+Open `/{lang}/showcase/` for the catalog, `/showcase/case1/` for the illustrative
+weekly report, or `/showcase/case2/` for the research-to-short-video concept
+(with the same `/{lang}` prefix). Case 2 includes platform selection, independent Chinese/English narrated MP4 selection, editing-list download
+and local review simulation. The sample videos illustrate a verification method;
+the page does not publish to platforms.
+Run `npx playwright test tests/e2e/showcase-cases.spec.ts` against a preview of
+this checkout.
+
+Case 3 at `/{lang}/showcase/case3/` introduces Agent Team through supplied
+portraits, actual project screen records and labeled workflow illustrations.
+It includes Chinese/English narrated MP4s, captions, downloads and a readable
+transcript. `scripts/generate-case3-speech.py` uses separately installed
+`edge-tts`; `scripts/generate-case3-video.mjs` uses the installed Playwright
+and an explicit `SHOWCASE_FFMPEG` executable. These generation tools are not
+runtime dependencies.
+
+Case 4 at `/{lang}/showcase/case4/` pairs the Li-Ning HP50 product film with a
+pickleball dink tutorial. Case 5 at `/{lang}/showcase/case5/` presents the
+Smartscity introduction with optional Chinese captions. The two locale routes
+share the original audio, video and poster assets in `public/videos/new-showcases/`.
+On phones, tap Showcase to open the catalog or the adjacent arrow for case links.

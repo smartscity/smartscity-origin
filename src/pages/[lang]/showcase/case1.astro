@@ -1,0 +1,38 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { dictionaries, locales, type Locale } from '../../../i18n';
+import '../../../styles/cases.css';
+export const getStaticPaths = () =>
+  locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const t = dictionaries[lang].cases;
+---
+
+<SiteLayout
+  lang={lang}
+  title={`${t.case1} · Showcase`}
+  description={t.weeklyIntro}
+>
+  <div class="cases">
+    <div class="case-wrap case-directory">
+      <a class="case-back" href={`/${lang}/showcase/`}>
+        ← {t.back}
+      </a>
+      <p class="case-kicker">CASE 01 / {t.case1}</p>
+      <h1>{t.weeklyTitle}</h1>
+      <p class="case-lead">{t.weeklyIntro}</p>
+      <div class="case-claims">
+        {t.weekly.map((item, i) => (
+          <article>
+            <span class="case-number">0{i + 1}</span>
+            <h2>{item.title}</h2>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+      <a class="case-button" href={`/${lang}/showcase/case2/`}>
+        {t.case2} ↗
+      </a>
+    </div>
+  </div>
+</SiteLayout>

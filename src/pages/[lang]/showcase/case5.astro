@@ -1,0 +1,41 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import VideoShowcase from '../../../components/showcase/VideoShowcase.astro';
+import { dictionaries, locales, type Locale } from '../../../i18n';
+import '../../../styles/cases.css';
+export const getStaticPaths = () =>
+  locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const t = dictionaries[lang].cases;
+---
+
+<SiteLayout
+  lang={lang}
+  title={`${t.case5} · Smartscity`}
+  description={t.brandIntro}
+>
+  <div class="cases">
+    <section class="case-wrap case-directory">
+      <a class="case-back" href={`/${lang}/showcase/`}>
+        ← {t.back}
+      </a>
+      <h1>{t.brandTitle}</h1>
+      <div class="brand-film">
+        <VideoShowcase
+          title={t.filmTitle}
+          captions="/videos/new-showcases/smartscity.vtt"
+          description={t.brandIntro}
+          src="/videos/new-showcases/smartscity.mp4"
+          open={t.videoOpen}
+        />
+      </div>
+      <p class="case-note">{t.brandBoundary}</p>
+    </section>
+  </div>
+</SiteLayout>
+<style>
+  .brand-film {
+    max-width: 900px;
+    margin-top: 32px;
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { moatEvidence } from '../../data/agentTeamShowcase';
+import SellerNotes from './SellerNotes.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+const copy = t.moat;
+---
+
+<section
+  id="moat"
+  class="at-section at-light at-moat"
+  data-chapter="moat"
+  aria-labelledby="moat-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">09 / {copy.kicker}</p>
+    <div class="moat-foundation">
+      <div class="moat-intro">
+        <h2 id="moat-title">{copy.title}</h2>
+        <p class="at-lead">{copy.lead}</p>
+        <p class="moat-source">
+          {copy.source[moatEvidence.evidence]}
+          <time datetime={moatEvidence.reviewedOn}>
+            {moatEvidence.reviewedOn}
+          </time>
+        </p>
+      </div>
+      <ol class="moat-assets" aria-label={copy.foundationLabel}>
+        {moatEvidence.foundations.map((id, index) => (
+          <li>
+            <span class="moat-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <div class="moat-asset-heading">
+                <h3>{copy.assets[id].title}</h3>
+                <span class="moat-status">{copy.foundationLabel}</span>
+              </div>
+              <p>{copy.assets[id].text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="moat-proof">
+      <div class="moat-proof-heading">
+        <h3>{copy.proofTitle}</h3>
+        <span class="moat-status moat-pending">
+          {copy.status[moatEvidence.validation]}
+        </span>
+      </div>
+      <ol class="moat-proof-path" aria-label={copy.proofTitle}>
+        {moatEvidence.proofSteps.map((id, index) => (
+          <li>
+            <span class="moat-proof-node" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span>{copy.steps[id]}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="moat-boundary">{copy.boundary}</p>
+      <p class="moat-measure">{copy.measure}</p>
+    </div>
+    <SellerNotes lang={lang} note="moat" />
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { workflow } from '../../data/agentTeamShowcase';
+import SellerNotes from './SellerNotes.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<section
+  id="teamwork"
+  class="at-section at-dark"
+  data-chapter="teamwork"
+  aria-labelledby="team-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">04 / {t.chapters[3]}</p>
+    <h2 id="team-title">{t.collaboration.title}</h2>
+    <p class="at-lead">{t.collaboration.intro}</p>
+    <div class="collaboration-flow">
+      <div class="flow-boundary">
+        <span>{t.collaboration.goal}</span>
+        <span>{t.collaboration.delivered}</span>
+      </div>
+      <div class="flow-track" aria-hidden="true">
+        <span class="task-packet">{t.collaboration.packet}</span>
+      </div>
+      <ol class="flow-employees">
+        {workflow.map((id, i) => (
+          <li>
+            <span class="flow-node" aria-hidden="true">
+              ✳
+            </span>
+            <h3>{t.employees.roles[id].name}</h3>
+            <p>{t.collaboration.stages[i]}</p>
+            {i < workflow.length - 1 && (
+              <small>{t.collaboration.handoffs[i]} →</small>
+            )}
+          </li>
+        ))}
+      </ol>
+      <div class="flow-return">
+        <span>↶ {t.collaboration.feedback}</span>
+      </div>
+    </div>
+    <p class="at-lead team-human">{t.collaboration.human}</p>
+    <ul class="flow-principles">
+      {t.collaboration.principles.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <SellerNotes lang={lang} note="teamwork" />
+  </div>
+</section>

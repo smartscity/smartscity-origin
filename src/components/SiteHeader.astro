@@ -111,7 +111,10 @@ const other = lang === 'en' ? 'zh-CN' : 'en';
     if (!header.contains(event.target as Node)) closeAll();
   });
   header.addEventListener('focusout', (event) => {
-    if (!header.contains(event.relatedTarget as Node)) closeAll();
+    // Safari touch taps can blur a summary without focusing the tapped link.
+    // Let outside pointerdown handle a tap; only dismiss on a known focus move.
+    if (event.relatedTarget && !header.contains(event.relatedTarget as Node))
+      closeAll();
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;

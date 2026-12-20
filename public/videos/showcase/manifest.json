@@ -1,0 +1,46 @@
+{
+  "zh": {
+    "title": "印尼矿业：先看证据",
+    "voice": "Tingting",
+    "duration": 29.06,
+    "cues": [
+      {
+        "start": 0,
+        "end": 9.06,
+        "text": "关于印尼矿业，有人谈就业，也有人说企业在撤离。面对两种声音，先别急着下结论。"
+      },
+      {
+        "start": 9.06,
+        "end": 18.11,
+        "text": "第一，找完整发言。第二，核对企业、项目和时间。第三，分清直接岗位与间接就业。"
+      },
+      {
+        "start": 18.11,
+        "end": 29.06,
+        "text": "评论只是线索，不能代表整个行业。证据不够，就保留疑问。这是一段核查方法演示，不是已完成的新闻调查。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Indonesian mining: check the evidence",
+    "voice": "Samantha",
+    "duration": 24.67,
+    "cues": [
+      {
+        "start": 0,
+        "end": 8.55,
+        "text": "Two claims about Indonesian mining are circulating. Some discuss jobs. Others say companies are leaving. Do not rush to a conclusion."
+      },
+      {
+        "start": 8.55,
+        "end": 15.4,
+        "text": "Find the full statement. Check the company, project and date. Separate direct jobs from indirect employment."
+      },
+      {
+        "start": 15.4,
+        "end": 24.67,
+        "text": "A comment is a lead, not proof of an industry trend. Keep evidence gaps visible. This demonstrates a research method, not completed news reporting."
+      }
+    ]
+  }
+}

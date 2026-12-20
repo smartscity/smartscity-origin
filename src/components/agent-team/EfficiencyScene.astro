@@ -1,0 +1,53 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import SellerNotes from './SellerNotes.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<section
+  id="efficiency"
+  class="at-section at-light"
+  data-chapter="efficiency"
+  aria-labelledby="efficiency-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">05 / {t.chapters[4]}</p>
+    <h2 id="efficiency-title">{t.efficiency.title}</h2>
+    <div class="efficiency-compression">
+      <ol class="traditional-chain">
+        {t.efficiency.before.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ol>
+      <div class="compression-arrow" aria-hidden="true">
+        ↓
+      </div>
+      <ol class="compressed-chain">
+        {t.efficiency.after.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ol>
+    </div>
+    <div class="efficiency-sources">
+      {t.efficiency.sources.map((item, i) => (
+        <article>
+          <span class="at-kicker">0{i + 1}</span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="human-ascent">
+      <h3>{t.efficiency.humans}</h3>
+      <p class="human-from">{t.efficiency.from.join(' · ')}</p>
+      <span aria-hidden="true">↑</span>
+      <p class="human-to">{t.efficiency.to.join(' · ')}</p>
+      <p>{t.efficiency.caption}</p>
+    </div>
+    <SellerNotes lang={lang} note="efficiency" />
+  </div>
+</section>

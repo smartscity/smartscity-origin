@@ -1,0 +1,22 @@
+---
+import { dictionaries } from '../i18n';
+import { agentTeamProject } from '../data/projects';
+// Static alias retains query/hash in the browser; meta refresh remains the no-JS fallback.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0;url=/en/agent-team/" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://www.smartscity.com/en/agent-team/" />
+    <title>{dictionaries.en.showcase.metaTitle}</title>
+    <script is:inline>
+      location.replace('/en/agent-team/' + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <a href="/en/agent-team/">{agentTeamProject.displayName}</a>
+  </body>
+</html>

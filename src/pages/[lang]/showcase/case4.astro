@@ -1,0 +1,66 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import VideoShowcase from '../../../components/showcase/VideoShowcase.astro';
+import { dictionaries, locales, type Locale } from '../../../i18n';
+import '../../../styles/cases.css';
+export const getStaticPaths = () =>
+  locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const t = dictionaries[lang].cases;
+---
+
+<SiteLayout
+  lang={lang}
+  title={`${t.case4} · Smartscity`}
+  description={t.commerceIntro}
+>
+  <div class="cases">
+    <section class="case-wrap case-directory">
+      <a class="case-back" href={`/${lang}/showcase/`}>
+        ← {t.back}
+      </a>
+      <h1>{t.commerceTitle}</h1>
+      <p class="case-lead">{t.commerceIntro}</p>
+      <div class="case-catalog">
+        <div id="product">
+          <VideoShowcase
+            title={t.productVideo}
+            description={t.productDesc}
+            src="/videos/new-showcases/hp50-product.mp4"
+            open={t.videoOpen}
+            format="square"
+          />
+        </div>
+        <div id="dink">
+          <VideoShowcase
+            title={t.dinkVideo}
+            description={t.dinkDesc}
+            src="/videos/new-showcases/pickleball-dink.mp4"
+            open={t.videoOpen}
+            format="portrait"
+          >
+            <p class="case-note">
+              {t.musicCredit}{' '}
+              <a href="https://incompetech.com/">
+                Meditation Impromptu 01 · Kevin MacLeod
+              </a>
+              (
+              <a href="https://creativecommons.org/licenses/by/4.0/">
+                CC BY 4.0
+              </a>
+              ).
+              {t.musicEdit}
+            </p>
+          </VideoShowcase>
+        </div>
+      </div>
+      <p class="case-note">{t.commerceBoundary}</p>
+    </section>
+  </div>
+</SiteLayout>
+<style>
+  .case-catalog > div {
+    min-width: 0;
+    scroll-margin-top: 80px;
+  }
+</style>

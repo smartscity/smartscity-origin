@@ -360,3 +360,21 @@
     gap: 12px;
   }
 }
+
+.workforce-entry {
+  margin-top: 32px;
+  padding-left: 18px;
+  border-left: 2px solid var(--accent);
+  max-width: 530px;
+}
+.workforce-entry p {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.workforce-entry span {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted);
+}

@@ -1,0 +1,132 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { dictionaries, locales, type Locale } from '../../../i18n';
+import { agentTeamProject } from '../../../data/projects';
+import '../../../styles/cases.css';
+import '../../../styles/case3.css';
+export const getStaticPaths = () =>
+  locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Locale;
+const t = dictionaries[lang].case3;
+const other = lang === 'en' ? 'zh-CN' : 'en';
+const video = `/videos/case3/${lang}`;
+---
+
+<SiteLayout lang={lang} title={`${t.title} · Smartscity`} description={t.intro}>
+  <div class="cases case-three">
+    <section class="case-wrap c3-hero">
+      <div class="c3-intro">
+        <a class="case-back" href={`/${lang}/showcase/`}>
+          {t.back}
+        </a>
+        <p class="case-kicker">{t.eyebrow}</p>
+        <h1>{t.title}</h1>
+        <p class="case-lead">{t.intro}</p>
+        <div class="case-actions">
+          <a class="case-button" href="#film">
+            {t.watch}
+          </a>
+          <a href={`/${other}/showcase/case3/#film`} lang={other}>
+            {t.alternate}
+          </a>
+        </div>
+        <div class="c3-value-line">
+          {t.values.map((item) => (
+            <span>{item.title}</span>
+          ))}
+        </div>
+      </div>
+      <div class="c3-film" id="film">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={`${video}-poster.jpg`}
+          aria-label={t.videoLabel}
+        >
+          <source src={`${video}.mp4`} type="video/mp4" />
+          <track
+            kind="captions"
+            src={`${video}.vtt`}
+            srclang={lang}
+            label={t.videoLabel}
+          />
+          <a href={`${video}.mp4`}>{t.download}</a>
+        </video>
+        <a class="c3-download" href={`${video}.mp4`} download>
+          {t.download}
+        </a>
+      </div>
+    </section>
+    <section class="case-wrap c3-section">
+      <h2>{t.valueTitle}</h2>
+      <div class="c3-values">
+        {t.values.map((item) => (
+          <article>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="c3-workflow">
+      <div class="case-wrap c3-section">
+        <h2>{t.workflow}</h2>
+        <p class="case-lead">{t.workflowIntro}</p>
+        <ol>
+          {t.steps.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    <section class="case-wrap c3-section">
+      <h2>{t.screensTitle}</h2>
+      <div class="c3-screens">
+        <figure>
+          <a href="/images/showcase/case3/team.jpg">
+            <img
+              src="/images/showcase/case3/team.jpg"
+              alt={t.teamCaption}
+              width="1127"
+              height="903"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>{t.teamCaption}</figcaption>
+        </figure>
+        <figure>
+          <a href="/images/showcase/case3/review.jpg">
+            <img
+              src="/images/showcase/case3/review.jpg"
+              alt={t.reviewCaption}
+              width="1127"
+              height="903"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>{t.reviewCaption}</figcaption>
+        </figure>
+      </div>
+      <p class="case-note">{t.note}</p>
+      <p class="case-note">{t.voice}</p>
+      <details class="c3-transcript">
+        <summary>{t.transcript}</summary>
+        <ol>
+          {t.scenes.map((scene) => (
+            <li>
+              <h3>{scene.title}</h3>
+              <p>{scene.narration}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <a class="case-button" href={`/${lang}/${agentTeamProject.route}/`}>
+        {t.cta}
+      </a>
+    </section>
+  </div>
+</SiteLayout>

@@ -1,0 +1,23 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import { caseStudy, formatMetric } from '../../data/agentTeamShowcase';
+interface Props {
+  lang: Locale;
+  large?: boolean;
+}
+const { lang, large = false } = Astro.props;
+const t = dictionaries[lang].showcase.case;
+---
+
+<div class:list={['case-metrics', { 'metrics-large': large }]}>
+  <div>
+    <strong>{formatMetric(caseStudy.duration, lang)}</strong>
+    <span>{t.days}</span>
+  </div>
+  <div>
+    <strong>{formatMetric(caseStudy.aiExecutionCost, lang)}</strong>
+    <span>{t.cost}</span>
+  </div>
+</div>
+<p class="at-caption metric-provenance">{t.owner}</p>
+<p class="at-caption">{t.boundary}</p>

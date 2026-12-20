@@ -1,0 +1,43 @@
+---
+import { dictionaries, type Locale } from '../../i18n';
+import SellerNotes from './SellerNotes.astro';
+import CaseMetrics from './CaseMetrics.astro';
+import ProjectTimeline from './ProjectTimeline.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].showcase;
+---
+
+<section
+  id="case"
+  class="at-section at-dark sftp-case"
+  data-chapter="case"
+  aria-labelledby="case-title"
+>
+  <div class="at-container">
+    <p class="at-kicker">06 / {t.chapters[5]}</p>
+    <h2 id="case-title" class="case-question">
+      {t.case.question}
+    </h2>
+    <p class="case-answer">{t.case.answer}</p>
+    <div class="case-intro">
+      <div>
+        <p class="at-kicker">{t.case.eyebrow}</p>
+        <h3>{t.case.name}</h3>
+        <p class="at-lead">{t.case.intro}</p>
+      </div>
+      <div class="case-file-icon" aria-hidden="true">
+        <span>↥</span>
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+    </div>
+    <CaseMetrics lang={lang} />
+    <p class="case-acceptance">{t.case.status}</p>
+    <ProjectTimeline lang={lang} />
+    <SellerNotes lang={lang} note="case" />
+  </div>
+</section>
