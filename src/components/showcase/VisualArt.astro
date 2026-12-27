@@ -3,14 +3,14 @@ interface Props {
   kind: number;
 }
 const { kind } = Astro.props;
-const gold = kind === 8;
-const points = Array.from({ length: gold ? 370 : 100 }, (_, i) => {
+const dense = kind === 8;
+const points = Array.from({ length: dense ? 370 : 100 }, (_, i) => {
   const a = i * 2.39996,
-    r = Math.sqrt((i + 0.5) / (gold ? 370 : 100)),
+    r = Math.sqrt((i + 0.5) / (dense ? 370 : 100)),
     v = 1 + 0.14 * Math.cos(5 * a + 0.4) + 0.05 * Math.sin(8 * a);
   return [
-    Math.round(352 + (gold ? 160 : 188) * r * v * Math.cos(a)),
-    Math.round(137 + (gold ? 107 : 125) * r * v * Math.sin(a)),
+    Math.round(352 + (dense ? 160 : 188) * r * v * Math.cos(a)),
+    Math.round(137 + (dense ? 107 : 125) * r * v * Math.sin(a)),
   ];
 });
 const edges = points
@@ -26,41 +26,23 @@ const edges = points
   <path
     d={edges}
     fill="none"
-    stroke={gold ? '#dda253' : '#595653'}
+    stroke="var(--accent)"
     stroke-width=".65"
-    opacity={gold ? '.24' : '.28'}
+    opacity={dense ? '.24' : '.28'}
   />
   {points.map(([x, y], i) => (
     <circle
       cx={x}
       cy={y}
-      r={i % 9 === 0 ? (gold ? 2.4 : 3.4) : gold ? 1.1 : 1.55}
-      fill={
-        gold
-          ? i % 9 === 0
-            ? '#ffe5a6'
-            : '#cc914f'
-          : i % 9 === 0
-            ? '#e21f32'
-            : '#292725'
-      }
+      r={i % 9 === 0 ? (dense ? 2.4 : 3.4) : dense ? 1.1 : 1.55}
+      fill={i % 9 === 0 ? 'var(--accent)' : 'var(--muted)'}
     />
   ))}
   {points.slice(0, 9).map(([x, y]) => (
-    <path
-      d={`M${x} ${y} L352 137`}
-      stroke={gold ? '#ffd981' : '#f44551'}
-      opacity=".76"
-    />
+    <path d={`M${x} ${y} L352 137`} stroke="var(--accent)" opacity=".76" />
   ))}
-  <circle
-    cx="352"
-    cy="137"
-    r="12"
-    stroke={gold ? '#ffc868' : '#ee302c'}
-    fill="none"
-  />
-  <circle cx="352" cy="137" r="5" fill={gold ? '#ffe39e' : '#bd0625'} />
+  <circle cx="352" cy="137" r="12" stroke="var(--accent)" fill="none" />
+  <circle cx="352" cy="137" r="5" fill="var(--accent)" />
 </svg>
 <style>
   .catalog-visual {

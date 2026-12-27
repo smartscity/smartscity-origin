@@ -82,20 +82,19 @@ const entries = [
   .art-8 {
     isolation: isolate;
   }
-  .art-7 {
-    background: #f4f1ea;
-    color: #272422;
-    border: 1px solid #e4e1d9;
-  }
+  .art-7,
   .art-8 {
-    background: radial-gradient(ellipse at 68% 45%, #382610, #100e0a 62%);
-    color: #ffda9d;
+    background: radial-gradient(
+      ellipse at 68% 45%,
+      var(--surface2),
+      var(--bg) 72%
+    );
+    color: var(--text);
+    border: 1px solid var(--line);
   }
-  .art-7 span {
-    color: #c32035;
-  }
+  .art-7 span,
   .art-8 span {
-    color: #f5c47a;
+    color: var(--accent);
   }
   .art-7 i,
   .art-8 i {
@@ -108,11 +107,9 @@ const entries = [
     padding: 3px 5px;
     letter-spacing: 0.07em;
   }
-  .art-7 b {
-    background: #f4f1ea;
-  }
+  .art-7 b,
   .art-8 b {
-    background: #100e0a;
+    background: var(--bg);
   }
   .art-6 {
     background: #060714;

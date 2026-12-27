@@ -60,12 +60,18 @@ const { style, markup } = getVisual(visual, lang);
 </SiteLayout>
 
 <style>
-  :global(:root[data-theme='dark']) .studio {
+  .cases.studio {
     --case-ink: var(--text);
     --case-green: var(--accent);
     --case-line: var(--line);
     --case-muted: var(--muted);
     background: var(--bg);
+  }
+  #studio {
+    --warning: #99352a;
+  }
+  :global(:root[data-theme='dark']) #studio {
+    --warning: #ffb29c;
   }
   .case-directory {
     max-width: 1160px;
@@ -131,10 +137,7 @@ const { style, markup } = getVisual(visual, lang);
     overflow: clip;
     border-radius: 16px;
     box-shadow: var(--shadow);
-    background: #f7f6f2;
-  }
-  .plan #studio {
-    background: #0c0b09;
+    background: var(--bg);
   }
   @media (max-width: 820px) {
     .case-directory {
