@@ -6,7 +6,8 @@ import '../../../styles/cases.css';
 import BTC from '../../../assets/coins/BTC.svg?raw';
 import ETH from '../../../assets/coins/ETH.svg?raw';
 import SOL from '../../../assets/coins/SOL.svg?raw';
-import DOGE from '../../../assets/coins/DOGE.svg?raw';
+// Official Dogecoin coin artwork from https://dogecoin.com/trademarks/
+const DOGE = null;
 export const getStaticPaths = () =>
   locales.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Locale;
@@ -43,12 +44,33 @@ const { style, markup } = getConsole(lang);
                 aria-pressed={symbol === 'BTC' ? 'true' : 'false'}
                 aria-label={`${t.networkSelect} ${symbol}/USD`}
               >
-                <span aria-hidden="true" set:html={svg} />
+                {svg ? (
+                  <span aria-hidden="true" set:html={svg} />
+                ) : (
+                  <span aria-hidden="true">
+                    <img
+                      src="/images/dogecoin-2.png"
+                      alt=""
+                      width="32"
+                      height="32"
+                    />
+                  </span>
+                )}
                 {symbol}
               </button>
             ))}
           </div>
           <small>{t.networkNotice}</small>
+          <small class="credit">
+            <a
+              href="https://www.tradingview.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              TradingView Lightweight Charts™
+            </a>{' '}
+            · Copyright © 2025 TradingView, Inc.
+          </small>
         </div>
         <noscript>
           <style is:inline>
@@ -71,7 +93,7 @@ const { style, markup } = getConsole(lang);
   <script is:inline src={`/${lang}/showcase/case6/terminal.js`}></script>
 </ShowcaseLayout>
 <style>
-  :global(:root[data-theme='dark']) .network-case {
+  .cases.network-case {
     --case-ink: var(--text);
     --case-green: var(--accent);
     --case-line: var(--line);
@@ -83,13 +105,13 @@ const { style, markup } = getConsole(lang);
     grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.45fr);
     gap: clamp(32px, 5vw, 76px);
     align-items: center;
-    padding-block: clamp(30px, 4svh, 60px) 64px;
+    padding-block: 32px 74px;
   }
   .case-overline {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 28px;
+    margin-bottom: 16px;
   }
   .case-overline .case-kicker,
   .case-back {
@@ -103,7 +125,7 @@ const { style, markup } = getConsole(lang);
     color: var(--case-green);
   }
   .case-intro h1 {
-    font-size: clamp(39px, 4.3vw, 61px);
+    font-size: clamp(32px, 3.6vw, 50px);
   }
   .case-intro h1 em {
     display: block;
@@ -116,7 +138,7 @@ const { style, markup } = getConsole(lang);
     line-height: 1.75;
   }
   #market-nav {
-    margin-top: 32px;
+    margin-top: 24px;
   }
   #market-nav small {
     display: block;
@@ -159,27 +181,36 @@ const { style, markup } = getConsole(lang);
     display: grid;
     place-items: center;
     pointer-events: none;
-    width: 25px;
-    height: 25px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #0b1218;
     flex: none;
   }
+  #coinNav img,
   #coinNav span :global(svg) {
     display: block;
     width: 100%;
     height: 100%;
+  }
+  #market-nav .credit {
+    margin-top: 5px;
+    font-size: 11px;
+  }
+  .credit a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   #terminal {
     display: block;
     min-width: 0;
     width: min(100%, clamp(488px, calc(81svh - 169px), 760px));
     justify-self: center;
-    border-radius: 15px;
+    border-radius: 16px;
     overflow: clip;
     border: 1px solid var(--case-line);
     box-shadow: var(--shadow);
-    background: #050711;
+    background: var(--bg);
   }
   #terminal.zoomed {
     position: fixed;
@@ -202,8 +233,8 @@ const { style, markup } = getConsole(lang);
       gap: 4px;
     }
     #coinNav span {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
     }
   }
   @media (max-width: 900px) {
@@ -269,8 +300,8 @@ const { style, markup } = getConsole(lang);
       font-size: 11px;
     }
     #coinNav span {
-      width: 19px;
-      height: 19px;
+      width: 22px;
+      height: 22px;
     }
     #coinNav {
       gap: 3px;

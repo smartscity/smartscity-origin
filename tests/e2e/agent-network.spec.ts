@@ -39,9 +39,15 @@ for (const lang of ['en', 'zh-CN']) {
         'href',
         '/' + (lang === 'en' ? 'zh-CN' : 'en') + '/showcase/case6/',
       );
-      await expect(page.locator('#coinNav svg')).toHaveCount(4);
+      await expect(page.locator('#market-nav .credit a')).toHaveAttribute(
+        'href',
+        'https://www.tradingview.com/',
+      );
+      await expect(page.locator('#coinNav svg')).toHaveCount(3);
       await expect(
-        page.locator('#coinNav image, #coinNav use, #coinNav img'),
+        page.locator(
+          "#coinNav image, #coinNav use, #coinNav img:not([src='/images/dogecoin-2.png'])",
+        ),
       ).toHaveCount(0);
       await expect(page.locator('#feedMode')).toHaveText('REPLAY');
       await expect(
@@ -54,9 +60,9 @@ for (const lang of ['en', 'zh-CN']) {
       });
       await expect(page.locator('#sourceTag')).toContainText('BTC / OFFLINE');
       await expect.poll(() => events.length).toBeGreaterThan(0);
-      await expect(page.locator('#market-nav small')).toContainText(
-        /Simulated|模拟/,
-      );
+      await expect(
+        page.locator('#market-nav small:not(.credit)'),
+      ).toContainText(/Simulated|模拟/);
       await expect(
         page.locator('meta[http-equiv="Content-Security-Policy" i]'),
       ).toHaveAttribute(
@@ -95,7 +101,7 @@ for (const lang of ['en', 'zh-CN']) {
       const viewport = page.viewportSize()!;
       const boxes = await page
         .locator(
-          '#screen, #mesh, #coinNav button, #dock button, .case-back, .site-header .language-switch',
+          '#screen, #mesh, #coinNav button, #dock > button, #dock summary, .case-back, .site-header .language-switch',
         )
         .evaluateAll((elements) =>
           elements.map((el) => {
@@ -103,7 +109,7 @@ for (const lang of ['en', 'zh-CN']) {
             return { key: el.id || el.textContent, left, right, top, bottom };
           }),
         );
-      expect(boxes).toHaveLength(15);
+      expect(boxes).toHaveLength(12);
       for (const box of boxes) {
         expect(box.left, box.key || '').toBeGreaterThanOrEqual(-1);
         expect(box.top, box.key || '').toBeGreaterThanOrEqual(-1);
@@ -120,14 +126,30 @@ for (const lang of ['en', 'zh-CN']) {
       }
       await tap('#play');
       await expect(root).toHaveAttribute('data-running', 'false');
+      await expect(page.locator('#coinNav img')).toHaveCount(1);
+      await expect
+        .poll(() =>
+          page
+            .locator('#coinNav img')
+            .evaluate((el) => (el as HTMLImageElement).naturalWidth),
+        )
+        .toBe(200);
+      await tap('#options summary');
+      await tap('#reduce');
+      await expect(page.locator('#reduce')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await tap('#reduce');
+      await tap('#options summary');
       await page.locator('#coinNav').scrollIntoViewIfNeeded();
       for (const asset of ['ETH', 'SOL', 'DOGE', 'BTC']) {
         const coin = page.locator('#coinNav [data-coin="' + asset + '"]');
         await expect(coin).toHaveAccessibleName(
           (lang === 'en' ? 'Select ' : '切换 ') + asset + '/USD',
         );
-        await expect(coin.locator('svg')).toBeVisible();
-        const hit = await coin.locator('svg').evaluate((el) => {
+        await expect(coin.locator('svg,img')).toBeVisible();
+        const hit = await coin.locator('svg,img').evaluate((el) => {
           const box = el.getBoundingClientRect();
           return document
             .elementFromPoint(
@@ -138,6 +160,29 @@ for (const lang of ['en', 'zh-CN']) {
         });
         expect(hit).toBe(asset);
         await tap('#coinNav [data-coin="' + asset + '"]');
+        if (asset === 'DOGE') {
+          for (let pass = 0; pass < 2; pass++) {
+            await tap('.theme-toggle');
+            await expect(root).toHaveAttribute('data-running', 'false');
+            const dark = (await root.getAttribute('data-theme')) === 'dark';
+            await expect(page.locator('#terminal')).toHaveCSS(
+              'background-color',
+              dark ? 'rgb(8, 29, 22)' : 'rgb(255, 255, 255)',
+            );
+            await page.screenshot({
+              path: info.outputPath(
+                lang +
+                  '-' +
+                  info.project.name +
+                  '-' +
+                  (dark ? 'dark' : 'light') +
+                  '.png',
+              ),
+              scale: 'css',
+            });
+          }
+          await page.locator('#coinNav').scrollIntoViewIfNeeded();
+        }
         await expect(coin).toHaveAttribute('aria-pressed', 'true');
         await expect(
           page.locator('#coinNav [aria-pressed="true"]'),
@@ -155,7 +200,8 @@ for (const lang of ['en', 'zh-CN']) {
       await tap('#zoom');
       await expect(page.locator('#terminal')).toHaveClass(/zoomed/);
       await tap('#zoom');
-      await tap('#help');
+      await expect(page.locator('#help, #about')).toHaveCount(0);
+      await tap('#detail');
       await expect(page.locator('dialog')).toBeVisible();
       await tap('#x');
       expect(errors).toEqual([]);

@@ -42,16 +42,22 @@ const entries = showcases(t);
                         rx={48 + 16 * Math.sin(a)}
                         ry={60 + 6 * Math.cos(2 * a)}
                         transform={`rotate(${25 * Math.cos(3 * a) - 20} 345 137)`}
-                        stroke="#dccfff"
+                        stroke="var(--muted)"
                         stroke-opacity="0.32"
                         stroke-width="0.6"
                       />
                     );
                   })}
-                  <path d="M0 174Q144 276 312 145T540 84" stroke="#ffc374" />
-                  <path d="M0 112Q166 23 322 151T540 99" stroke="#74e4e4" />
-                  <circle cx="312" cy="145" r="3" fill="#ffde96" />
-                  <circle cx="322" cy="151" r="3" fill="#74e4e4" />
+                  <path
+                    d="M0 174Q144 276 312 145T540 84"
+                    stroke="var(--warm)"
+                  />
+                  <path
+                    d="M0 112Q166 23 322 151T540 99"
+                    stroke="var(--accent)"
+                  />
+                  <circle cx="312" cy="145" r="3" fill="var(--warm)" />
+                  <circle cx="322" cy="151" r="3" fill="var(--accent)" />
                 </svg>
               )}
               <b>{entry.art}</b>
@@ -104,11 +110,11 @@ const entries = showcases(t);
     background: var(--bg);
   }
   .art-6 {
-    background: #060714;
-    color: #ded9f8;
+    background: var(--bg);
+    color: var(--text);
   }
   .art-6 span {
-    color: #8df6e4;
+    color: var(--accent);
   }
   .art-6 i {
     display: none;

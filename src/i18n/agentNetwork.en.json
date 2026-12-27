@@ -80,15 +80,9 @@
   "适应": "Fit",
   "放大": "Zoom",
   "K 线": "Candles",
-  "行情与模拟交易说明": "Data and simulation",
-  "说明": "Guide",
   "最近 60 根小时线": "60 hourly candles",
   "模拟买卖标注": "Paper trades",
   "移动指针或长按图表查看开高低收。": "Hover or hold for open, high, low and close.",
   "跳至": "Jump to ",
-  "<p><b>31 步循环</b>　点击网络下方 01–07 跳转阶段。SCORE LADDER 展示最近八个小时的 RSI、均线相对位置与小时涨跌，穿越时显示 BUY 或 SELL。点击可回看对应整点，早于回放区间则打开 K 线。模拟拦截把 $1,000 限额降至 $250，重放同一笔 $500 纸上订单。恢复限额可查看正常路径。空格暂停，左右键切换阶段。</p>": "<p><b>31-step replay</b> Choose a stage with 01–07. The ladder follows the last eight hours of RSI, moving averages and returns. Choose a row to inspect it. Block tests the same $500 paper order against a $250 limit. Restore returns to the regular account. Use Space to pause and the arrows to change stage.</p>",
-  "<p><b>公开现货</b>　'+symbol+'/USD · '+(verified?'Kraken 公共成交和盘口，约每 5 秒轮询并尝试从 WebSocket 收取逐笔成交。24H 涨跌用临近 24 小时前的收盘价估算，采用已收盘小时线。报价时钟为最近成交 UTC。':'当前为 '+symbol+' 小时线快照。')+'</p>": "<p><b>Public spot data</b> Kraken trades and depth refresh roughly every five seconds, with streaming trades when available. Times use UTC. The 24-hour return is an estimate based on closed hourly candles. A saved snapshot replaces unavailable live data.</p>",
-  "<p><b>模拟策略</b>　暂停只停止回放，公开报价及持仓估值继续更新。每步 0.9 秒，循环回看 31 个整点，每步推进一根小时线。图表、分布、RSI 和回测各用截至回放时刻最近 60 根已收盘小时线。白框是上一时刻收益最接近的情景。球图展示收盘和小时均价变动的相关性。退出图显示 60 条历史路径，非预测。成交额按收盘价估算。</p>": "<p><b>Replay</b> Every 0.9 seconds the simulation advances one hourly bar, using a rolling set of 60 closed bars. Pausing the replay leaves spot prices and wallet marks active. The globe shows price and VWAP correlation. Exit paths use historical observations and do not predict returns.</p>",
-  "<p><b>资金</b>　策略以 $10,000 开始，8 与 21 小时均线交叉后次根开盘模拟执行，单边 0.1% 手续费。模拟钱包默认定额买入一次 $500，约 10.8 秒分派，约 14.4 秒过限额后按卖盘可成交量依次撮合，手续费 $0.50。实时持仓跨轮保留，按最近成交价估值。SMA 模式仅在分派时刚出现上穿才买。两种策略、各币种与低限额拦截测试有独立账户。历史回放按该时刻收盘价模拟成交，每轮独立重算，不累计资产。日志区分现货、历史与模拟。此页浏览器独立重算，不使用账户。</p>": "<p><b>Paper wallet</b> The default account starts at $10,000 and buys $500 once at available asks after the risk check, with a $0.50 fee. Positions carry over and use the last trade. Offline fills use saved closing prices and reset per cycle. SMA mode requires an upward crossover. Markets, strategies and the risk test have independent accounts. Quant Metrics uses a separate 8/21 crossover backtest with a 0.1% fee.</p>",
-  "多智能体交易流程。未接入交易账户，所有订单均为模拟。": "Agent Network. All trades and funds are simulated. No account is connected."
+  "播放选项": "Playback options"
 }
