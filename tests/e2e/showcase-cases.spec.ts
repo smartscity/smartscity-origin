@@ -233,7 +233,7 @@ for (const lang of ['en', 'zh-CN']) {
     if (isMobile) await catalog.tap();
     else await catalog.click();
     await expect(page).toHaveURL(new RegExp(`/${lang}/showcase/$`));
-    await expect(page.locator('.case-tile')).toHaveCount(5);
+    await expect(page.locator('.case-tile')).toHaveCount(6);
     for (const [caseId, count] of [
       [4, 2],
       [5, 1],

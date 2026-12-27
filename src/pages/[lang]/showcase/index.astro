@@ -7,6 +7,7 @@ export const getStaticPaths = () =>
 const lang = Astro.params.lang as Locale;
 const t = dictionaries[lang].cases;
 const entries = [
+  { id: 6, title: t.case6, description: t.case6desc, art: 'AGENT NETWORK' },
   { id: 4, title: t.case4, description: t.case4desc, art: 'PRODUCT → CONTENT' },
   { id: 5, title: t.case5, description: t.case5desc, art: 'SMARTSCITY' },
   { id: 1, title: t.case1, description: t.case1desc, art: 'REPORT → ACTION' },
@@ -28,7 +29,35 @@ const entries = [
               class:list={['case-tile-art', `art-${entry.id}`]}
               aria-hidden="true"
             >
-              <span>{entry.id === 1 ? '↗' : '▶'}</span>
+              <span>{entry.id === 1 || entry.id === 6 ? '↗' : '▶'}</span>
+              {entry.id === 6 && (
+                <svg
+                  class="network-cover"
+                  viewBox="0 0 520 280"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  {Array.from({ length: 104 }, (_, n) => {
+                    const a = (2 * Math.PI * n) / 104;
+                    return (
+                      <ellipse
+                        cx={345 + 48 * Math.cos(a)}
+                        cy={137 + 74 * Math.sin(a)}
+                        rx={48 + 16 * Math.sin(a)}
+                        ry={60 + 6 * Math.cos(2 * a)}
+                        transform={`rotate(${25 * Math.cos(3 * a) - 20} 345 137)`}
+                        stroke="#dccfff"
+                        stroke-opacity="0.32"
+                        stroke-width="0.6"
+                      />
+                    );
+                  })}
+                  <path d="M0 174Q144 276 312 145T540 84" stroke="#ffc374" />
+                  <path d="M0 112Q166 23 322 151T540 99" stroke="#74e4e4" />
+                  <circle cx="312" cy="145" r="3" fill="#ffde96" />
+                  <circle cx="322" cy="151" r="3" fill="#74e4e4" />
+                </svg>
+              )}
               <b>{entry.art}</b>
               <i></i>
               <i></i>
@@ -45,6 +74,26 @@ const entries = [
   </div>
 </SiteLayout>
 <style>
+  .art-6 {
+    background: #060714;
+    color: #ded9f8;
+  }
+  .art-6 span {
+    color: #8df6e4;
+  }
+  .art-6 i {
+    display: none;
+  }
+  .art-6 b {
+    letter-spacing: 0.14em;
+  }
+  .network-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
   .art-3 {
     background:
       linear-gradient(90deg, #102b24df, #102b2420),

@@ -36,7 +36,41 @@ if (headers.split('\n').some((line) => Buffer.byteLength(line, 'utf8') > 2000))
   throw new Error(
     'Generated CSP exceeds hosting header line limit; reduce inline scripts before release',
   );
-await writeFile('dist/_headers', headers);
+// Keep the market endpoints scoped to the two Agent Network documents.
+// The standalone console loads its executable code from a same-origin file.
+const marketConnect =
+  "connect-src 'self' https://api.kraken.com wss://ws.kraken.com";
+const marketPolicy =
+  "script-src 'self'; " +
+  template
+    .split('Content-Security-Policy: ')[1]
+    .split('\n')[0]
+    .replace(/connect-src [^;]+/, marketConnect);
+const overrides = [];
+for (const locale of ['en', 'zh-CN']) {
+  const route = '/' + locale + '/showcase/case6/';
+  const page = join('dist', route, 'index.html');
+  const source = await readFile(page, 'utf8');
+  const html = source.replace(
+    "connect-src 'self' https://cloudflareinsights.com;",
+    marketConnect + ';',
+  );
+  if (
+    !html.includes(marketConnect + ';') ||
+    /<script\b(?![^>]*\bsrc=)/i.test(html)
+  )
+    throw new Error('Unexpected console CSP or inline script: ' + route);
+  await writeFile(page, html);
+  overrides.push(
+    route +
+      '\n  ! Content-Security-Policy\n  Content-Security-Policy: ' +
+      marketPolicy,
+  );
+}
+await writeFile(
+  'dist/_headers',
+  headers.trimEnd() + '\n' + overrides.join('\n') + '\n',
+);
 console.log(
   `CSP: ${hashes.size} generated inline script hashes; no unsafe-inline scripts`,
 );
