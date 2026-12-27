@@ -1,0 +1,129 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { showcases } from '../data/showcases';
+import { dictionaries, type Locale } from '../i18n';
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+}
+const { lang } = Astro.props;
+const t = dictionaries[lang].cases;
+const catalog = showcases(t);
+const url = (id: number) => `/${lang}/showcase/case${id}/`;
+const index = catalog.findIndex(
+  (entry) => url(entry.id) === Astro.url.pathname.replace(/\/?$/, '/'),
+);
+const directions = [
+  { rel: 'prev', entry: catalog[index - 1], label: t.previousCase },
+  { rel: 'next', entry: catalog[index + 1], label: t.nextCase },
+];
+---
+
+<SiteLayout {...Astro.props}>
+  {index >= 0 && (
+    <nav data-showcase-pager aria-label={t.pagerLabel}>
+      {directions.map(({ rel, entry, label }) => {
+        const name = entry ? label + ' · ' + entry.title : label;
+        return (
+          <a
+            rel={rel}
+            href={entry ? url(entry.id) : undefined}
+            role={entry ? undefined : 'link'}
+            aria-disabled={entry ? undefined : 'true'}
+            aria-label={name}
+            title={name}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+            >
+              <path d="M14.5 5.5 8 12l6.5 6.5" />
+            </svg>
+            <span>{label}</span>
+          </a>
+        );
+      })}
+    </nav>
+  )}
+  <slot />
+  <script is:inline defer src="/showcase-pager.js"></script>
+</SiteLayout>
+<style>
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a[rel='next'] {
+    flex-direction: row-reverse;
+  }
+  a[rel='next'] svg {
+    transform: rotate(180deg);
+  }
+  a[aria-disabled] {
+    color: var(--muted);
+    opacity: 0.55;
+  }
+  a[href]:hover {
+    background: var(--surface2);
+    border-color: var(--accent);
+  }
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (min-width: 1360px) {
+    nav {
+      position: fixed;
+      top: 50%;
+      inset-inline: 8px;
+      transform: translateY(-50%);
+      z-index: 12;
+      pointer-events: none;
+      background: transparent;
+      padding: 0;
+      border: 0;
+    }
+    a {
+      pointer-events: auto;
+      background: var(--bg);
+      border-color: var(--line);
+      box-shadow: var(--shadow);
+    }
+    a[rel='prev'] {
+      left: 8px;
+    }
+    a[rel='next'] {
+      right: 8px;
+    }
+    span {
+      display: none;
+    }
+  }
+</style>

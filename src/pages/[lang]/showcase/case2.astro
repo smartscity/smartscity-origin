@@ -1,5 +1,5 @@
 ---
-import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ShowcaseLayout from '../../../layouts/ShowcaseLayout.astro';
 import { dictionaries, locales, type Locale } from '../../../i18n';
 import '../../../styles/cases.css';
 import VoiceAuditions from '../../../components/showcase/VoiceAuditions.astro';
@@ -11,7 +11,7 @@ const lang = Astro.params.lang as Locale;
 const t = dictionaries[lang].cases;
 ---
 
-<SiteLayout
+<ShowcaseLayout
   lang={lang}
   title={`${t.case2} · Showcase`}
   description={t.herodesc}
@@ -214,7 +214,7 @@ const t = dictionaries[lang].cases;
       </a>
     </section>
   </div>
-</SiteLayout>
+</ShowcaseLayout>
 <script>
   import { enhanceCase } from '../../../lib/content-case';
   enhanceCase();

@@ -1,5 +1,5 @@
 ---
-import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ShowcaseLayout from '../../../layouts/ShowcaseLayout.astro';
 import { dictionaries, locales, type Locale } from '../../../i18n';
 import { getConsole } from '../../../lib/agent-network';
 import '../../../styles/cases.css';
@@ -15,7 +15,7 @@ const [title, subtitle] = t.case6.split(' · ');
 const { style, markup } = getConsole(lang);
 ---
 
-<SiteLayout
+<ShowcaseLayout
   lang={lang}
   title={`${t.case6} · Smartscity`}
   description={t.case6desc}
@@ -69,7 +69,7 @@ const { style, markup } = getConsole(lang);
     </section>
   </div>
   <script is:inline src={`/${lang}/showcase/case6/terminal.js`}></script>
-</SiteLayout>
+</ShowcaseLayout>
 <style>
   :global(:root[data-theme='dark']) .network-case {
     --case-ink: var(--text);

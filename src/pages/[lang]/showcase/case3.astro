@@ -1,5 +1,5 @@
 ---
-import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ShowcaseLayout from '../../../layouts/ShowcaseLayout.astro';
 import { dictionaries, locales, type Locale } from '../../../i18n';
 import { agentTeamProject } from '../../../data/projects';
 import '../../../styles/cases.css';
@@ -12,7 +12,11 @@ const other = lang === 'en' ? 'zh-CN' : 'en';
 const video = `/videos/case3/${lang}`;
 ---
 
-<SiteLayout lang={lang} title={`${t.title} · Smartscity`} description={t.intro}>
+<ShowcaseLayout
+  lang={lang}
+  title={`${t.title} · Smartscity`}
+  description={t.intro}
+>
   <div class="cases case-three">
     <section class="case-wrap c3-hero">
       <div class="c3-intro">
@@ -129,4 +133,4 @@ const video = `/videos/case3/${lang}`;
       </a>
     </section>
   </div>
-</SiteLayout>
+</ShowcaseLayout>

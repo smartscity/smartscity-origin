@@ -1,5 +1,5 @@
 ---
-import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ShowcaseLayout from '../../../layouts/ShowcaseLayout.astro';
 import { dictionaries, locales, type Locale } from '../../../i18n';
 import { getVisual, visuals } from '../../../lib/workflow-visuals';
 import '../../../styles/cases.css';
@@ -15,7 +15,7 @@ const title = skill ? t.case7 : t.case8;
 const { style, markup } = getVisual(visual, lang);
 ---
 
-<SiteLayout
+<ShowcaseLayout
   lang={lang}
   title={`${title} · Smartscity`}
   description={skill ? t.case7desc : t.case8desc}
@@ -57,7 +57,7 @@ const { style, markup } = getVisual(visual, lang);
     </section>
   </div>
   <script is:inline src={`/${lang}/showcase/${visual}/run.js`}></script>
-</SiteLayout>
+</ShowcaseLayout>
 
 <style>
   .cases.studio {
