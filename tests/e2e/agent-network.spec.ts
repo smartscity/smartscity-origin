@@ -31,6 +31,24 @@ for (const lang of ['en', 'zh-CN']) {
         0,
       );
       const root = page.locator('html');
+      await expect(page.locator('.site-header .brand')).toBeVisible();
+      await expect(page.locator('.site-footer')).toBeVisible();
+      await expect(
+        page.locator('.site-header .language-switch'),
+      ).toHaveAttribute(
+        'href',
+        '/' + (lang === 'en' ? 'zh-CN' : 'en') + '/showcase/case6/',
+      );
+      await expect(page.locator('#coinNav svg')).toHaveCount(4);
+      await expect(
+        page.locator('#coinNav image, #coinNav use, #coinNav img'),
+      ).toHaveCount(0);
+      await expect(page.locator('#feedMode')).toHaveText('REPLAY');
+      await expect(
+        page.locator('.case-intro, #screen').first(),
+      ).not.toContainText(/demo|演示/i);
+      await expect(page.locator('#screen')).not.toContainText(/demo|演示/i);
+
       await expect(root).toHaveAttribute('data-running', 'true', {
         timeout: 35000,
       });
@@ -76,7 +94,9 @@ for (const lang of ['en', 'zh-CN']) {
       });
       const viewport = page.viewportSize()!;
       const boxes = await page
-        .locator('#screen, #mesh, #coinNav button, #dock button, #market-nav a')
+        .locator(
+          '#screen, #mesh, #coinNav button, #dock button, .case-back, .site-header .language-switch',
+        )
         .evaluateAll((elements) =>
           elements.map((el) => {
             const { left, right, top, bottom } = el.getBoundingClientRect();
@@ -91,13 +111,38 @@ for (const lang of ['en', 'zh-CN']) {
           viewport.width + 1,
         );
         expect(box.bottom, box.key || '').toBeLessThanOrEqual(
-          viewport.height + 1,
+          isMobile
+            ? await page
+                .locator('#main')
+                .evaluate((el) => el.getBoundingClientRect().bottom)
+            : viewport.height + 1,
         );
       }
       await tap('#play');
       await expect(root).toHaveAttribute('data-running', 'false');
+      await page.locator('#coinNav').scrollIntoViewIfNeeded();
       for (const asset of ['ETH', 'SOL', 'DOGE', 'BTC']) {
+        const coin = page.locator('#coinNav [data-coin="' + asset + '"]');
+        await expect(coin).toHaveAccessibleName(
+          (lang === 'en' ? 'Select ' : '切换 ') + asset + '/USD',
+        );
+        await expect(coin.locator('svg')).toBeVisible();
+        const hit = await coin.locator('svg').evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          return document
+            .elementFromPoint(
+              box.left + box.width / 2,
+              box.top + box.height / 2,
+            )
+            ?.closest('button')?.dataset.coin;
+        });
+        expect(hit).toBe(asset);
         await tap('#coinNav [data-coin="' + asset + '"]');
+        await expect(coin).toHaveAttribute('aria-pressed', 'true');
+        await expect(
+          page.locator('#coinNav [aria-pressed="true"]'),
+        ).toHaveCount(1);
+        await expect(page.locator('#feedMode')).toHaveText('REPLAY');
         await expect(root).toHaveAttribute('data-pair', asset);
         await expect(page.locator('#sourceTag')).toContainText(
           asset + ' / OFFLINE',
@@ -108,13 +153,13 @@ for (const lang of ['en', 'zh-CN']) {
       await tap('#play');
       await expect(root).toHaveAttribute('data-running', 'true');
       await tap('#zoom');
-      await expect(page.locator('body')).toHaveClass(/zoomed/);
+      await expect(page.locator('#terminal')).toHaveClass(/zoomed/);
       await tap('#zoom');
       await tap('#help');
       await expect(page.locator('dialog')).toBeVisible();
       await tap('#x');
       expect(errors).toEqual([]);
-      await tap('#market-nav a:first-child');
+      await tap('.case-back');
       await page.waitForURL(
         (url) => url.pathname === '/' + lang + '/showcase/',
         { waitUntil: 'commit', timeout: 30000 },

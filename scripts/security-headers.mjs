@@ -40,12 +40,33 @@ if (headers.split('\n').some((line) => Buffer.byteLength(line, 'utf8') > 2000))
 // The standalone console loads its executable code from a same-origin file.
 const marketConnect =
   "connect-src 'self' https://api.kraken.com wss://ws.kraken.com";
+// SiteLayout supplies theme selection and organization metadata. Allow
+// only the inline hashes already present on these two pages.
+const shellHashes = new Set();
+for (const locale of ['en', 'zh-CN']) {
+  const page = await readFile(
+    join('dist', locale, 'showcase/case6/index.html'),
+    'utf8',
+  );
+  for (const [, attrs, code] of page.matchAll(
+    /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
+  )) {
+    if (!/\bsrc\s*=/.test(attrs) && code)
+      shellHashes.add(
+        "'sha256-" + createHash('sha256').update(code).digest('base64') + "'",
+      );
+  }
+}
 const marketPolicy =
-  "script-src 'self'; " +
+  "script-src 'self' " +
+  [...shellHashes].sort().join(' ') +
+  '; ' +
   template
     .split('Content-Security-Policy: ')[1]
     .split('\n')[0]
     .replace(/connect-src [^;]+/, marketConnect);
+if (Buffer.byteLength('  Content-Security-Policy: ' + marketPolicy) > 2000)
+  throw Error('Showcase CSP exceeds header limit');
 const overrides = [];
 for (const locale of ['en', 'zh-CN']) {
   const route = '/' + locale + '/showcase/case6/';
@@ -55,10 +76,7 @@ for (const locale of ['en', 'zh-CN']) {
     "connect-src 'self' https://cloudflareinsights.com;",
     marketConnect + ';',
   );
-  if (
-    !html.includes(marketConnect + ';') ||
-    /<script\b(?![^>]*\bsrc=)/i.test(html)
-  )
+  if (!html.includes(marketConnect + ';') || !html.includes('terminal.js'))
     throw new Error('Unexpected console CSP or inline script: ' + route);
   await writeFile(page, html);
   overrides.push(

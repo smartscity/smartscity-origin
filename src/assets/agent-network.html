@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><link rel="icon" href="data:,">
-<title>Trading System · V3.5 演示 / Smartscity</title>
+<title>Agent Network · Smartscity</title>
 <style>
-:root{--bg:#050711;--fg:#e5e5f2;--muted:#9294af;--quiet:#706f8e;--teal:#2fd8df;--cyan:#5eeee5;--red:#ff555d;--gold:#ffb643;--violet:#ad91fe;--line:#232337;--mono:'SFMono-Regular',Consolas,'Liberation Mono','Noto Sans Mono',monospace;--cn:'PingFang SC','Noto Sans CJK SC',sans-serif;--w:760px;--h:936px}
+:host{--bg:#050711;--fg:#e5e5f2;--muted:#9294af;--quiet:#706f8e;--teal:#2fd8df;--cyan:#5eeee5;--red:#ff555d;--gold:#ffb643;--violet:#ad91fe;--line:#232337;--mono:'SFMono-Regular',Consolas,'Liberation Mono','Noto Sans Mono',monospace;--cn:'PingFang SC','Noto Sans CJK SC',sans-serif;--w:760px;--h:936px}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#010207;color:var(--fg);font:11px/1.2 var(--mono);font-variant-numeric:tabular-nums}
-body{min-height:100dvh;display:grid;justify-content:center;align-content:center;overflow:hidden}
+:host{display:block;position:relative;background:#050711;color:var(--fg);color-scheme:dark;font:11px/1.2 var(--mono);font-variant-numeric:tabular-nums;isolation:isolate}
 button{appearance:none;color:inherit;font:inherit;cursor:pointer;border:none;background:none;padding:0;text-align:inherit}
 button:focus-visible{outline:1px solid var(--cyan);outline-offset:-2px}
 button:hover{filter:brightness(1.25)}
-#viewer{position:relative;flex-shrink:0}
+#viewer{position:relative;overflow:clip;margin:auto}
 #screen{width:var(--w);height:var(--h);background:var(--bg);position:relative;overflow:hidden;transform-origin:left top;isolation:isolate;box-shadow:0 0 80px #15204a18}
 #screen:before{content:'';inset:0;position:absolute;pointer-events:none;z-index:30;box-shadow:inset 0 0 0 1px #3e3b5355}
 #screen:after{content:'';inset:0;position:absolute;pointer-events:none;z-index:29;background:linear-gradient(#10152806 1px,transparent 1px);background-size:100% 3px}
@@ -21,7 +20,9 @@ header{height:31px;display:flex;align-items:center;padding:0 8px;gap:9px;border-
 .brand{font-size:11px;color:#beb9ff;font-weight:bold;letter-spacing:.6px}
 header h1{font-size:13px;margin:0;font-weight:650;letter-spacing:1px}
 header i{font-size:12px;color:#656077;font-style:normal}
-.demo{color:var(--gold);border:1px solid #6a4c28;font:600 10px var(--cn);padding:0 5px}
+#feedMode{white-space:nowrap;font:600 10px var(--mono);padding:2px 5px;border:1px solid #726036;border-radius:3px;color:var(--gold);background:#261f14}
+#feedMode[data-state="live"]{border-color:#286044;color:#8eefd3;background:#0a2823}
+#feedMode[data-state="stale"]{border-color:#68333a;color:#ff9c9d;background:#261019}
 header .flex{flex:1}
 header strong{font-size:12px;font-weight:600}
 header small{display:block;font:7.5px var(--mono);color:var(--muted);letter-spacing:.5px;margin:0 0 1px}
@@ -124,29 +125,19 @@ svg{display:block}
 #trail i{position:absolute;height:1px;top:0;left:0;background:#58d9df}
 #trail b{font-weight:500}
 #trail strong{font-weight:500;font-family:var(--cn)}
-#dock{position:absolute;left:calc(100% + 12px);top:0;display:flex;gap:5px;flex-direction:column;align-items:stretch;width:70px;z-index:40;font-size:11px;color:#acadbf}
-#dock button,#transport{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #262637;background:#0b0d18;min-height:45px;gap:4px;font-size:11px;font-family:var(--cn);border-radius:4px}
+#dock{display:flex;flex-wrap:wrap;gap:5px;max-width:760px;margin:auto;padding:6px 9px 10px;background:#080a16;border-top:1px solid #272a40}
+#dock button,#transport{display:flex;align-items:center;justify-content:center;gap:5px}
+#dock button{flex:1;min-width:0;min-height:44px;font:11px var(--cn);border-radius:6px;white-space:nowrap;background:#101524;color:#d4d9ea;border:1px solid #292e45}
 #dock button[aria-pressed=true]{color:var(--gold);border-color:#77532a}
 #dock button:hover{border-color:#9495aa;background:#1c1e2e}
-#dock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-#transport{font:11px var(--mono);gap:6px;padding:7px 5px}
-#transport input{width:100%;margin:0;accent-color:#60d1dc;cursor:pointer}
+#dock svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#transport{width:100%;height:21px;font:11px var(--mono);gap:8px;padding:0 4px}
+#transport input{flex:1;min-width:0;margin:0;accent-color:#8cdab0;cursor:pointer}
 #timer{font:bold 12px var(--mono);color:#e2efff}
-body.compact #dock{left:0;right:0;top:calc(100% + 8px);width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px}
-body.compact #dock button{flex:1;min-width:38px;font-size:10px;min-height:43px;white-space:nowrap}
-body.compact #transport{width:100%;min-height:21px;padding:0 8px;flex-direction:row}
-body.compact #transport input{flex:1}
-body.zoomed{display:block;overflow:auto}
-body.zoomed{overflow:hidden}
-body.zoomed #viewer{margin:0 auto;width:100vw!important;height:calc(100dvh - 88px)!important;overflow:auto;overscroll-behavior:contain}
-body.zoomed #screen{margin-left:max(0px,calc((100% - var(--sheet))/2))}
-body.zoomed.desktopZoom #viewer{width:calc(100vw - 94px)!important;height:100dvh!important;margin:0}
-body.zoomed.desktopZoom #dock{width:70px;bottom:auto;left:auto;right:12px;top:10px;flex-wrap:nowrap;flex-direction:column;max-height:calc(100dvh - 20px);overflow:auto;justify-content:flex-start}
-body.zoomed.desktopZoom #dock button{flex:0 0 45px}
-body.zoomed.desktopZoom #transport{flex-direction:column;min-height:51px;padding:7px 4px}
-body.zoomed.desktopZoom #transport input{flex:auto}
-body.zoomed #dock{position:fixed;top:auto;bottom:5px;left:4px;right:4px;max-width:610px;margin:auto}
-body.zoomed #dock button,body.zoomed #transport{background:#131728f5}
+:host(.zoomed) #viewer{width:100%!important;height:calc(100dvh - 88px)!important;overflow:auto;overscroll-behavior:contain}
+:host(.zoomed) #screen{margin-left:max(0px,calc((100% - var(--sheet))/2))}
+@media (max-width:1150px){#dock button{flex-direction:column;font-size:10px;gap:3px}#dock{gap:3px;padding-inline:5px}}
+@media (max-width:510px){#dock button{font-size:clamp(8px,2.3vw,10px)}}
 dialog{position:fixed;background:#090b16;color:var(--fg);max-width:min(94vw,670px);max-height:87dvh;overflow:auto;padding:0;border:1px solid #41465d;border-radius:5px;box-shadow:0 22px 80px #000b}
 dialog::backdrop{background:#03040bcc;backdrop-filter:blur(6px)}
 #dialog .top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;z-index:9;padding:11px 15px;background:#0f1221;border-bottom:1px solid #252a40;font:600 14px var(--cn)}
@@ -158,9 +149,8 @@ dialog::backdrop{background:#03040bcc;backdrop-filter:blur(6px)}
 #desc .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin:10px 0}
 #desc .tools span{font:11px var(--mono);padding:6px;border:1px solid #22283a;display:flex;justify-content:space-between;gap:3px}
 #candle{width:min(80vw,620px);height:min(40vh,315px)}
-@media(max-width:400px){body.compact #dock button{font-size:9px}#desc{font-size:12px;padding:6px 12px 13px}}
+@media(max-width:400px){#desc{font-size:12px;padding:6px 12px 13px}}
 @media(prefers-reduced-motion: reduce){*{transition:none!important}}
-#coinNav{display:flex;gap:2px}#coinNav[hidden]{display:none}#coinNav button{font-size:8px;padding:3px 4px;border:1px solid #3d3656;color:#aeaac2}#coinNav button[aria-pressed=true]{background:#b7f5ef;color:#071523;border-color:#b7f5ef}
 header{gap:6px}header .brand,header i{display:none}header h1{font-size:12px}
 #ribbon{overflow:hidden;flex:1}#scrollFeed{display:flex;width:max-content;color:#dcd9f8;animation:tapeScroll 28s linear infinite}
 #scrollFeed span{white-space:pre}#timebar{font-size:10px;min-width:78px}#ticker{background:#100e1a}
@@ -190,14 +180,14 @@ header{gap:6px}header .brand,header i{display:none}header h1{font-size:12px}
 #strategy{font:8px var(--cn);color:#fbbd5c;margin:0;padding:1px 3px;background:#312612;border:1px solid #514223;border-radius:2px}
 #decision{font-size:8px}#fillBasis{font:8px var(--cn);color:#aea9c5;line-height:12px;height:12px}
 #balances{height:29px;gap:6px}#balances b{font-size:8px}#heat{height:85px}#pnl{margin:0}
-#coinNav button{font-size:8.5px}
+
 </style>
 </head><body>
 <div id="viewer">
-<main id="screen">
+<div id="screen">
 <header>
 <div class="logomark"><svg width="15" height="15" viewBox="0 0 28 28"><path d="M1 19L8 4H14L7 19ZM8 24L18 4H24L14 24ZM18 24L25 10H28L21 24Z" fill="currentColor"/></svg></div>
-<b class="brand">SMARTSCITY</b><i>//</i><h1>AGENT NETWORK</h1><span class="demo">演示</span><span class="flex"></span>
+<b class="brand">SMARTSCITY</b><i>//</i><h1>AGENT NETWORK</h1><span class="flex"></span><span id="feedMode" data-state="replay">REPLAY</span>
 <div id="quotes" class="row" style="gap:18px"></div><time id="timebar"></time>
 </header>
 <section id="ticker"></section><div id="loadState" hidden></div>
@@ -255,12 +245,12 @@ header{gap:6px}header .brand,header i{display:none}header h1{font-size:12px}
 <section class="block" style="--x:380px;--y:816px;--wid:380px;--hei:100px">
 <div class="hd">AGENT LOG<span>SPOT / HIST / SIM</span><em id="limit" class="badge"></em></div>
 <div id="receipt"></div></section>
-<div id="trail"><i id="progress"></i><b id="sourceTag"></b><span id="note"></span><strong>演示 · 无真实订单</strong><button id="about">说明 ↗</button></div>
-</main>
-<div id="dock">
-<div id="transport"><span id="timer">00:00</span><input type="range" min="0" max="30" step="0.1" aria-label="演示时间" id="seek"></div>
-<button id="play"></button><button id="replay"></button><button id="risk" aria-pressed="false"></button><button id="reduce" aria-pressed="false"></button><button id="zoom"></button><button id="detail"></button><button id="help"></button>
+<div id="trail"><i id="progress"></i><b id="sourceTag"></b><span id="note"></span><strong>模拟交易 · 无真实订单</strong><button id="about">说明 ↗</button></div>
 </div>
+</div>
+<div id="dock">
+<div id="transport"><span id="timer">00:00</span><input type="range" min="0" max="30" step="0.1" aria-label="回放时间" id="seek"></div>
+<button id="play"></button><button id="replay"></button><button id="risk" aria-pressed="false"></button><button id="reduce" aria-pressed="false"></button><button id="zoom"></button><button id="detail"></button><button id="help"></button>
 </div>
 <dialog id="dialog" aria-labelledby="dlTitle"><div class="top"><span id="dlTitle"></span><button id="x" aria-label="关闭">×</button></div><div id="desc"></div></dialog>
 <script>/*!
@@ -642,7 +632,13 @@ window.createTradingMesh=function(canvas){
 }
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),put=(id,v)=>$(id).innerHTML=v,txt=(id,v)=>{const el=$(id);if(el.textContent!==String(v))el.textContent=v};
+const host=document.getElementById('terminal');
+if(!host.shadowRoot){
+ const template=host.querySelector('template');
+ host.attachShadow({mode:'open'}).append(template.content);
+}
+const root=host.shadowRoot;
+const $=id=>root.getElementById(id),put=(id,v)=>$(id).innerHTML=v,txt=(id,v)=>{const el=$(id);if(el.textContent!==String(v))el.textContent=v};
 const formats=new Map();
 const fmt=(n,d=2)=>{
  if(!Number.isFinite(n))return '—';
@@ -728,6 +724,7 @@ function hint(str){
  $('screen').classList.toggle('loading',!!str);$('detail').disabled=!!str;$('help').disabled=!!str;
 }
 function tickerFrame(){
+ quoteMode('replay');
  const header=(a,id)=>'<div class="quote"><small>'+a+'</small><strong id="'+id+'">—</strong></div>';
  put('quotes',header(symbol+' / USD','price')+header('≈24H','d24')+header('BID','bid')+header('ASK','ask'));
  put('ticker','<b id="source"></b><div id="ribbon"><div id="scrollFeed"></div></div>');
@@ -761,7 +758,14 @@ function appendEvent(key,action,note,ms){
  row.children[1].style.color=key==='SIM'?gold:teal;row.children[2].style.color=/VETO|SELL|STALE/.test(action)?red:'#f1e7fe';
  el.append(row);ping(row);
 }
+function quoteMode(state){
+ const tag=$('feedMode');
+ if(tag.dataset.state===state)return;
+ tag.dataset.state=state;
+ tag.textContent=state==='live'?'REAL TIME':state==='stale'?'STALE':'REPLAY';
+}
 function updateState(){
+ quoteMode(!verified?'replay':freshQuote(verified)?'live':'stale');
  if(loading)return;
  if(!verified){txt('source',hostLive?'历史快照 · 等待行情':'历史快照');txt('sourceTag',symbol+' / OFFLINE');return}
  const age=Math.max(0,Math.floor((Date.now()-verified.receivedAt)/1000));
@@ -963,8 +967,7 @@ function flowLog(){
  }
 }
 function setupOrders(){
- $('coinNav').innerHTML=assets.map(v=>'<button data-coin="'+v+'" aria-label="切换 '+v+'/USD">'+v+'</button>').join('');
- $('coinNav').addEventListener('click',e=>{let key=e.target.dataset.coin;if(key&&key!==symbol)selectAsset(key)});
+ document.getElementById('coinNav').addEventListener('click',e=>{let key=e.target.closest('button')?.dataset.coin;if(key&&key!==symbol)selectAsset(key)});
 
  window.addEventListener('pagehide',()=>{epoch++;stopSource()});
  window.addEventListener('pageshow',e=>{if(e.persisted)selectAsset(symbol)});
@@ -1240,7 +1243,7 @@ function ladder(time){
  arr.forEach((el,k)=>{if(pane.children[k]!==el)pane.insertBefore(el,pane.children[k]||null)});
  $('stageno').title='回放至 '+utc(bars[index][0]+3600000)+' UTC';
  matrixHistory.forEach((arr,j)=>{
-  const cells=Array.from(document.querySelectorAll('.hcell[data-cell^="'+j+'-"]'));
+  const cells=Array.from(root.querySelectorAll('.hcell[data-cell^="'+j+'-"]'));
   const delta=v=>Math.abs(arr[index-1]-Number(v.dataset.ret));
   const nearest=cells.reduce((a,b)=>delta(a)<delta(b)?a:b);
   cells.forEach(v=>v.setAttribute('opacity',v===nearest?1:0))
@@ -1249,13 +1252,14 @@ function ladder(time){
 const paths={play:'M6 4L20 12 6 20Z',pause:'M8 5V19M16 5V19',replay:'M3 10A9 9 0 1 1 5 18M3 5V10H9',risk:'M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM12 8V13M12 16V16.2',reduce:'M2 12H6L10 4 14 20 18 12H22',zoom:'M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15',detail:'M6 2V22M3 6H9V15H3ZM18 2V22M15 9H21V18H15Z',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 11V17M12 7V7.3'};
 const button=(id,name,k=id)=>put(id,'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'+name);
 function layout(){
- const w=document.documentElement.clientWidth,h=Math.max(160,document.documentElement.clientHeight-document.getElementById('market-nav').offsetHeight);
- const compact=w<Math.min((h-10)*760/936,760)+171||h<455||zoom;
- document.body.classList.toggle('compact',compact);document.body.classList.toggle('zoomed',zoom);
- const side=zoom&&w>=880&&h>=445;
- document.body.classList.toggle('desktopZoom',side);
- const f=zoom?Math.max(1,Math.min(1.55,(w-(side?112:0))/760)):Math.min((w-(compact?6:168))/760,(h-(compact?90:9))/936);
- const view=$('viewer');view.style.setProperty('--sheet',760*f+'px');if(!zoom){view.scrollTop=0;view.scrollLeft=0}view.style.width=760*f+'px';view.style.height=936*f+'px';view.style.marginBottom=compact?'84px':'0';
+ host.classList.toggle('zoomed',zoom);
+ const w=host.clientWidth,view=$('viewer');
+ if(!w)return;
+ const f=zoom?lim(w/760,1,1.55):Math.min(1,w/760);
+ view.style.setProperty('--sheet',760*f+'px');
+ if(!zoom){view.scrollTop=0;view.scrollLeft=0}
+ view.style.width=760*f+'px';
+ view.style.height=936*f+'px';
  $('screen').style.transform='scale('+f+')';
  mesh.draw(t,phase(),paper().denied,reduce)
 }
@@ -1298,14 +1302,14 @@ const seek=(x,playing=false)=>{if(loading)return;
  t=lim(x,0,30);run=playing;controls()};
 function dialog(detail=false){if(loading)return;
  modalResume=run;run=false;controls();const a=sample.analytics||{};
- txt('dlTitle',detail?'Kraken  /  '+symbol+' · USD  /  1H':'Trading System · 数据与演示说明');
+ txt('dlTitle',detail?'Kraken  /  '+symbol+' · USD  /  1H':'Agent Network · 行情与模拟交易说明');
  const msg=document.createElement('span');msg.textContent=err||sample.error||'';
  put('desc',detail?'<p>最近 60 根小时线　·　SMA 8 / 21　·　模拟买卖标注</p><div id="candle"></div><p id="readout">移动指针或长按图表查看开高低收。</p>':
  '<p><b>31 步循环</b>　点击网络下方 01–07 跳转阶段。SCORE LADDER 展示最近八个小时的 RSI、均线相对位置与小时涨跌，穿越时显示 BUY 或 SELL。点击可回看对应整点，早于回放区间则打开 K 线。模拟拦截把 $1,000 限额降至 $250，重放同一笔 $500 纸上订单。恢复限额可查看正常路径。空格暂停，左右键切换阶段。</p>'+
  '<p><b>公开现货</b>　'+symbol+'/USD · '+(verified?'Kraken 公共成交和盘口，约每 5 秒轮询并尝试从 WebSocket 收取逐笔成交。24H 涨跌用临近 24 小时前的收盘价估算，采用已收盘小时线。报价时钟为最近成交 UTC。':'当前为 '+symbol+' 小时线快照。')+'</p>'+
  '<p><b>模拟策略</b>　暂停只停止回放，公开报价及持仓估值继续更新。每步 0.9 秒，循环回看 31 个整点，每步推进一根小时线。图表、分布、RSI 和回测各用截至回放时刻最近 60 根已收盘小时线。白框是上一时刻收益最接近的情景。球图展示收盘和小时均价变动的相关性。退出图显示 60 条历史路径，非预测。成交额按收盘价估算。</p>'+
  '<p><b>资金</b>　策略以 $10,000 开始，8 与 21 小时均线交叉后次根开盘模拟执行，单边 0.1% 手续费。模拟钱包默认定额买入一次 $500，约 10.8 秒分派，约 14.4 秒过限额后按卖盘可成交量依次撮合，手续费 $0.50。实时持仓跨轮保留，按最近成交价估值。SMA 模式仅在分派时刚出现上穿才买。两种策略、各币种与低限额拦截测试有独立账户。历史回放按该时刻收盘价模拟成交，每轮独立重算，不累计资产。日志区分现货、历史与模拟。此页浏览器独立重算，不使用账户。</p>'+
- '<p>Smartscity · 多智能体交易流程演示。未接入交易账户，所有订单均为模拟。</p><p><a target="_blank" rel="noreferrer" href="https://www.tradingview.com/">TradingView Lightweight Charts™</a><br>Copyright (с) 2025 TradingView, Inc. <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer">https://www.tradingview.com/</a></p>');
+ '<p>Smartscity · 多智能体交易流程。未接入交易账户，所有订单均为模拟。</p><p><a target="_blank" rel="noreferrer" href="https://www.tradingview.com/">TradingView Lightweight Charts™</a><br>Copyright (с) 2025 TradingView, Inc. <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer">https://www.tradingview.com/</a></p>');
  $('dialog').showModal();
  if(detail){
   const lc=window.LightweightCharts,c=candleChart=lc.createChart($('candle'),chartOptions(true)),ohlc=c.addSeries(lc.CandlestickSeries,{priceFormat:{type:'price',precision:symbol==='DOGE'?7:2,minMove:symbol==='DOGE'?.0000001:.01},upColor:teal,downColor:red,wickUpColor:teal,wickDownColor:red,borderVisible:false});
@@ -1326,8 +1330,12 @@ $('about').onclick=$('help').onclick=()=>dialog(false);
 put('steps',titles.map((v,j)=>'<button title="'+v+'" aria-label="跳至'+v+'">'+num(j+1)+'</button>').join(''));
 Array.from($('steps').children).forEach((b,j)=>b.onclick=()=>seek(stops[j]+.5));
 document.addEventListener('visibilitychange',controls);window.addEventListener('resize',layout);
-document.addEventListener('keydown',e=>{if($('dialog').open||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return;
- if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();$('play').click()}
+document.addEventListener('keydown',e=>{
+ const target=e.composedPath()[0];
+ if($('dialog').open||e.altKey||e.ctrlKey||e.metaKey||target.tagName==='INPUT')return;
+ if(zoom&&e.key==='Escape'){$('zoom').click();return}
+ if(e.target!==host&&e.target!==document.body)return;
+ if(e.code==='Space'&&!target.closest('button')){e.preventDefault();$('play').click()}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(stops[lim(phase()+(e.key==='ArrowRight'?1:-1),0,6)]+.5)}
 });
 pref.addEventListener?.('change',e=>{reduce=e.matches;controls()});

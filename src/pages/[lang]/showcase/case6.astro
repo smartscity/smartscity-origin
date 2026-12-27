@@ -1,193 +1,279 @@
 ---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { dictionaries, locales, type Locale } from '../../../i18n';
 import { getConsole } from '../../../lib/agent-network';
+import '../../../styles/cases.css';
+import BTC from '../../../assets/coins/BTC.svg?raw';
+import ETH from '../../../assets/coins/ETH.svg?raw';
+import SOL from '../../../assets/coins/SOL.svg?raw';
+import DOGE from '../../../assets/coins/DOGE.svg?raw';
 export const getStaticPaths = () =>
   locales.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Locale;
-const other = lang === 'en' ? 'zh-CN' : 'en';
 const t = dictionaries[lang].cases;
+const [title, subtitle] = t.case6.split(' · ');
 const { style, markup } = getConsole(lang);
-const route = (locale: Locale) =>
-  new URL('/' + locale + '/showcase/case6/', Astro.site);
 ---
 
-<!doctype html>
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <title>{t.case6} · Smartscity</title>
-    <meta name="description" content={t.case6desc} />
-    <meta name="theme-color" content="#010207" />
-    <link rel="canonical" href={route(lang)} />
-    {locales.map((l) => (
-      <link rel="alternate" hreflang={l} href={route(l)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={route('en')} />
-    <link rel="icon" href="/images/smartscity.png" />
-    <style is:inline set:html={style}></style>
-    <style is:global>
-      body {
-        --top: 54px;
-        padding-top: var(--top);
-      }
-      #market-nav {
-        position: fixed;
-        inset: 0 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 22px;
-        height: var(--top);
-        z-index: 50;
-        border-bottom: 1px solid #25263a;
-        color: #ced1e8;
-        background: #060815;
-        font:
-          12px system-ui,
-          sans-serif;
-      }
-      #market-nav a {
-        color: #def8fb;
-        text-decoration: none;
-        padding: 8px 3px;
-      }
-      #market-nav a:hover {
-        text-decoration: underline;
-      }
-      #market-nav #coinNav {
-        gap: 4px;
-      }
-      #market-nav #coinNav button {
-        font:
-          600 12px ui-monospace,
-          monospace;
-        min-width: 54px;
-        min-height: 36px;
-        border-radius: 4px;
-      }
-      #market-nav small {
-        font-size: 11px;
-        color: #a4dbd9;
-      }
-      #market-nav small:before {
-        content: '●';
-        margin-right: 6px;
-        color: #e9c16a;
-      }
-      body.zoomed #viewer {
-        height: calc(100dvh - 88px - var(--top)) !important;
-      }
-      body.zoomed.desktopZoom #viewer {
-        height: calc(100dvh - var(--top)) !important;
-      }
-      body.zoomed.desktopZoom #dock {
-        top: calc(var(--top) + 10px);
-        max-height: calc(100dvh - var(--top) - 20px);
-      }
-      /* The unscaled console is 760px wide. Keep it out of the mobile viewport calculation. */
-      body:not(.zoomed) #viewer {
-        max-width: 100vw;
-      }
-      body.compact:not(.zoomed) #viewer {
-        overflow: clip;
-      }
-      body.compact:not(.zoomed) #dock {
-        position: fixed;
-        bottom: 6px;
-        top: auto;
-        left: 5px;
-        right: 5px;
-        margin: auto;
-        max-width: 600px;
-      }
-      body.compact #dock button {
-        font-size: clamp(8px, 2.3vw, 11px);
-        min-width: 0;
-      }
-      #fallback {
-        max-width: 600px;
-        padding: 1.5rem;
-        font: 16px/1.7 system-ui;
-      }
-      @media (max-width: 800px) {
-        body {
-          --top: 92px;
-        }
-        #market-nav {
-          display: grid;
-          width: 100vw;
-          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-          grid-template-rows: 32px 47px;
-          gap: 2px 6px;
-          padding: 4px 10px;
-        }
-        #market-nav a:last-child {
-          justify-self: end;
-        }
-        #market-nav small {
-          font-size: 10px;
-          text-align: center;
-          max-width: 44vw;
-          line-height: 1.2;
-        }
-        #market-nav #coinNav {
-          min-width: 0;
-          grid-row: 2;
-          grid-column: 1/-1;
-          justify-content: center;
-        }
-        #market-nav #coinNav button {
-          flex: 1;
-          max-width: 100px;
-          min-height: 43px;
-        }
-      }
-      @media (max-height: 500px) {
-        body {
-          --top: 42px;
-        }
-        #market-nav {
-          display: flex;
-          gap: 8px;
-          padding: 0 6px;
-        }
-        #market-nav #coinNav button {
-          min-width: 0;
-          min-height: 34px;
-        }
-        #market-nav small {
-          max-width: 23vw;
-          font-size: 9px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <nav id="market-nav" aria-label={t.networkMenu}>
-      <a href={`/${lang}/showcase/`}>← Showcase</a>
-      <small>{t.networkNotice}</small>
-      <div id="coinNav"></div>
-      <a href={`/${other}/showcase/case6/`} lang={other}>
-        {other === 'en' ? 'English' : '中文'}
-      </a>
-    </nav>
-    <noscript>
-      <style is:inline>
-        #viewer {
-          display: none !important;
-        }
-      </style>
-      <section id="fallback">
-        <h1>{t.case6}</h1>
-        <p>{t.case6desc}</p>
-        <p>{t.networkFallback}</p>
-      </section>
-    </noscript>
-    <Fragment set:html={markup} />
-    <script is:inline src={`/${lang}/showcase/case6/terminal.js`}></script>
-  </body>
-</html>
+<SiteLayout
+  lang={lang}
+  title={`${t.case6} · Smartscity`}
+  description={t.case6desc}
+>
+  <div class="cases network-case">
+    <section class="case-wrap case-directory">
+      <div class="case-intro">
+        <div class="case-overline">
+          <a class="case-back" href={`/${lang}/showcase/`}>
+            ← {t.back}
+          </a>
+          <p class="case-kicker">CASE 06</p>
+        </div>
+        <h1>
+          {title}
+          {subtitle && <em> {subtitle}</em>}
+        </h1>
+        <p class="case-lead">{t.case6desc}</p>
+        <div id="market-nav">
+          <div id="coinNav" role="group" aria-label={t.networkMenu}>
+            {Object.entries({ BTC, ETH, SOL, DOGE }).map(([symbol, svg]) => (
+              <button
+                type="button"
+                data-coin={symbol}
+                aria-pressed={symbol === 'BTC' ? 'true' : 'false'}
+                aria-label={`${t.networkSelect} ${symbol}/USD`}
+              >
+                <span aria-hidden="true" set:html={svg} />
+                {symbol}
+              </button>
+            ))}
+          </div>
+          <small>{t.networkNotice}</small>
+        </div>
+        <noscript>
+          <style is:inline>
+            #terminal,
+            #coinNav {
+              display: none !important;
+            }
+          </style>
+          <p class="case-note">{t.networkFallback}</p>
+        </noscript>
+      </div>
+      <div id="terminal" role="region" aria-label={t.case6}>
+        <template shadowrootmode="open">
+          <style is:inline set:html={style}></style>
+          <Fragment set:html={markup} />
+        </template>
+      </div>
+    </section>
+  </div>
+  <script is:inline src={`/${lang}/showcase/case6/terminal.js`}></script>
+</SiteLayout>
+<style>
+  :global(:root[data-theme='dark']) .network-case {
+    --case-ink: var(--text);
+    --case-green: var(--accent);
+    --case-line: var(--line);
+    --case-muted: var(--muted);
+    background: var(--bg);
+  }
+  .case-directory {
+    display: grid;
+    grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.45fr);
+    gap: clamp(32px, 5vw, 76px);
+    align-items: center;
+    padding-block: clamp(30px, 4svh, 60px) 64px;
+  }
+  .case-overline {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .case-overline .case-kicker,
+  .case-back {
+    margin: 0;
+  }
+  .case-overline .case-kicker {
+    border-left: 1px solid var(--case-line);
+    padding-left: 16px;
+  }
+  .case-back:hover {
+    color: var(--case-green);
+  }
+  .case-intro h1 {
+    font-size: clamp(39px, 4.3vw, 61px);
+  }
+  .case-intro h1 em {
+    display: block;
+    margin-top: 6px;
+    letter-spacing: -0.035em;
+    font-size: 0.84em;
+  }
+  .case-intro .case-lead {
+    max-width: 26em;
+    line-height: 1.75;
+  }
+  #market-nav {
+    margin-top: 32px;
+  }
+  #market-nav small {
+    display: block;
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--case-muted);
+  }
+  #coinNav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    max-width: 440px;
+  }
+  #coinNav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 48px;
+    padding: 0 3px;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+    color: var(--case-ink);
+    background: var(--bg);
+    border: 1px solid var(--case-line);
+  }
+  #coinNav button:hover {
+    border-color: var(--case-green);
+  }
+  #coinNav button[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--case-green) 11%, var(--bg));
+    border-color: var(--case-green);
+    box-shadow: inset 0 0 0 1px var(--case-green);
+    color: var(--case-green);
+  }
+  #coinNav span {
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #0b1218;
+    flex: none;
+  }
+  #coinNav span :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  #terminal {
+    display: block;
+    min-width: 0;
+    width: min(100%, clamp(488px, calc(81svh - 169px), 760px));
+    justify-self: center;
+    border-radius: 15px;
+    overflow: clip;
+    border: 1px solid var(--case-line);
+    box-shadow: var(--shadow);
+    background: #050711;
+  }
+  #terminal.zoomed {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  :global(body:has(#terminal.zoomed)) {
+    overflow: hidden;
+  }
+  @media (max-width: 1080px) {
+    #coinNav {
+      gap: 4px;
+    }
+    #coinNav button {
+      font-size: 12px;
+      gap: 4px;
+    }
+    #coinNav span {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  @media (max-width: 900px) {
+    .case-directory {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      max-width: 650px;
+      padding-block: 24px 48px;
+    }
+    .case-overline {
+      margin-bottom: 12px;
+    }
+    .case-intro h1 {
+      font-size: clamp(24px, 6.5vw, 40px);
+    }
+    .case-intro h1 em {
+      display: inline;
+      margin: 0;
+      font-size: 0.84em;
+    }
+    .case-intro .case-lead {
+      font-size: 14px;
+      margin-top: 10px;
+      max-width: 100%;
+    }
+    #market-nav {
+      margin-top: 15px;
+    }
+    #market-nav small {
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    #coinNav {
+      max-width: 100%;
+      gap: 6px;
+    }
+    #coinNav button {
+      min-height: 44px;
+    }
+    #terminal {
+      width: 100%;
+      border-radius: 11px;
+    }
+  }
+  @media (max-width: 540px) {
+    .case-directory {
+      padding-top: 14px;
+      gap: 10px;
+    }
+    .case-overline {
+      margin-bottom: 6px;
+    }
+    .case-intro .case-lead {
+      display: none;
+    }
+    #market-nav {
+      margin-top: 12px;
+    }
+  }
+  @media (max-width: 365px) {
+    #coinNav button {
+      gap: 2px;
+      font-size: 11px;
+    }
+    #coinNav span {
+      width: 19px;
+      height: 19px;
+    }
+    #coinNav {
+      gap: 3px;
+    }
+  }
+</style>
