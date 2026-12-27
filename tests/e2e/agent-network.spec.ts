@@ -18,7 +18,7 @@ for (const lang of ['en', 'zh-CN']) {
         else await el.click();
       };
       await page.goto('/' + lang + '/showcase/');
-      await expect(page.locator('.case-tile')).toHaveCount(6);
+      await expect(page.locator('.case-tile')).toHaveCount(8);
       await tap('.case-tile[href="' + route + '"]');
       await page.waitForURL((url) => url.pathname === route, {
         waitUntil: 'commit',

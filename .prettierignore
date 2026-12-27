@@ -1,2 +1,3 @@
 # Imported self-contained application with vendor code and numeric fixtures.
 src/assets/agent-network.html
+src/assets/studio/*.html

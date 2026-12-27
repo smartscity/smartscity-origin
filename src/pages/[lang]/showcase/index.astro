@@ -1,4 +1,5 @@
 ---
+import VisualArt from '../../../components/showcase/VisualArt.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { dictionaries, locales, type Locale } from '../../../i18n';
 import '../../../styles/cases.css';
@@ -7,6 +8,8 @@ export const getStaticPaths = () =>
 const lang = Astro.params.lang as Locale;
 const t = dictionaries[lang].cases;
 const entries = [
+  { id: 7, title: t.case7, description: t.case7desc, art: 'SKILL GRAPH' },
+  { id: 8, title: t.case8, description: t.case8desc, art: 'PLAN FIRST' },
   { id: 6, title: t.case6, description: t.case6desc, art: 'AGENT NETWORK' },
   { id: 4, title: t.case4, description: t.case4desc, art: 'PRODUCT → CONTENT' },
   { id: 5, title: t.case5, description: t.case5desc, art: 'SMARTSCITY' },
@@ -29,7 +32,8 @@ const entries = [
               class:list={['case-tile-art', `art-${entry.id}`]}
               aria-hidden="true"
             >
-              <span>{entry.id === 1 || entry.id === 6 ? '↗' : '▶'}</span>
+              <span>{entry.id === 1 || entry.id >= 6 ? '↗' : '▶'}</span>
+              {entry.id >= 7 && <VisualArt kind={entry.id} />}
               {entry.id === 6 && (
                 <svg
                   class="network-cover"
@@ -74,6 +78,42 @@ const entries = [
   </div>
 </SiteLayout>
 <style>
+  .art-7,
+  .art-8 {
+    isolation: isolate;
+  }
+  .art-7 {
+    background: #f4f1ea;
+    color: #272422;
+    border: 1px solid #e4e1d9;
+  }
+  .art-8 {
+    background: radial-gradient(ellipse at 68% 45%, #382610, #100e0a 62%);
+    color: #ffda9d;
+  }
+  .art-7 span {
+    color: #c32035;
+  }
+  .art-8 span {
+    color: #f5c47a;
+  }
+  .art-7 i,
+  .art-8 i {
+    display: none;
+  }
+  .art-7 b,
+  .art-8 b {
+    position: relative;
+    width: max-content;
+    padding: 3px 5px;
+    letter-spacing: 0.07em;
+  }
+  .art-7 b {
+    background: #f4f1ea;
+  }
+  .art-8 b {
+    background: #100e0a;
+  }
   .art-6 {
     background: #060714;
     color: #ded9f8;

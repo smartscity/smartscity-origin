@@ -1,0 +1,276 @@
+<style>
+:host{color-scheme:light;--ink:#171719;--muted:#6f6b6b;--paper:#f7f6f2;--field:#f1efec;--line:#d8d4d0;--red:#bd0625;--red2:#ed3041;--pale:#f4d9dd;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}:host{margin:0;background:#e7e5e1;color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1.4}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:-2px}button:disabled{cursor:not-allowed;opacity:.45}button{border:0;background:none}button:hover,select:hover{color:var(--red)}.page{max-width:1160px;margin:auto;background:var(--paper);border-inline:1px solid #bdb8b1;box-shadow:0 14px 54px #0000000b;overflow:hidden}.top{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}.identity{display:flex;flex-direction:column;gap:5px}.brand{font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:var(--red)}.studio-heading{font:700 clamp(22px,2.6vw,40px)/.98 var(--mono);letter-spacing:-.085em;margin:0}.sub{color:var(--muted);font-size:10px;letter-spacing:.035em}.run{text-align:right;flex:none;font-size:10px;min-width:155px}.run strong{font-size:20px;letter-spacing:-.045em;display:block}.run .meta{display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--muted)}.led{width:7px;height:7px;border-radius:50%;background:#bb0826;display:inline-block}.led.off{background:#939092}.led.blocked{background:#dc8819}.red{color:var(--red)}.partners{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);padding-inline:16px;gap:10px}.partner{min-width:0;text-align:left;padding:13px 6px 11px;border-bottom:2px solid transparent;position:relative;font-size:11px;font-weight:700;color:#6a6665;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.partner small{display:block;font-size:9px;font-weight:400;color:#575354;margin-top:2px}.partner.active{color:var(--red);border-color:var(--red)}.partner[data-inspect="true"]:not(.active){border-color:#7a7673}.partner .pbar{height:2px;position:absolute;bottom:0;left:0;width:var(--p,0%);background:var(--red);transition:width 130ms}.glance{position:relative;border-bottom:1px solid var(--line);background:var(--field);overflow:hidden;isolation:isolate}.glance canvas{width:100%;height:clamp(360px,47vw,610px);display:block;touch-action:pan-y;cursor:crosshair}.g-top{position:absolute;inset:10px 14px auto 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}.tag{font-weight:700;font-size:10px;letter-spacing:.05em;background:#f7f6f2e8;padding:5px 8px;border:1px solid #d4cdc8}.tag.live{color:var(--red);border-color:#c8a0a8}.g-top .right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.g-bottom{position:absolute;left:14px;right:14px;bottom:10px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;gap:10px;font-size:9px;color:#50494a}.legend{display:flex;flex-wrap:wrap;gap:12px;background:#f7f6f2e8;padding:5px 8px;border:1px solid #ded8d4}.mark{display:inline-block;height:7px;width:7px;background:#292526;margin-right:4px;border-radius:50%}.mark.red-dot{background:var(--red);box-shadow:0 0 5px #bd06258a}.mark.ring{border:1px solid var(--red);background:transparent}.mapnote{background:#f7f6f2e8;padding:5px 8px;border:1px solid #ded8d4}.blocked-card{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(86%,360px);padding:22px;background:var(--paper);border:1px solid var(--red);box-shadow:7px 7px var(--red);z-index:2}.blocked-card h2{font-size:15px;margin:0 0 10px}.blocked-card p{margin:0 0 12px;line-height:1.55}.primary{background:var(--ink);color:white;padding:8px 12px;font-weight:700;border:1px solid var(--ink)}.primary:hover{color:white;background:var(--red);border-color:var(--red)}.command{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px;padding:13px 20px;border-bottom:1px solid var(--line)}.command small{color:var(--muted);font-size:9px;letter-spacing:.08em;display:block;margin-bottom:4px}.command .phrase{font-size:clamp(13px,1.65vw,24px);letter-spacing:-.05em;font-weight:700;overflow-wrap:anywhere;line-height:1.2}.caret{display:inline-block;width:7px;height:16px;background:var(--red);vertical-align:middle;margin-left:3px;opacity:var(--pulse,1)}.phases{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:0;flex-wrap:wrap}.phase{font-size:9px;padding:5px 6px;background:#ebe7e3;border:1px solid #e1d9d7;color:#746e6d;white-space:nowrap}.phase.done{background:#f0d9dc;color:#933044;border-color:#e3b9c0}.phase.on{background:var(--red);color:#fff;border-color:var(--red)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);margin:0 16px}.panel{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 11px 12px;min-height:148px;min-width:0;display:flex;flex-direction:column;gap:5px}.panel:nth-child(4n){border-right:none}.panel:nth-last-child(-n+4){border-bottom:none}.panel h2{font-size:11px;font-weight:700;margin:0;letter-spacing:-.04em;display:flex;align-items:center;justify-content:space-between;gap:3px;white-space:nowrap}.panel h2 small{font-size:9px;font-weight:400;color:var(--muted);letter-spacing:0;white-space:nowrap}.panel .unit{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-size:10px}.label{font-size:9px;color:var(--muted)}.big{font-size:clamp(23px,3vw,37px);font-weight:700;letter-spacing:-.08em;line-height:1}.mid{font-size:17px;letter-spacing:-.045em;font-weight:700;line-height:1.08;overflow-wrap:anywhere}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.bar{height:7px;background:#e8e3de;flex:1;min-width:16px;overflow:hidden}.bar i{height:100%;width:0%;display:block;background:var(--red);transition:width 130ms}.load-row{display:grid;grid-template-columns:22px minmax(0,1fr) 29px;gap:5px;align-items:center;font-size:10px}.load-row .bar{height:6px}.load-row:not(.on) .bar i{opacity:.39}.load-row.on{color:var(--red)}.load-row code{text-align:right;font:inherit}.inspect-select{max-width:100%;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:5px 2px;font-weight:700;overflow:hidden;text-overflow:ellipsis}.mini-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.mini-phases i{height:4px;background:#dfd9d4}.mini-phases i.done{background:#d89aa4}.mini-phases i.on{background:var(--red)}.tree{display:grid;gap:4px}.tree button{font-size:10px;text-align:left;display:flex;justify-content:space-between;gap:7px;padding:3px 4px;line-height:1.14;min-width:0;border-left:2px solid transparent}.tree button span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tree button.current{color:var(--red);background:#f4dfe0;border-color:var(--red);font-weight:700}.tree button.pinned{outline:1px dashed #b07881}.tree button span:last-child{font-size:9px;flex:none}.log{display:flex;flex-direction:column;gap:3px;min-width:0}.log-line{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px;font-size:9px;line-height:1.3}.log-line span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log-line:first-child{color:var(--red);font-weight:700}.coverage{display:grid;grid-template-columns:20px repeat(4,minmax(0,1fr));gap:4px;align-items:center;font-size:9px}.coverage i{height:12px;background:#e8e2dd;border:1px solid #ded8d4}.coverage i.done{background:#e6a8b0;border-color:#d69ca5}.coverage i.on{background:var(--red);border-color:var(--red)}.chart{width:100%;height:49px;display:block;touch-action:pan-y;cursor:crosshair}.radar{width:100%;height:80px;display:block}.chart-read{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:13px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.metric{border-left:2px solid var(--line);padding-left:6px;min-width:0}.metric.active{background:#f4e2e3;border-color:var(--red)}.metric strong{display:block;font-size:16px;letter-spacing:-.06em;line-height:1.1}.output-list{display:grid;gap:3px;max-height:38px;overflow:auto;font-size:9px;color:var(--muted)}.toolstrip{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px 15px;flex-wrap:wrap}.toolstrip button{padding:7px 8px;font-size:10px;white-space:nowrap;border:1px solid #d6d0ca}.toolstrip button.primary{border-color:var(--ink)}.toolstrip button[aria-pressed=true]{border-color:var(--red);color:var(--red);background:#f4e2e3}.scrubwrap{display:flex;align-items:center;gap:7px;flex:1;min-width:140px}.scrubwrap input{accent-color:var(--red);width:100%;min-width:0}.foot{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;padding:11px 17px;font-size:9px;color:var(--muted);flex-wrap:wrap}.foot span:last-child{font-weight:700}.mobile-hint{display:none}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+@media(max-width:720px){.page{border:0}.top{padding:16px 13px 10px;gap:8px}.sub{font-size:9px}.run{min-width:auto;font-size:9px}.run strong{font-size:16px}.partners{padding-inline:6px;gap:2px}.partner{font-size:9px;padding:12px 2px 9px}.partner small{font-size:8px}.glance canvas{height:clamp(365px,83vw,530px)}.g-top{inset:7px 8px auto}.tag{font-size:9px;padding:4px}.g-bottom{left:8px;right:8px;bottom:6px}.legend{gap:6px;font-size:8px;padding:4px}.mapnote{display:none}.command{padding:12px;display:flex;flex-wrap:wrap;gap:7px}.phases{justify-content:flex-start}.phase{padding:3px 5px;font-size:9px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 8px}.panel{min-height:142px;padding:10px 7px;gap:5px}.panel:nth-child(4n){border-right:none}.panel:nth-child(even){border-right:none}.panel:nth-last-child(-n+4){border-bottom:1px solid var(--line)}.panel:nth-last-child(-n+2){border-bottom:none}.panel h2{font-size:10px}.panel h2 small{font-size:8px}.toolstrip{padding:10px;gap:6px;justify-content:flex-start}.scrubwrap{order:-1;flex-basis:100%}.foot{padding:9px 10px}.mobile-hint{display:inline}.big{font-size:27px}.mid{font-size:14px}}
+@media(min-width:900px) and (max-height:1000px){.top{padding:10px 20px 8px;gap:12px}.identity{gap:3px}.studio-heading{font-size:29px}.run strong{font-size:18px}.partners{gap:8px}.partner{padding:7px 5px 6px}.partner small{margin-top:1px}.glance canvas{height:clamp(300px,39vh,410px)}.command{min-height:52px;padding:7px 15px}.command .phrase{font-size:19px}.grid{margin-inline:12px}.panel{min-height:108px;padding:7px 8px;gap:4px}.panel .unit{gap:3px}.panel h2{font-size:10px}.big{font-size:28px}.mid{font-size:15px}.radar{height:54px}.chart{height:34px}.chart-read{min-height:11px}.tree{gap:2px}.tree button{padding:2px 3px}.log{gap:2px}.coverage{gap:3px}.coverage i{height:9px}.output-list{max-height:28px}.toolstrip{padding:6px 12px}.toolstrip button{padding:5px 7px}.foot{padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+<div class="page">
+<header class="top">
+<div class="identity"><div class="brand">SMARTSCITY / AGENT SYSTEMS</div><div role="heading" aria-level="2" class="studio-heading">AI AGENTS<span class="red"> / </span>SKILL GRAPH</div><div class="sub">05 PARTNERS &nbsp; / &nbsp; 20 SKILLS &nbsp; / &nbsp; LIVE SIMULATION</div></div>
+<div class="run"><strong>RUN <span id="runNo">01</span><span class="red"> / </span><span id="stepNo">01</span><small>·20</small></strong><div class="meta"><i id="liveLed" class="led"></i><b id="mode">RUNNING</b><span id="clock">00.0 s</span></div></div>
+</header>
+<nav class="partners" id="partners" aria-label="Inspect partner skills"></nav>
+<section class="glance" aria-label="Interactive agent skill network">
+<canvas id="graph" role="img" aria-label="Live simulated network. Select a skill with pointer, or use Skill Inspector below." tabindex="0"></canvas>
+<div class="g-top"><span class="tag live">GRAPH / <span id="peaks">—</span> VISIBLE SIGNALS</span><div class="right"><span class="tag" id="focusTag">00 / INITIALIZING</span><span class="tag" id="graphMode">LIVE · AUTO FOLLOW</span></div></div>
+<div class="g-bottom"><div class="legend"><span><i class="mark"></i>Context signals</span><span><i class="mark red-dot"></i>Matched / active</span><span><i class="mark ring"></i>Skill node</span></div><div class="mapnote">20 skills · click to inspect · no external calls</div></div>
+<div class="blocked-card" id="blockedCard" hidden role="alert"><h2 class="red">CHECK FAILED / AUDITOR</h2><p>Simulated accessibility check rejected a missing button label. Existing planner and builder outputs are retained.</p><button id="retry" class="primary">Repair fixture and retry</button></div>
+</section>
+<section class="command"><div><small id="taskLabel">TASK / LANDING PAGE</small><div class="phrase"><span class="red">&gt;</span> <span id="commandText">Frame the objective</span><i class="caret" id="caret"></i></div></div><div class="phases" id="phases" aria-label="Current workflow phase"></div></section>
+<section class="grid" id="panels" aria-label="Simulated workflow telemetry">
+<article class="panel"><h2>01 AGENT <small>ROLE</small></h2><div class="unit"><span class="label" id="agentLabel">partner / 01</span><strong class="big" id="agentName">PLANNER</strong><b id="agentObjective" class="red">Plan the work</b><div class="split"><span id="agentProgress">01/04</span><span class="label" id="agentRoleState">MATCH</span></div></div></article>
+<article class="panel"><h2>02 LOAD <small>SIM QUEUE</small></h2><div class="unit" id="load"></div></article>
+<article class="panel"><h2>03 SKILL INSPECTOR <small id="inspectFlag">FOLLOW</small></h2><div class="unit"><label class="sr-only" for="skillSelect">Inspect skill</label><select id="skillSelect" class="inspect-select"></select><div><span class="label">TASK / SOURCE</span><div class="red" id="inspectTask"></div></div><div class="split"><span id="inspectScore">—</span><button id="follow" class="red" hidden>FOLLOW LIVE ↗</button></div><div class="mini-phases" id="miniPhases"></div></div></article>
+<article class="panel"><h2>04 SKILL RADAR <small>MESH</small></h2><div class="unit"><canvas id="radar" class="radar" aria-label="Current network projection, active nodes highlighted"></canvas><div class="split"><b id="radarCount">01/20</b><span class="label" id="radarRole">PL</span></div></div></article>
+<article class="panel"><h2>05 SKILL TREE <small id="treeGroup">PL/04</small></h2><div class="unit"><div class="label" id="treePath">agent/planner/</div><div class="tree" id="tree"></div></div></article>
+<article class="panel"><h2>06 AGENT LOG <small>EVENTS</small></h2><div class="unit"><div class="log" id="log"></div><div class="split"><span class="label" id="eventTotal">0 events</span><b id="lastEvent" class="red">ROUTE</b></div></div></article>
+<article class="panel"><h2>07 COVERAGE <small>20 SKILLS</small></h2><div class="unit"><div class="coverage" id="coverage"></div><div class="split"><span id="coverageText">0/20 saved</span><b id="coveragePct" class="red">0%</b></div></div></article>
+<article class="panel"><h2>08 NODE ACTIVITY <small>SIGNALS</small></h2><div class="unit"><span class="big" id="nodeCount">—</span><canvas id="activity" class="chart" aria-label="Visible signal history"></canvas><span class="chart-read" id="activityRead">Visible projected nodes, last 8s</span></div></article>
+<article class="panel"><h2>09 SKILL CONTRACT <small>SPEC</small></h2><div class="unit"><div><span class="label">name</span><div class="mid red" id="contractName"></div></div><div><span class="label">purpose</span><div id="contractPurpose"></div></div><span class="label" id="contractSource"></span></div></article>
+<article class="panel"><h2>10 SIGNAL <small>ROUTE</small></h2><div class="unit"><div class="split"><b id="signalValue">0 packets</b><span class="label" id="signalPhase">ROUTE</span></div><canvas id="signal" class="chart" aria-label="Simulated active route packets"></canvas><span id="signalRead" class="chart-read">Route packets per sample</span></div></article>
+<article class="panel"><h2>11 RUN METRICS <small>SIM</small></h2><div class="unit"><div class="metrics"><div class="metric"><span class="label">PARTNERS</span><strong id="mPartners">1/5</strong></div><div class="metric active"><span class="label">MATCHES</span><strong id="mMatches">0</strong></div><div class="metric"><span class="label">CALLS</span><strong id="mCalls">0</strong></div><div class="metric"><span class="label">RETRIES</span><strong id="mRetries">0</strong></div></div><div class="label" id="runIterations">0 verified runs</div></div></article>
+<article class="panel"><h2>12 OUTPUT <small>ARTIFACTS</small></h2><div class="unit"><div class="label" id="outputStatus">CURRENT / QUEUED</div><strong class="mid red" id="outputName">brief.md</strong><div class="output-list" id="outputList">No artifacts saved</div><div class="split"><span id="outputSaved">0/5 simulated</span><b class="red" id="outputGate">PENDING</b></div></div></article>
+</section>
+<div class="toolstrip">
+<button id="pause" class="primary" aria-label="Pause simulation">Ⅱ PAUSE</button><button id="restart">↻ NEW RUN</button><div class="scrubwrap"><label for="scrub" class="label">RUN POSITION</label><input id="scrub" type="range" min="0" max="35.6" step=".1" value="0" aria-label="Inspect run at a time"/></div><button id="reduce" aria-pressed="false">REDUCE MOTION</button><button id="inject">CHECK FAILURE</button>
+</div>
+<footer class="foot"><span>Independent simulated task workflow. Skill names are illustrative; no actual agents, API calls, files or account data. <span class="mobile-hint">Use Inspector to select any skill.</span></span><span>SMARTSCITY / CASE 07</span></footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const mount=document.getElementById('studio');
+if(!mount.shadowRoot) {
+  const template=mount.querySelector('template');
+  mount.attachShadow({mode:'open'}).append(template.content);
+}
+const root=mount.shadowRoot;
+const $=id=>root.getElementById(id);
+const TAU=Math.PI*2, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), lerp=(a,b,u)=>a+(b-a)*u, smooth=u=>u*u*(3-2*u), pad=n=>String(n).padStart(2,'0');
+const roles=[
+ {name:'Planner',short:'PL',objective:'Plan the work',source:'Planning & scope',artifact:'brief.md',skills:[['Frame objective','Translate request into scope'],['Challenge plan','Check missing assumptions'],['Write specification','Document constraints'],['Split milestones','Define testable milestones']]},
+ {name:'Builder',short:'BU',objective:'Build the interface',source:'Implementation',artifact:'index.html',skills:[['Design structure','Create interface layout'],['Implement panel','Build responsive view'],['Run tests','Execute planned checks'],['Verify build','Collect build evidence']]},
+ {name:'Auditor',short:'AU',objective:'Inspect the result',source:'Verification',artifact:'audit.json',skills:[['Check labels','Validate accessible controls'],['Capture snapshot','Record page evidence'],['Verify form','Exercise input boundaries'],['Review keyboard','Check keyboard navigation']]},
+ {name:'Librarian',short:'LI',objective:'Organize knowledge',source:'Knowledge management',artifact:'catalog.md',skills:[['Save linked note','Link task and decision'],['Index artifacts','Register output evidence'],['Map workspace','Classify asset paths'],['Link references','Connect docs and cases']]},
+ {name:'Reviewer',short:'RE',objective:'Approve the handoff',source:'Quality review',artifact:'release.zip',skills:[['Review design','Check scope and visual target'],['Validate stories','Verify acceptance intent'],['Audit handoff','Confirm evidence completeness'],['Approve release','Approve simulated package']]}
+];
+const skills=roles.flatMap((r,g)=>r.skills.map((s,i)=>({id:g*4+i,group:g,name:s[0],purpose:s[1],source:r.source,artifact:r.artifact})));
+const outputs=roles.map(r=>r.artifact), scenarios=['Landing page','Partner dashboard','Delivery workspace'];
+const PHASES=['ROUTE','MATCHED','CALL','SAVE'];
+const STEP=1.6, LIVE_END=STEP*skills.length, HOLD=3.6, DURATION=LIVE_END+HOLD; $('scrub').max=DURATION;
+let playing=true, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, pinned=null, filtered=null, blocked=false, retryCount=0, run=1, verifiedRuns=0, sim=0, frameRequest=0, last=performance.now(), lastPaint=0, lastUI=-999, lastSample=-999, current=null, sceneFrame=0, lastHistoryRun=run, graphDirty=true;
+const histActivity=[], histSignal=[], projected=[], hover={id:null}, canvas=$('graph'), g=canvas.getContext('2d',{alpha:false}), radar=$('radar'), rc=radar.getContext('2d'), graphs={activity:$('activity'),signal:$('signal')};
+let virtual={w:1160,h:610,dpr:1}, liveFocus={x:0,y:0}, phaseLabel='ROUTE';
+let seed=13726;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+function norm(){return (rand()+rand()+rand()+rand()-2)*1.73}
+const tau=TAU;
+// Deterministic 20 capability anchors. The surrounding 840 signals are visual context, not additional skills.
+const anchors=[];
+for(let i=0;i<20;i++){
+ const group=Math.floor(i/4), angle=group*TAU/5-.7 + (i%4-1.5)*.24, radius=115+(i%4)*35;
+ anchors.push({id:i,group,x:Math.cos(angle)*radius+(i%4-1.5)*25,y:Math.sin(angle)*radius*.72+(i%4-1.5)*14,z:45*norm()+(i%4-1.5)*32});
+}
+const particles=[];
+for(let i=0;i<840;i++){
+ const id=i%20,a=anchors[id], spread=i%7===0?100:27+59*rand();
+ particles.push({id,x:a.x+norm()*spread,y:a.y+norm()*spread,z:a.z+norm()*spread,phase:rand()*TAU,velocity:.7+rand()*.8,weight:rand(),size:.55+rand()*1.45,signal:rand()});
+}
+// Glow atlas reused, no gradients per particle per frame.
+function sprite(){
+ const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),r=x.createRadialGradient(32,32,1,32,32,31);
+ [[0,'#ffe8b0'],[.09,'#fff3d7'],[.17,'#ff3431'],[.27,'#c0001fdd'],[.45,'#bf001f54'],[.75,'#bb002013'],[1,'#bb002000']].forEach(([t,v])=>r.addColorStop(t,v));
+ x.fillStyle=r;x.fillRect(0,0,64,64);return c;
+}
+const ember=sprite();
+function stateAt(t=sim){
+ const done=t>=LIVE_END, idx=done?19:Math.floor(t/STEP), u=done?1:(t-idx*STEP)/STEP, group=Math.floor(idx/4), sub=idx%4;
+ const phase=done?3:u<.16?0:u<.42?1:u<.8?2:3;
+ const saved=done?20:idx+(phase===3?1:0), matches=done?20:idx+(phase>=1?1:0), calls=done?20:idx+(phase>=2?1:0);
+ return {t,idx,u,group,sub,phase,done,saved,matches,calls,packets:done?0:blocked?0:phase===2?Math.round(8+34*Math.sin(Math.PI*clamp((u-.42)/.38,0,1))):phase===0||phase===1?4+Math.round(7*u):3};
+}
+function displayId(s){return pinned===null?s.idx:pinned}
+function pRole(i){return roles[i].short}
+function colorPart(p,s){return p.id===s.idx?'hot': Math.floor(p.id/4)===s.group&&p.signal>.7?'active':'muted'}
+function project3(p,t,w,h,centerShift,drift=0){
+ const yaw=t*.32+.42, pitch=.25+.16*Math.sin(t*.23),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const phase=p.phase??0; const px=p.x+drift*Math.sin(t*.9+phase), py=p.y+drift*Math.cos(t*.78+phase), pz=p.z;
+ const x=px*cy-pz*sy,y=py*cp-(px*sy+pz*cy)*sp,z=py*sp+(px*sy+pz*cy)*cp;
+ const base=Math.min(w/780,h/450), k=base*650/(750-z), stretch=clamp(w/h/2.25,1,1.49), centerX=w*.5+centerShift.x,centerY=h*.51+centerShift.y;
+ return {x:centerX+(x*1.7+y*.03)*k*stretch,y:centerY+(y*1.19-x*.18)*k,k,z};
+}
+function edge(x,y,x2,y2,col,width=1){
+ g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke()
+}
+function ring(x,y,r,col,width=1,start=0,len=TAU){g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.arc(x,y,Math.max(1,r),start,start+len);g.stroke()}
+function glow(x,y,r,alpha=1){g.globalAlpha=alpha;g.drawImage(ember,x-r,y-r,r*2,r*2);g.globalAlpha=1}
+function writeText(x,y,str,size,color='#252124',bold=false){g.font=(bold?'700 ':'400 ')+size+'px monospace';g.textBaseline='middle';g.fillStyle=color;g.fillText(str,x,y)}
+function resizeCanvas(c,ctx,limit=1.75){
+ const r=c.getBoundingClientRect(),dpr=Math.min(limit,Math.max(1,devicePixelRatio||1)),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ ctx.setTransform(dpr,0,0,dpr,0,0);return {w:r.width,h:r.height,dpr};
+}
+function resizeAll(){virtual=resizeCanvas(canvas,g);resizeCanvas(radar,rc,1.5);for(const c of Object.values(graphs))resizeCanvas(c,c.getContext('2d'),1.5);graphDirty=true;if(!playing||blocked)drawAll(true)}
+new ResizeObserver(resizeAll).observe(canvas);
+let cameraSnap=true, shift={x:0,y:0};
+function drawGraph(s,ts){
+ const {w,h}=virtual;if(w<10||h<10)return 0;
+ // Ambient movement uses the continuous simulated run clock; pausing freezes both task and geometry.
+ const motion=reduced?0:(run-1)*DURATION+sim;
+ const focusId=displayId(s), anchor=anchors[focusId], q=project3(anchor,motion,w,h,{x:0,y:0});
+ const desired={x:clamp((w*.51-q.x)*.88,-w*.28,w*.28),y:clamp((h*.48-q.y)*.88,-h*.29,h*.29)};
+ if(reduced||cameraSnap){shift=desired;cameraSnap=false}else{shift.x=lerp(shift.x,desired.x,.075);shift.y=lerp(shift.y,desired.y,.075)}
+ g.fillStyle='#f1efec';g.fillRect(0,0,w,h);
+ const ground=g.createRadialGradient(w*.48,h*.5,8,w*.48,h*.5,Math.max(w,h)*.61);
+ ground.addColorStop(0,'#fbfaf7');ground.addColorStop(.67,'#f1efec');ground.addColorStop(1,'#eae6e2');
+ g.fillStyle=ground;g.fillRect(0,0,w,h);
+ // Fine coordinate ticks rather than an ornamental grid.
+ g.fillStyle='#c4b9b5';for(let x=24;x<w-15;x+=28){g.fillRect(x,41,1,4);g.fillRect(x,h-37,1,4)}
+ for(let y=54;y<h-30;y+=28){g.fillRect(18,y,4,1);g.fillRect(w-21,y,4,1)}
+ const pts=anchors.map(p=>project3(p,motion,w,h,shift));projected.length=0;
+ pts.forEach((p,i)=>{projected.push({id:i,...p})});
+ const focus=pts[focusId];liveFocus=focus;
+ const scannerY=reduced?focus.y: (44+((motion*123) % Math.max(80,h-90)));
+ const band=g.createLinearGradient(0,scannerY-45,0,scannerY+2);band.addColorStop(0,'#7f153c00');band.addColorStop(1,'#8f254a18');g.fillStyle=band;g.fillRect(16,scannerY-45,w-32,47);edge(16,scannerY,w-16,scannerY,'#ac7f8743',.75);
+ // Real skill edges: four skills per partner, plus sequential handoffs. Only active data packet route is red.
+ const edges=[];
+ for(let n=0;n<20;n++){let a=pts[n],b=pts[(n+1)%20];if(n%4!==3||n<19)edges.push([n,(n+1)%20]);if(n%4===0)edges.push([n,n+2],[n,n+3]);}
+ g.beginPath();g.strokeStyle='#46404762';g.lineWidth=.7;for(const [a,b] of edges){g.moveTo(pts[a].x,pts[a].y);g.lineTo(pts[b].x,pts[b].y)}g.stroke();
+ let visible=0;const dim=[],hot=[],reddots=[],lines=[];
+ for(let n=0;n<particles.length;n++){
+  const p=particles[n],pos=project3(p,motion,w,h,shift,reduced?0:5.2);
+  const related=p.id===focusId, active=p.id===s.idx, sameGroup=Math.floor(p.id/4)===skills[focusId].group, angle=p.phase+motion*.65;
+  // Selected context converges during match/call, and releases when the result is recorded.
+  if((related||sameGroup&&p.signal>.28)&&!reduced){const impact=related?(.54+.13*Math.sin(TAU*s.u*.5)):(.26+.12*Math.sin(TAU*s.u*.5));const radial=(.62+p.weight*.73);pos.x=lerp(pos.x,focus.x+Math.cos(angle)*Math.min(w,h)*.21*radial,impact);pos.y=lerp(pos.y,focus.y+Math.sin(angle)*Math.min(w,h)*.13*radial,impact)}
+  if(pos.x<12||pos.x>w-12||pos.y<40||pos.y>h-32)continue;
+  visible++;const r=clamp(p.size*pos.k,.55,2.25);
+  const live=(active&&p.signal>.12)||(related&&p.signal>.15), matched=(Math.floor(p.id/4)===s.group&&p.signal>.24)||(p.id<s.matches&&p.signal>.72), ambient=p.signal>.93;
+  if(live||matched||ambient){(live||matched&&p.signal>.48||ambient?hot:reddots).push({x:pos.x,y:pos.y,r:r*(live?1.7:matched?1.35:1),alpha:live?1:matched?.85:.43})}else{dim.push({x:pos.x,y:pos.y,r,alpha:p.weight})}
+  if(n%5===0&&p.weight>.3){const a=pts[p.id],isLinked=(related||sameGroup&&p.signal>.55);lines.push({x:pos.x,y:pos.y,x2:lerp(pos.x,a.x,isLinked?.7:.3),y2:lerp(pos.y,a.y,isLinked?.7:.3),active:isLinked})}
+ }
+ g.strokeStyle='#51444858';g.lineWidth=.75;g.beginPath();for(const l of lines){if(l.active)continue;g.moveTo(l.x,l.y);g.lineTo(l.x2,l.y2)}g.stroke();
+ g.strokeStyle='#ba002a80';g.lineWidth=.9;g.beginPath();for(const l of lines){if(!l.active)continue;g.moveTo(l.x,l.y);g.lineTo(l.x2,l.y2)}g.stroke();
+ // Individual context dot opacity/depth grouping; one path per category, glow atlas for selected signals.
+ g.fillStyle='#29242b';g.globalAlpha=.61;g.beginPath();for(const p of dim){g.moveTo(p.x+p.r,p.y);g.arc(p.x,p.y,p.r,0,TAU)}g.fill();g.globalAlpha=1;
+ g.fillStyle='#c70625';g.globalAlpha=.76;g.beginPath();for(const p of reddots){g.moveTo(p.x+p.r,p.y);g.arc(p.x,p.y,p.r,0,TAU)}g.fill();g.globalAlpha=1;
+ for(const p of hot)glow(p.x,p.y,Math.max(5.6,p.r*4.2),p.alpha);
+ // Actual skill nodes have a stable identity; label only groups and neighboring skills to avoid clutter.
+ const scale=Math.min(1,w/850);
+ pts.forEach((p,i)=>{
+  const selected=i===focusId, active=i===s.idx, same=skills[i].group===s.group;
+  if(p.x<15||p.x>w-15||p.y<38||p.y>h-35)return;
+  if(selected||active){glow(p.x,p.y,24*scale,1);ring(p.x,p.y,8*scale,'#c00021',1.3);ring(p.x,p.y,14*scale,'#a84f644f',.9)}
+  else{ring(p.x,p.y,4.6*scale,same?'#bc0828':'#332d326d',same?1.3:1);if(i<s.saved){g.fillStyle='#d05b6c';g.fillRect(p.x-2,p.y-2,4,4)}}
+  if(!selected&&(same||i%4===0)){writeText(clamp(p.x+8,24,w-125),p.y-8,skills[i].name.toLowerCase(),Math.max(8,10*scale),same?'#7c1b2f':'#635e5e',same)}
+ });
+ // Real active route from predecessor to current, and active node to its next handoff.
+ const src=pts[Math.max(0,s.idx-1)],next=pts[Math.min(19,s.idx+1)],active=pts[s.idx];
+ const routes=[{a:src,b:active},{a:active,b:next}];
+ if(!s.done&&!blocked){for(const {a,b} of routes){if(a===b)continue;edge(a.x,a.y,b.x,b.y,'#b7002688',1.5);for(let n=0;n<Math.min(6,Math.round(s.packets/6));n++){const v=reduced?.6:((motion*1.7+n*.17)%1);glow(lerp(a.x,b.x,v),lerp(a.y,b.y,v),8*scale,.95)}}}
+ // Focus scanner and optical HUD. Clamp the tooltip in the graph's own CSS coordinate system.
+ const rr=Math.min(w,h)*.29;ring(focus.x,focus.y,rr,'#785e642c',.8);ring(focus.x,focus.y,rr,'#a3092a',1.5,motion*.42,0.47);ring(focus.x,focus.y,rr*.62,'#93858740',.8);
+ if(!reduced)ring(focus.x,focus.y,10+((motion*38)%54),'#c707294f',1.2);
+ edge(17,focus.y,w-17,focus.y,'#332b31b8',1.0);
+ edge(focus.x,Math.max(45,focus.y-36),focus.x,Math.min(h-33,focus.y+36),'#be082d70',.85);
+ glow(focus.x,focus.y,30*scale,1);
+ const skill=skills[focusId], stamp=blocked?'BLOCKED':pinned!==null&&pinned!==s.idx?'INSPECT':s.done?'VERIFIED':PHASES[s.phase];
+ const fontSize=Math.max(10,Math.min(15,w*.014)), title=skill.name.toLowerCase(),titleApprox=title.length*fontSize*.65, stampApprox=stamp.length*fontSize*.66;
+ const labelW=Math.min(w-34,titleApprox+stampApprox+37), labelX=clamp(focus.x+14,17,w-labelW-17),labelY=clamp(focus.y-48,46,h-100);
+ g.fillStyle='#faf8f5ef';g.fillRect(labelX,labelY,labelW,30);g.strokeStyle='#8f243d';g.lineWidth=1;g.strokeRect(labelX,labelY,labelW,30);
+ writeText(labelX+9,labelY+15,title,fontSize,'#231d21',true);
+ writeText(labelX+Math.min(labelW-stampApprox-6,titleApprox+19),labelY+15,stamp,fontSize,'#b4072b',true);
+ const cardW=Math.min(248,w*.55), cardH=69, cardX=clamp(focus.x-18-cardW,17,w-cardW-17),cardY=clamp(focus.y+24,55,h-cardH-39);
+ g.fillStyle='#f8f6f3ed';g.fillRect(cardX,cardY,cardW,cardH);g.strokeStyle='#8d808080';g.strokeRect(cardX,cardY,cardW,cardH);
+ writeText(cardX+10,cardY+12,'SKILL // '+pad(focusId+1)+' · '+roles[skill.group].short,9,'#75666a',true);
+ const summary=skill.purpose.length>26&&w<550?skill.purpose.slice(0,24)+'…':skill.purpose;
+ writeText(cardX+10,cardY+29,summary,Math.max(8,Math.min(11,w*.027)),'#241e24',true);
+ writeText(cardX+10,cardY+48,stamp+' · '+(pinned!==null?'PINNED':'AUTO'),9,'#bc0828',true);
+ g.fillStyle='#e1d6d2';g.fillRect(cardX+10,cardY+58,cardW-20,2);g.fillStyle='#b4072b';g.fillRect(cardX+10,cardY+58,(cardW-20)*(pinned!==null&&pinned!==s.idx?1:s.u),2);
+ if(hover.id!==null&&hover.id!==focusId){const p=pts[hover.id];ring(p.x,p.y,11*scale,'#bd0726',1.3);const txt=skills[hover.id].name,tw=Math.min(w-32,txt.length*6.9+18),tx=clamp(p.x+10,16,w-tw-16),ty=clamp(p.y-25,40,h-42);g.fillStyle='#fffdf8';g.fillRect(tx,ty,tw,21);g.strokeStyle='#8d253b';g.strokeRect(tx,ty,tw,21);writeText(tx+7,ty+11,txt,10,'#a20929',true)}
+ return visible;
+}
+const partners=$('partners');roles.forEach((r,i)=>{const b=document.createElement('button');b.className='partner';b.dataset.role=i;b.innerHTML='<span>'+r.name.toUpperCase()+'</span><small>'+pad(i+1)+' · <span class="partnerStatus">QUEUED</span></small><i class="pbar"></i>';b.setAttribute('aria-label','Inspect '+r.name+' skills');partners.append(b)});
+const select=$('skillSelect');let group;
+skills.forEach(s=>{if(s.id%4===0){group=document.createElement('optgroup');group.label=roles[s.group].name;select.append(group)}const o=document.createElement('option');o.value=s.id;o.textContent=s.name;group.append(o)});
+PHASES.forEach(n=>{const p=document.createElement('span');p.className='phase';p.textContent=n;$('phases').append(p);$('miniPhases').append(document.createElement('i'))});
+const load=$('load'), cov=$('coverage');roles.forEach((r,i)=>{const tr=document.createElement('div');tr.className='load-row';tr.innerHTML='<span>'+r.short+'</span><div class="bar"><i></i></div><code>0%</code>';load.append(tr);const title=document.createElement('span');title.textContent=r.short;cov.append(title);for(let j=0;j<4;j++){const cell=document.createElement('i');cell.dataset.skill=i*4+j;cov.append(cell)}});
+const tree=$('tree');let treeRole=-1;function rebuildTree(role){if(treeRole===role)return;treeRole=role;tree.innerHTML='';skills.slice(role*4,role*4+4).forEach(s=>{let b=document.createElement('button');b.dataset.skill=s.id;const a=document.createElement('span'),v=document.createElement('span');a.textContent=s.name;b.append(a,v);b.setAttribute('aria-label','Inspect '+s.name);tree.append(b)})}
+const set=(id,str)=>{const el=$(id);if(el.textContent!==String(str))el.textContent=str};
+const histLimit=80;
+function pushHist(h,v,t){h.push({v,t});if(h.length>histLimit)h.shift()}
+function logEvents(s){let list=[];for(let i=Math.max(0,s.idx-2);i<=s.idx;i++){const upto=i<s.idx?3:s.phase;for(let j=0;j<=upto;j++)list.push({t:i*STEP+[0,.16,.42,.8][j]*STEP,type:PHASES[j],txt:skills[i].name})}if(s.done)list.push({t:LIVE_END,type:'VERIFIED',txt:'simulated release accepted'});if(blocked)list.push({t:sim,type:'BLOCKED',txt:'missing accessible label'});if(retryCount&&s.idx>=8)list.push({t:8*STEP,type:'RETRY',txt:'repaired fixture'});return list.reverse().slice(0,5)}
+function updateUI(s,visible){
+ const id=displayId(s), item=skills[id], act=skills[s.idx], role=roles[s.group], stage=blocked?'BLOCKED':s.done?'VERIFIED':PHASES[s.phase];
+ set('runNo',pad(run));set('stepNo',pad(s.idx+1));set('clock',sim.toFixed(1)+' s');set('mode',blocked?'BLOCKED':playing?s.done?'VERIFIED':'RUNNING':'PAUSED');$('liveLed').className='led'+(blocked?' blocked':playing?'':' off');
+ set('peaks',visible);set('nodeCount',visible);set('focusTag',pad(id+1)+' / '+(pinned!==null&&id!==s.idx?'INSPECT':stage));set('graphMode',pinned===null?'LIVE · AUTO FOLLOW':'INSPECT · PINNED');
+ set('taskLabel','TASK / '+scenarios[(run-1)%scenarios.length].toUpperCase());set('commandText',act.purpose);$('caret').style.setProperty('--pulse',reduced?1:.4+.6*Math.sin(sim*3.4)**2);
+ $('pause').textContent=playing?'Ⅱ PAUSE':'▶ RESUME';$('pause').setAttribute('aria-label',playing?'Pause simulation':'Resume simulation');$('pause').disabled=blocked;$('retry').disabled=!blocked;$('blockedCard').hidden=!blocked;$('inject').disabled=blocked;$('scrub').disabled=blocked;$('scrub').value=sim;$('reduce').setAttribute('aria-pressed',String(reduced));
+ [...partners.children].forEach((b,i)=>{const done=s.saved>=i*4+4,active=i===s.group&&!s.done; b.classList.toggle('active',active);b.dataset.inspect=String(filtered===i);b.querySelector('.partnerStatus').textContent=done?'SAVED':active?stage:'QUEUED';b.style.setProperty('--p',clamp((sim-i*4*STEP)/(4*STEP),0,1)*100+'%');b.setAttribute('aria-pressed',String(filtered===i))});
+ [...$('phases').children].forEach((p,i)=>p.className='phase'+(i<s.phase||s.done?' done':'')+(i===s.phase&&!s.done?' on':''));[...$('miniPhases').children].forEach((p,i)=>p.className=i<s.phase||s.done?'done':i===s.phase?'on':'');
+ set('agentLabel','partner / '+pad(s.group+1));set('agentName',role.name.toUpperCase());set('agentObjective',role.objective);set('agentProgress',pad(s.sub+1)+' / 04 active');set('agentRoleState',stage);
+ [...load.children].forEach((row,i)=>{const active=i===s.group&&!s.done&&!blocked, pending=Math.max(0,4-clamp(s.saved-i*4,0,4)), val=active?Math.round(22+pending*9+s.packets*.9):pending*12;row.classList.toggle('on',active);row.querySelector('i').style.width=clamp(val,0,100)+'%';row.querySelector('code').textContent=clamp(val,0,100)+'%'});
+ if(root.activeElement!==select)select.value=id;set('inspectFlag',pinned===null?'FOLLOW':'PINNED');set('inspectTask',item.purpose);set('inspectScore',id===s.idx?'ACTIVE / '+stage:(id<s.saved?'SAVED':'CANDIDATE'));$('follow').hidden=pinned===null;
+ set('radarCount',pad(id+1)+' / 20');set('radarRole',roles[item.group].short);
+ const inspectGroup=filtered!==null?filtered:item.group;
+ rebuildTree(inspectGroup);set('treeGroup',roles[inspectGroup].short+'/04');set('treePath','agent/'+roles[inspectGroup].name.toLowerCase()+'/');
+ [...tree.children].forEach(b=>{let n=+b.dataset.skill;b.classList.toggle('current',n===s.idx);b.classList.toggle('pinned',n===pinned);b.lastChild.textContent=n<s.saved?'✓ SAVED':n===s.idx?stage:'QUEUED';b.setAttribute('aria-pressed',String(n===pinned))});
+ const logs=logEvents(s),logKey=logs.map(l=>l.type+l.txt).join('|');if($('log').dataset.key!==logKey){$('log').dataset.key=logKey;$('log').replaceChildren(...logs.map(l=>{const d=document.createElement('div');d.className='log-line';const a=document.createElement('span'),b=document.createElement('span');a.textContent=l.t.toFixed(1)+'s';b.textContent=l.type+' · '+l.txt;d.append(a,b);d.title=b.textContent;return d}))}
+ set('eventTotal',s.idx*4+s.phase+1+(s.done?1:0)+(retryCount?1:0)+' events');set('lastEvent',stage);
+ [...cov.querySelectorAll('i')].forEach(c=>{let n=+c.dataset.skill;c.className=n<s.saved?'done':n===s.idx?'on':''});
+ set('coverageText',s.saved+'/20 saved');set('coveragePct',Math.round(s.saved/20*100)+'%');
+ set('contractName',item.name.toLowerCase());set('contractPurpose',item.purpose);set('contractSource',item.source+' · illustrative');
+ set('signalValue',s.packets+' packets');set('signalPhase',stage);set('mPartners',Math.min(5,s.group+1)+'/5');set('mMatches',s.matches);set('mCalls',s.calls);set('mRetries',retryCount);set('runIterations',verifiedRuns+' verified previous runs');
+ const savedRoles=Math.floor(s.saved/4);set('outputName',s.done?'release.zip':role.artifact);set('outputStatus',s.done?'FINAL / VERIFIED':blocked?'CURRENT / HELD':s.phase===3&&s.sub===3?'CURRENT / SAVED':'CURRENT / '+stage);set('outputSaved',savedRoles+'/5 simulated');set('outputGate',s.done?'VERIFIED':blocked?'BLOCKED':s.phase===3?'REVIEW':'PENDING');set('outputList',savedRoles?outputs.slice(0,savedRoles).map(v=>'✓ '+v).join(' · '):'No artifacts saved');
+}
+function drawRadar(s){const r=radar.getBoundingClientRect(),w=r.width,h=r.height;if(!w||!h)return;rc.clearRect(0,0,w,h);rc.strokeStyle='#c5b7b4';rc.lineWidth=.7;rc.beginPath();rc.ellipse(w*.49,h*.5,w*.41,h*.43,0,0,TAU);rc.stroke();rc.beginPath();rc.moveTo(w*.49,3);rc.lineTo(w*.49,h-3);rc.moveTo(10,h*.5);rc.lineTo(w-10,h*.5);rc.stroke();if(projected.length){for(const p of projected){const x=clamp(p.x/virtual.w,0,1)*w,y=clamp(p.y/virtual.h,0,1)*h;rc.fillStyle=p.id===s.idx?'#c70729':p.id===pinned?'#831c38':'#9d777b';rc.beginPath();rc.arc(x,y,p.id===s.idx?3:1.7,0,TAU);rc.fill()}}}
+const chartHover={activity:null,signal:null};
+function drawChart(id,hist,maxHint){
+ const c=graphs[id],cx=c.getContext('2d'),r=c.getBoundingClientRect(),w=r.width,h=r.height;if(!w||!h)return;
+ const padX=3,padY=3;cx.clearRect(0,0,w,h);cx.strokeStyle='#cfc6c1';cx.lineWidth=.7;for(let i=1;i<=3;i++){cx.beginPath();cx.moveTo(padX,h*i/4);cx.lineTo(w-padX,h*i/4);cx.stroke()}
+ if(!hist.length)return;
+ const maxV=maxHint||Math.max(1,...hist.map(a=>a.v))*1.1,minV=id==='activity'?Math.min(...hist.map(a=>a.v))*.98:0,len=Math.max(2,hist.length);
+ const x=i=>padX+i*(w-2*padX)/(len-1),y=v=>h-padY-(h-2*padY)*clamp((v-minV)/Math.max(1,maxV-minV),0,1);
+ if(id==='signal'){const bw=(w-2*padX)/Math.max(48,len);hist.slice(-48).forEach((a,i,arr)=>{cx.fillStyle=i>arr.length-10?'#be092b':'#dd929d';let x0=padX+i*(w-2*padX)/Math.max(48,arr.length);cx.fillRect(x0,y(a.v),Math.max(.8,bw-1),h-padY-y(a.v))})}
+ else{cx.strokeStyle='#b4072b';cx.lineWidth=1.4;cx.beginPath();hist.forEach((a,i)=>{i?cx.lineTo(x(i),y(a.v)):cx.moveTo(x(i),y(a.v))});cx.stroke();}
+ if(chartHover[id]!==null){const hX=clamp(chartHover[id],padX,w-padX),idx=clamp(Math.round((hX-padX)/(w-2*padX)*(len-1)),0,hist.length-1);cx.strokeStyle='#5b3943';cx.lineWidth=.8;cx.beginPath();cx.moveTo(hX,0);cx.lineTo(hX,h);cx.stroke();set(id+'Read',hist[idx].t.toFixed(1)+'s · '+hist[idx].v+(id==='activity'?' signals':' packets'))}
+ else set(id+'Read',hist.length<2?'Collecting live samples':id==='activity'?'Visible signals · up to 8s':'Route packets · up to 8s');
+}
+function drawAll(force=false,now=performance.now()){
+ let s=stateAt();current=s;const visible=drawGraph(s,now);sceneFrame++;
+ if(force||sim-lastSample>=.1||sim<lastSample||run!==lastHistoryRun){pushHist(histActivity,visible,sim);pushHist(histSignal,s.packets,sim);lastSample=sim;lastHistoryRun=run}
+ if(force||now-lastUI>=90){updateUI(s,visible);drawRadar(s);drawChart('activity',histActivity);drawChart('signal',histSignal,44);lastUI=now}
+ graphDirty=false;
+}
+function redraw(){graphDirty=true;drawAll(true);requestFrame()}
+function requestFrame(){if(!frameRequest)frameRequest=requestAnimationFrame(tick)}
+function tick(now){frameRequest=0;const delta=Math.min(2,Math.max(0,(now-last)/1000));last=now;
+ if(playing&&!blocked){sim+=delta;if(sim>=DURATION){verifiedRuns++;run++;sim%=DURATION;retryCount=0;histActivity.length=0;histSignal.length=0;lastSample=-999}}
+ const frameInterval=reduced?125:16.0;
+ if(graphDirty||playing&&!blocked&&now-lastPaint>=frameInterval){drawAll(false,now);lastPaint=now}
+ if(playing&&!blocked||graphDirty)requestFrame();
+}
+function jump(t,{play=false,clearPin=true}={}){cameraSnap=true;sim=clamp(t,0,DURATION-.01);playing=play;blocked=false;if(clearPin){pinned=null;filtered=null}hover.id=null;histActivity.length=0;histSignal.length=0;lastSample=-999;last=performance.now();redraw()}
+function inspect(i){pinned=i;filtered=skills[i].group;redraw()}
+partners.addEventListener('click',e=>{const b=e.target.closest('button[data-role]');if(!b)return;let role=+b.dataset.role;inspect(role*4);});
+tree.addEventListener('click',e=>{const b=e.target.closest('button[data-skill]');if(b)inspect(+b.dataset.skill)});
+select.addEventListener('change',()=>inspect(+select.value));
+$('follow').addEventListener('click',()=>{pinned=null;filtered=null;redraw()});
+$('pause').addEventListener('click',()=>{if(blocked)return;playing=!playing;last=performance.now();redraw()});
+$('restart').addEventListener('click',()=>{run++;retryCount=0;jump(0,{play:true})});
+$('scrub').addEventListener('input',e=>jump(+e.target.value,{play:false}));
+$('reduce').addEventListener('click',()=>{reduced=!reduced;redraw()});
+$('inject').addEventListener('click',()=>{if(blocked)return;jump(8*STEP+.5);sim=8*STEP+.5;blocked=true;playing=false;retryCount=0;redraw();$('retry').focus({preventScroll:true});$('blockedCard').scrollIntoView({block:'center',behavior:'instant'})});
+$('retry').addEventListener('click',()=>{retryCount++;jump(8*STEP,{play:true});$('pause').focus({preventScroll:true})});
+// Pointer conversion uses CSS-space bounding rect, not physical device pixels or guessed offsets.
+function graphPointer(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*virtual.w/r.width,y:(e.clientY-r.top)*virtual.h/r.height}}
+function nearest(x,y){let best=null,dist=Math.max(16,virtual.w*.029);for(const p of projected){const d=Math.hypot(p.x-x,p.y-y);if(d<dist){dist=d;best=p.id}}return best}
+canvas.addEventListener('pointermove',e=>{let p=graphPointer(e),n=nearest(p.x,p.y);if(hover.id!==n){hover.id=n;canvas.style.cursor=n===null?'crosshair':'pointer';graphDirty=true;if(!playing||blocked)redraw()}});
+canvas.addEventListener('pointerleave',()=>{hover.id=null;graphDirty=true;if(!playing||blocked)redraw()});
+canvas.addEventListener('click',e=>{let p=graphPointer(e),i=nearest(p.x,p.y);if(i!==null&&!blocked)inspect(i)});
+canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();inspect((displayId(stateAt())+(e.key==='ArrowRight'?1:19))%20)}});
+for(const [id,c] of Object.entries(graphs)){c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();chartHover[id]=clamp(e.clientX-r.left,0,r.width);drawChart(id,id==='activity'?histActivity:histSignal,id==='signal'?44:undefined)});c.addEventListener('pointerleave',()=>{chartHover[id]=null;drawChart(id,id==='activity'?histActivity:histSignal,id==='signal'?44:undefined)})}
+document.addEventListener('visibilitychange',()=>{last=performance.now();if(!document.hidden){graphDirty=true;requestFrame()}});
+resizeAll();drawAll(true);requestFrame();
+})();
+</script>
